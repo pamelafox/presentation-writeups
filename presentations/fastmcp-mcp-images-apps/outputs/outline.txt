@@ -1,0 +1,71 @@
+1. Title slide: Multimodal MCP servers with images and apps, by Pamela Fox.
+2. About me: Principal Cloud Advocate at Microsoft/GitHub, formerly UC Berkeley, Coursera, Khan Academy, Google.
+3. Architecture build 1: the MCP Host with chat UI, LLM, MCP client, App bridge, and sandboxed App View.
+4. Architecture build 2: adds the FastMCP server with three tools and two ui:// resources.
+5. Architecture build 3: adds Azure services (Foundry IQ, Blob Storage, MAI-Image-2.7) connected via Entra ID.
+6. Discovery: as of the 2026-07-28 spec there is no initialization handshake; server/discover is optional for clients.
+7. Discovery step 1: server/discover request carrying protocol version, client info, and the MCP Apps UI extension capability in _meta.
+8. Discovery step 2: server/discover result with supported versions, server capabilities, and the UI extension.
+9. Discovery step 3: tools/list request repeats the same per-request _meta; no session.
+10. Discovery step 4: tools/list result where _meta.ui.resourceUri links display_image_files and generate_image to App Views.
+11. image_search intro: user asks to find summer dresses and the model calls image_search.
+12. image_search step 1: model calls image_search with query "summer dress".
+13. image_search step 2: host sends tools/call to the server.
+14. image_search step 3: server runs hybrid keyword + vector search in Foundry IQ over verbalized_image descriptions and image vectors.
+15. image_search step 4: search results return blob paths and AI-written descriptions.
+16. image_search step 5: server downloads each blob.
+17. image_search step 6: Blob Storage returns full-size JPEG bytes.
+18. image_search step 7: server resizes images to 256px or less to save image tokens.
+19. image_search step 8: tools/call result with a JSON text block and image blocks.
+20. image_search step 9: host forwards text and images to the model, which reads filenames for later tools.
+21. display_image_files intro: sequence between LLM, App View, MCP Host, and FastMCP server.
+22. display_image_files step 1: model calls display_image_files with filenames and descriptions from image_search.
+23. display_image_files step 2: tools/call and the FastMCP @mcp.tool(app=AppConfig(resource_uri=...)) handler.
+24. display_image_files step 3: server downloads blobs.
+25. display_image_files step 4: while the tool runs, host sends resources/read for the ui:// resource.
+26. display_image_files step 5: resources/read result returns HTML with mimeType text/html;profile=mcp-app and a CSP allowing unpkg.
+27. display_image_files step 6: App View sends ui/initialize via the ext-apps SDK.
+28. display_image_files step 7: host returns hostCapabilities (serverTools, updateModelContext, message) and hostContext.
+29. display_image_files step 8: App View sends ui/notifications/initialized.
+30. display_image_files step 9: host sends ui/notifications/tool-input so the gallery can show a loading state.
+31. display_image_files step 10: tools/call result with text content, structuredContent, and _meta.imageData, plus FastMCP ToolResult code.
+32. display_image_files step 11: host sends the whole result as ui/notifications/tool-result, handled in app.ontoolresult.
+33. display_image_files step 12: host sends only content text to the model as the tool result.
+34. Who sees which part: content, structuredContent, and _meta of the result, and the LLM, host, and App View destinations.
+35. Who sees which part, build 2: content goes to the LLM.
+36. Who sees which part, build 3: some hosts also send structuredContent to the LLM and show content as tool output.
+37. Who sees which part, build 4: content goes to the host chat UI.
+38. Who sees which part, final: all three parts go to the App View; _meta holds full-size base64 images.
+39. Three ways the App View talks back: gallery with Make a collage, Use in next message, and Ask in chat buttons.
+40. Three ways build 2: Make a collage sends tools/call to the server.
+41. Three ways build 3: Use in next message sends ui/update-model-context to add context for the next turn.
+42. Three ways build 4: Ask in chat sends ui/message to post a new user message.
+43. Make a collage intro: generate_image can be called by the LLM or the App View; user selects 2 photos.
+44. Make a collage step 1: user clicks Make a collage.
+45. Make a collage step 2: App View calls app.callServerTool with generate_image and two reference images.
+46. Make a collage step 3: host checks whether the tool is visible to apps.
+47. Make a collage step 4: host forwards tools/call; FastMCP tool declared with visibility=["model", "app"].
+48. Make a collage step 5: server downloads the reference blobs.
+49. Make a collage step 6: server POSTs to MAI-Image-2.7 /images/edits with Entra ID auth and downscaled references.
+50. Make a collage step 7: MAI returns base64 PNG, which the server decodes.
+51. Make a collage step 8: tools/call result with text, a 256px thumbnail, structuredContent, and full PNG in _meta.
+52. Make a collage step 9: host returns the whole result to the App View.
+53. Make a collage step 10: App View renders the collage from _meta.imageData; the model never sees it.
+54. Use in next message intro: ui/update-model-context stores the selection for the next message.
+55. Use in next message step 1: user selects 2 photos.
+56. Use in next message step 2: App View sends ui/update-model-context with selected filenames as text.
+57. Use in next message step 3: VS Code stores it as a chat attachment chip, replacing previous context from that server.
+58. Use in next message step 4: host returns an empty result.
+59. Use in next message step 5: user sends next message "make an outfit image with these".
+60. Use in next message step 6: host sends stored context plus the message to the LLM.
+61. Ask in chat intro: ui/message posts a question and selection as a new user message.
+62. Ask in chat step 1: user types "Which goes with white sneakers?" and clicks Send.
+63. Ask in chat step 2: App View sends ui/message via app.sendMessage.
+64. Ask in chat step 3: host returns an empty result.
+65. Ask in chat step 4: VS Code fills the chat box (unless you are already typing) and you press Enter.
+66. Ask in chat step 5: the LLM calls generate_image with the filenames from the message.
+67. generate_image two shapes: server checks ctx.client_supports_extension for the MCP Apps UI extension.
+68. generate_image two shapes, yes branch: Apps clients get text, a 256px thumbnail, structuredContent, and full PNG in _meta.
+69. generate_image two shapes, no branch: other clients get the full image as content so the model sees it and the chat shows it.
+70. Open questions: image as content with App Views, where large bytes go, hiding App-only tools, and host sniffing.
+71. Thank you slide with links to slides and code.

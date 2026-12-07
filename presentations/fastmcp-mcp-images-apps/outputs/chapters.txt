@@ -1,0 +1,18 @@
+Pamela Fox demos a FastMCP server that searches her closet photos and generates outfit images, then walks through the MCP protocol messages behind it. The talk covers stateless client-server discovery, a tool that returns image content, a tool that renders an MCP App, the three ways an App View talks back (tool calls, model context updates, and chat messages), capability-based fallbacks for hosts without Apps, and open design questions.
+
+00:00 - Intro: MCP servers that return images and apps
+00:19 - About me, and MCP as the new mashups
+01:17 - Demo: an MCP server for my closet
+03:17 - MCP server architecture
+05:06 - Client-server discovery in the stateless spec
+07:00 - tools/list and UI resource URIs
+07:27 - image_search: returning images to the model
+09:33 - display_image_files: returning an MCP App
+12:26 - content vs. structuredContent vs. _meta
+13:55 - Demo: three ways the App View talks back
+15:02 - Make a collage: the App calls a server tool
+15:41 - Use in next message: ui/update-model-context
+17:25 - Ask in chat: ui/message
+18:55 - generate_image: one tool, two result shapes
+19:58 - Open questions and sharing feedback
+20:48 - Code and slides
