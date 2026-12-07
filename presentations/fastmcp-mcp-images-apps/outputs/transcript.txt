@@ -1,0 +1,564 @@
+[00:00] So I'm going to be talking about
+[00:01] building MP servers that serve back
+[00:04] images and apps, right? So making these
+[00:06] very like visual interactive experiences
+[00:10] in your servers to take your servers
+[00:11] beyond, you know, just returning text
+[00:14] and JSON results, right? Uh so
+[00:19] uh my name is Pamela Fox. I work at
+[00:21] Microsoft and GitHub as you probably
+[00:23] figured out and I work with Azure, with
+[00:27] Foundry, with VS Code, you know, all
+[00:29] sorts of fun tools that, you know, lots
+[00:32] of developers use. And I just really
+[00:34] like MCP. Like, so I would, you know, I
+[00:36] do remember Ajax, by the way. Sydney
+[00:38] referenced Ajax. I go way back to
+[00:40] Google, like, you know, 2006. We had
+[00:42] like the Ajax revolution and then we had
+[00:44] Mashups and Web 2.0. And when that
+[00:47] happened, I was so into it. And that's
+[00:49] actually what got me back into web
+[00:51] development was APIs and mashups, right?
+[00:54] And so when MCP came out, I'm like, "Oh
+[00:56] my god, like this is like going to
+[00:57] enable mashups at the like a huge
+[01:00] consumer level." Like everyone, even if
+[01:02] you're not a developer, is finally going
+[01:04] to be able to mash things together to
+[01:05] make whatever they need, right? So I
+[01:07] think it's like incredibly empowering uh
+[01:10] what MCP can do for for everyone, right?
+[01:13] I even have like my business friends are
+[01:14] messaging me about MCP, right? So, it's
+[01:17] really it's I think it's just really
+[01:18] exciting. Uh, so what I'm going to show
+[01:22] you uh is is this MCP server that
+[01:24] returns back uh images and apps and it
+[01:28] is an MCP server for my closet. Uh so I
+[01:31] it has images of you know many things
+[01:33] from my closet and it can you know help
+[01:35] me decide you know what to wear like for
+[01:37] an MP event. So let's just start off
+[01:39] actually with the demo and uh you know
+[01:42] what just pray to the demo gods. All
+[01:44] right. So, uh, here I am. I'm in VS
+[01:47] Code, uh, with GitHub Copilot. I'm going
+[01:50] to change to Opus 55 because it's my
+[01:53] favorite. And here I'm writing I want to
+[01:56] wear my MCP dress tonight. Uh, find me a
+[01:59] bunch of options for what to wear with
+[02:01] the dress. Right. So, I've sent this
+[02:04] prompt uh, you know, to the model.
+[02:06] First, the model's deciding which tools
+[02:08] to use. It immediately found this tool
+[02:10] that can find images. Uh, and it's doing
+[02:12] this uh, you know, hybrid search across
+[02:15] all of these images. Uh, so first it
+[02:17] found my dress, right? So it found the
+[02:19] dress. It said, "All right, it's a black
+[02:21] sleeveless dress. It's a December
+[02:23] night." So it knows it's December. So
+[02:25] I'm searching your closet for layers. I
+[02:27] think it doesn't know I'm in San
+[02:28] Francisco because December in San
+[02:30] Francisco is kind of a crapshoot. Uh,
+[02:32] but you know, it's getting me some
+[02:34] layers here. It's getting me some shoes.
+[02:36] It look for some earrings. It says,
+[02:38] "Your closet has a lot of hot pink." My
+[02:40] favorite thing is to use Frontier models
+[02:42] in order to analyze my clothing. This is
+[02:44] the best use of tokens. Um, so what we
+[02:48] get back here, this is actually an MCP
+[02:50] app here. So I can actually uh let me
+[02:53] just expand this out. And you can see
+[02:56] that this, you know, MCP app is
+[02:58] basically an embedded iframe inside VS
+[03:01] Code. And it's interactive, right? So I
+[03:03] can be like, "Oh, okay. Yeah, I'm
+[03:04] interested in this uh interested in
+[03:06] this." Right. And then I've got some
+[03:08] options for what I can do next. So
+[03:12] that's, you know, that's what it's done
+[03:14] so far. Uh so now let's break down how
+[03:17] that actually just happened from a
+[03:19] technical perspective. Uh before we have
+[03:22] some more fun with it, right? So what we
+[03:24] have here is the MCP host. In this case,
+[03:27] I'm using VS Code. We could use other
+[03:28] hosts as well. I also tested it out with
+[03:30] uh GitHub Copilot. Uh I had like a
+[03:33] boring thing earlier today so I had to
+[03:35] get a business casual outfit too. Um uh
+[03:39] so you know we can use it in any of the
+[03:40] hosts that do support MP apps and MP
+[03:42] apps has been around for you know ages
+[03:44] now like months. Uh so it does have
+[03:47] pretty good support across the across
+[03:49] the clients. Uh doesn't work as well in
+[03:51] the terminal for obvious reasons. Uh but
+[03:53] inside that host it's a b it's able to
+[03:55] render an iframe and that iframe is
+[03:58] sandbox from a security perspective. So
+[04:00] it's only allowed to you know access
+[04:02] certain things and you can set content
+[04:04] security policy to say like what domains
+[04:06] it can reach out to and and then that
+[04:09] app can actually communicate back to the
+[04:11] server um in various mechanisms and
+[04:13] we're going to see different ways that
+[04:14] we can use the app to communicate back
+[04:16] to the server.
+[04:19] Uh now how the MCP server is implemented
+[04:21] I'm of course using fastmcb in python
+[04:24] and I've got three tools. So, so far
+[04:27] we've seen the image search tool and
+[04:28] that returns back uh just JSON with
+[04:31] images. Then we have the display image
+[04:34] files. That's the one that rendered the
+[04:35] app. And then we also have a generate
+[04:37] image function that can use generative
+[04:38] AI to make a new image which we haven't
+[04:40] seen yet. Uh and both of those MC apps
+[04:43] are associated with these resources
+[04:45] which are HTML pages. And then these
+[04:48] tools are all communicating with the
+[04:50] Azure server. Azure server has got all
+[04:52] [clears throat] the images it can
+[04:53] search. You can do fancy, you know, it's
+[04:55] doing like f fancy uh vector embedding
+[04:57] search. Uh we're storing the the actual
+[05:00] original images and we've got a image
+[05:02] generation model there. So that's our
+[05:04] overall architecture.
+[05:06] So how do we actually use apps? So the
+[05:09] first thing is that the client needs to
+[05:13] you know notify the server um about the
+[05:16] kind of things it supports. So we have
+[05:18] this client server discovery. This is in
+[05:20] the new spec, right? Right, we've talked
+[05:21] about this new spec that dropped on July
+[05:22] 28 that is the stateless spec. So in
+[05:25] that spec, they did change how the
+[05:27] initial handshake works. It's actually
+[05:29] optional now. Um but you can do this
+[05:31] optional handshake where the MP host
+[05:35] like VS code is going to send this you
+[05:37] know send this message server discover
+[05:39] send this request and that host at that
+[05:42] point can say hey by the way you know
+[05:45] these are the extensions I support right
+[05:47] so for apps it's this slash UI and it
+[05:50] even specifies like you know MC app that
+[05:53] that's what it's supporting there right
+[05:55] so that's really helpful because now the
+[05:56] server fastm actually caches that
+[05:59] information and then it makes it
+[06:00] available so I can see like oh okay you
+[06:02] know the host that's communicating with
+[06:04] me has said that it supports this uh so
+[06:07] then you know we get back the result um
+[06:09] and then you know the server can return
+[06:11] back with its own capabilities right so
+[06:13] the server says oh I've got tools and
+[06:15] I'm going to use this extension and all
+[06:16] that and now uh now we go to what's
+[06:20] required right every time you have a
+[06:21] server you got to do the tools list so
+[06:23] the host is going to say hey what tools
+[06:25] do you have and in that tools list it
+[06:28] the host once again repeats that
+[06:30] metadata that says hey I am a host that
+[06:33] supports MCP apps right so that's how
+[06:35] MCP was able to go stateless is you know
+[06:39] removing that initial handshake and then
+[06:41] every single request to the server
+[06:43] includes the metadata about the host so
+[06:45] the server can reason about what's
+[06:47] supported. Uh so that's helpful because
+[06:49] we may have times where we want to
+[06:52] expose certain tools based on what the
+[06:54] host supports or return different things
+[06:56] based you know from our server based on
+[06:58] what the host supports.
+[07:00] All right and then in that tools list
+[07:02] result what we see is that for the tools
+[07:05] that are apps you also see this metadata
+[07:08] that has a resource URI and that URI is
+[07:11] this you know UI slash which is actually
+[07:14] this HTML page. So that shows the server
+[07:16] like hey when you get this tool you're
+[07:18] also going to grab this resource from
+[07:20] the server and um and you can use that
+[07:22] and some hosts will even prefetch those
+[07:24] resources you know to cache them. Okay.
+[07:27] So let's look at that image search tool.
+[07:30] So you remember that was um you know
+[07:33] just here and uh we can actually see the
+[07:36] query. So it just literally queried for
+[07:38] MCB dress and it worked. Um [laughter]
+[07:41] uh but then it you know it got fancier.
+[07:43] Okay. Cardigan, sweater. I don't think I
+[07:45] own those. Jacket or blazer. Um, tights
+[07:48] or leggings. Okay. H shoes, boots,
+[07:51] sneakers. Very good. So, it's covering
+[07:53] all its bases. Pink accessory scarf,
+[07:56] necklace, earrings. All right. So, sent
+[07:58] all those, you know, queries in parallel
+[08:00] to this tool. And let's see how that
+[08:03] worked. Right. So, we send that query.
+[08:05] It says, "Oh, this is the tool I want to
+[08:06] call." We send the, you know, the query
+[08:08] on the server. That's when I'm doing the
+[08:10] search across my search index to find
+[08:12] the matching images based off the, you
+[08:14] know, vector embeddings of them. And I
+[08:16] get back, you know, location of their
+[08:19] blob and also a verbalized description
+[08:21] of that, which can be helpful. Uh, I
+[08:23] download the blob. I get back the JPEG
+[08:25] bytes. Now, the interesting thing is I
+[08:27] just got back bytes for a full-size
+[08:30] image. What do I do with those bytes,
+[08:32] right? Because that could actually be a
+[08:34] fairly large image. So I I decided to
+[08:38] resize it to 256 pixels because I feel
+[08:40] like at that size that is big enough for
+[08:43] the LLM to reason about like oh is this
+[08:46] like you know do I you know can I use
+[08:48] this to answer this question or do I
+[08:50] have to get more right because I want
+[08:51] you know these are actually like tokens
+[08:53] these are going into our context window
+[08:56] so I want it to be like a reasonable
+[08:58] size. Um, so we send back the tool call
+[09:01] result and this is a mix of text blocks
+[09:05] which have the file names and their
+[09:07] descriptions and then image blocks and
+[09:09] those have the actual uh, you know,
+[09:12] thumbnail binary data.
+[09:15] Uh, and that all gets forwarded to the
+[09:16] LM. And so as long as you're using an LM
+[09:18] that is a, you know, a VLM that can
+[09:21] understand images, the LM can actually
+[09:23] reason about the results, right? Um but
+[09:25] this does depend on you know what LLM is
+[09:27] powering your coding agent and you know
+[09:30] they can vary on on how they do.
+[09:33] Okay, so you know that takes care of
+[09:35] that part and then we get to the MCP app
+[09:38] here, right? Uh so that is this display
+[09:42] image files tool. So you know the model
+[09:45] says hey I want to call this tool uh
+[09:47] here's the file names, here's the
+[09:48] descriptions. Uh so it's going to call
+[09:51] on the server. You can see in fastmcp uh
+[09:54] the way that we do a tool that returns
+[09:55] an app is just we decorate it and say
+[09:57] hey this is a tool and it's also
+[09:59] returning an app and we just say here's
+[10:01] the you know URI for the app.
+[10:04] Uh then we download our images and all
+[10:07] of this. Okay so the next things that
+[10:09] happen are actually happen in you know
+[10:12] while the tool call is running. So the
+[10:14] MSP host once it sees that it is an app,
+[10:18] it's going to get grab that resource URI
+[10:20] and it's actually going to get that HTML
+[10:23] and it's going to load that HTML. So
+[10:26] even before the tool call finishes, it
+[10:29] starts loading the HTML. And I had to
+[10:30] admit I didn't realize this was how it
+[10:32] was going to work. I was like, what is
+[10:33] this loading screen? But that is how it
+[10:35] works. So it actually will show an
+[10:36] initial version of the app while it's
+[10:38] waiting for the tool call results. So
+[10:39] that means you can actually customize
+[10:41] you know what the kind of loading screen
+[10:43] looks like. Um so the app once the app
+[10:46] is loaded it'll send this UI initialize
+[10:48] um event and that's done using the apps
+[10:51] SDK in JavaScript. Um and it'll get back
+[10:54] some information about the host. So
+[10:56] it'll find out whether the host supports
+[10:58] certain capabilities that we're going to
+[11:00] use. Uh the fun thing is that when I
+[11:02] tested this on Monday, VS Code did not
+[11:04] advertise that they support they they
+[11:06] had one of these capabilities because
+[11:08] this was done wrong. And so I filed a
+[11:10] bug on Monday. They released it this
+[11:11] morning. So now I was able to do my full
+[11:14] demo, right? This is why you got to test
+[11:15] these things. Um, so you know, we do
+[11:18] need to know what the host can support.
+[11:19] It helps us know how to build the app.
+[11:21] Uh, and then the app says, "Hey, I'm
+[11:23] ready. You can start sending me stuff."
+[11:25] So at that point, the the uh the host
+[11:28] will say, "Okay, well, here's the
+[11:30] arguments that were sent." So that's all
+[11:31] it sends originally is just the initial
+[11:33] arguments just so you can make a nice
+[11:35] loading screen. Uh and then finally we
+[11:37] get the tool call result right and so
+[11:39] when that comes in then we can be like
+[11:41] hey here's the final result uh this is
+[11:44] like a JavaScript call back in your code
+[11:46] and we can pull out everything from
+[11:48] there and then display it right um and
+[11:51] that and then we also send that back a
+[11:53] tool call result back to the original LM
+[11:55] because the LLM wants to see hey what
+[11:58] just happened right so when you're
+[11:59] sending back stuff to the LM you also
+[12:01] want in that tool call description to
+[12:03] let the LM know what happened for the
+[12:05] user be like, "Hey, by the way, this
+[12:07] tool renders an app, so you don't need
+[12:09] to like repeat this information." Um,
+[12:12] I've had in like in, you know, scenarios
+[12:15] where like the LM will kind of like
+[12:16] double render because it doesn't realize
+[12:18] that you're already rendering something
+[12:19] interesting in the app. So, you want to
+[12:21] make sure the LM knows what got
+[12:22] presented to the user. All right, so
+[12:26] that displays that. So, um, you know,
+[12:28] the interesting thing is with tool call
+[12:30] results, there's three different things
+[12:32] we can turn. There's content, structured
+[12:34] content, and meta. And I had such a hard
+[12:37] time deciding what to put where. And I
+[12:40] even just raised it on Twitter
+[12:42] yesterday, and MC maintainers told me
+[12:44] one thing, and then other people told me
+[12:45] other things. So, nobody can actually
+[12:47] decide, but I'll show you what I what I
+[12:49] worked on. And apparently, this is all
+[12:50] going to improve in the near future. Um,
+[12:53] so content, that's what the LM's going
+[12:55] to see for sure. In every single client,
+[12:57] content will get sent to LM. So, if you
+[12:58] want the LM to see it, put in content,
+[13:00] right? That'll get sent to LM. And that
+[13:02] could be a mix of text blocks and image
+[13:03] blocks. Structured content sometimes
+[13:06] gets sent to the LM depending which host
+[13:08] you're using. VS Code sends it, others
+[13:11] don't. So
+[13:13] >> [laughter]
+[13:14] >> um so that one's interesting. So I ended
+[13:17] up kind of repeating um content
+[13:19] sometimes also get renders in the MP
+[13:21] host like just as kind of debug output
+[13:23] and then all of these get sent to the
+[13:25] app view. So the app view can take
+[13:26] advantage of everything. So in this
+[13:29] case, what I did was that I stuffed the
+[13:31] fullsize image in that underscore meta.
+[13:34] So that way the app could render all of
+[13:36] that, but I didn't have to overwhelm my
+[13:38] context window for the LLM with the
+[13:41] fulls size data, right? Because that
+[13:42] would just be like too much. Um, I do
+[13:45] still send like little thumbnails to the
+[13:47] LM so it has an idea of what happened,
+[13:49] but I don't want to send to the full
+[13:50] image. So little, you know, interesting
+[13:53] stuff happens there. Okay. All right. So
+[13:55] now let's let's go back to the demo.
+[13:57] Okay. All right. So, I can look at this
+[13:59] and be like, "All right, let's try, you
+[14:01] know, I'm going this and this." Okay.
+[14:05] All right. So, then I'm going to So,
+[14:07] see, you can see I have three buttons.
+[14:08] These three buttons correspond to three
+[14:10] different ways that an MCP apt can
+[14:12] communicate back to either the server or
+[14:15] the host. So, this first one, we're
+[14:17] going to click on this. It says make a
+[14:19] collage. So, what this is actually doing
+[14:22] is it's calling a tool on the MP server.
+[14:25] So your app can just directly
+[14:27] communicate back to the server and uh
+[14:30] the server can you know call a tool and
+[14:32] then give back the results back to the
+[14:34] app. So if you just want to have
+[14:35] something that's happening just within
+[14:37] you know within your app then um you
+[14:40] know then you can do this make a
+[14:41] collage. Uh this so this is actually
+[14:43] calling the image generation model and
+[14:46] so that's why it's taking a little bit
+[14:48] of time to uh to think about it. Um all
+[14:52] oh my collage is ready. There we go.
+[14:54] Okay. All right. So, here's the collage.
+[14:56] It, you know, did a decent job. It's
+[14:58] cute. Okay. So, you know, we've made
+[15:00] that collage. So, how did that actually
+[15:02] work? Uh, that was by doing a tool call
+[15:04] to the server. Uh, so let me just dive
+[15:06] into that. Right. So, what happens is,
+[15:09] you know, the app view calls it does the
+[15:11] tool call to the MCP host. And the MCP
+[15:14] host checks to make sure the tool should
+[15:16] be visible to apps because you can mark
+[15:17] that with a decorator in fast MCP. Uh,
+[15:20] as you can see that here. And then if so
+[15:22] it'll call that tool. The tool operates
+[15:25] you know we get back the result. The
+[15:27] results has the the new image in it and
+[15:29] the host forwards that to the app view
+[15:32] and then the app you know pulls it out
+[15:34] of the meta and displays that fulls size
+[15:36] image data.
+[15:38] Okay. So that's cool. But now let's do
+[15:41] something more. Let me uh change this.
+[15:44] So the next one is called use in next
+[15:46] message. Now
+[15:48] uh you may have saw seen that when I
+[15:50] clicked that it actually VS code added
+[15:52] this little thing here. This is like an
+[15:53] attachment in VS code. It says the user
+[15:55] selected these image file names blah
+[15:58] blah blah. So it added this context and
+[16:00] VS code is actually kind of remembering
+[16:02] this in memory and then uh then I can
+[16:04] just write oh uh visualize
+[16:07] on a mannequin, right? So you know I
+[16:10] it's making it easy for me to attach
+[16:13] context to my next message. Okay, so I'm
+[16:16] going to send that off and then let me
+[16:18] explain how that works. So this time the
+[16:21] app view says it wants to update the
+[16:24] model context. So the MCP host sees that
+[16:26] and it just runs some code in its own,
+[16:29] you know, its own thing. So here this is
+[16:30] the VS code, you know, code. It's just
+[16:33] updating some little bit of context
+[16:34] memory uh local to it and you know it's
+[16:37] successful, right? and then only when
+[16:39] you send the next message, that's when
+[16:42] the MCP hosts like VS Code will pull
+[16:44] back out that context and then add it to
+[16:47] your message, right? So, it's like kind
+[16:49] of like remembering for later like, hey,
+[16:50] this is some useful information that I
+[16:52] pull from the app. Just remember that
+[16:54] for my next message. Um, so we can see
+[16:56] and here you can see the loading screen,
+[16:58] right? It says generating image. So,
+[17:00] that means that this app initialized.
+[17:01] Oh, and it came in. All right. So, here
+[17:03] we have the lovely outfit. Um, I like
+[17:07] that it thinks my like arm my leg
+[17:09] warmers are a scarf because it always
+[17:10] likes to put it on my neck. Um, and then
+[17:13] of course we have the Opus 55 analysis
+[17:16] earrings. They look exaggerating. Opus
+[17:18] 55 is real critical. I got to tell you,
+[17:20] I love it. Um,
+[17:23] uh, so there we go. Okay, the final
+[17:25] option is ask in chat. So, when we click
+[17:28] on this one here, I'll, you know, change
+[17:31] this up and say, "Oh my god, I didn't
+[17:34] even turn on my earrings." Wait.
+[17:37] Okay. All right. Good. Okay. Uh,
+[17:40] visualize
+[17:42] viz on mannequin
+[17:46] uh with
+[17:48] uh lightning earrings. All right, we'll
+[17:50] just try it. We don't need to spell this
+[17:53] out. Okay, so we got some good stuff
+[17:55] here. I'll change into my Jeb jacket.
+[17:58] Okay. All right. All right. So, we're
+[18:01] gonna say send a chat. And it literally
+[18:03] just puts it inside the chat box. Right.
+[18:07] So, this is just an easy way for a user
+[18:09] to construct a message that just gets
+[18:11] put inside the host chat box. Um, so
+[18:14] it's it's trying to find my lightning
+[18:16] earrings, but it's going to have to make
+[18:17] it up. Um, so the way that worked is,
+[18:20] you know, we send that and there we were
+[18:22] inside the MP app. That one sends this
+[18:25] UI message event to the MSP host and the
+[18:30] MSP host then just creates a new user
+[18:32] turn and um usually we'll ask for
+[18:35] approval or wait for you to press send.
+[18:37] Um but it's basically just making it
+[18:38] super easy for you to you know autofill
+[18:41] the next question and then everything
+[18:42] just proceeds you know as normal.
+[18:45] Okay. So those are three ways that your
+[18:47] MC apps can be interacting with the rest
+[18:49] right. So an MPS isn't just purely like
+[18:51] making pretty pictures. It's actually a
+[18:53] way of making things more interactive.
+[18:55] Uh now one thing that's interesting is
+[18:56] that when you start making tools that
+[18:58] can return back images and apps, you
+[19:01] have to you might want to think about oh
+[19:02] what happens for the clients that can't
+[19:05] support apps. What do I do in that case?
+[19:07] So for generate image that was one where
+[19:10] I wanted it to optionally work and even
+[19:11] in places that don't support apps
+[19:13] because they might still support images.
+[19:15] So what I do is I use fastmc to say hey
+[19:17] does this client support the extension
+[19:19] and it knows that because of the
+[19:21] metadata and so if it does then I return
+[19:24] back you know all the information that
+[19:26] it needs for the app and then if it
+[19:28] doesn't you know I just get rid of the
+[19:30] the meta that it doesn't need for the
+[19:31] app and so that way I'm returning things
+[19:33] that are more customized for that host
+[19:37] right so you do want to think a bit
+[19:38] about support across different kinds of
+[19:40] hosts and what it might look like
+[19:43] uh let's see if still working. Oh, look
+[19:46] at that. Nice. The only issue is it
+[19:49] still thinks it's a scarf, but you know,
+[19:51] that's pretty good. That's pretty good.
+[19:54] Um, so yeah, it's really fun.
+[19:58] All right. So, you know, as I was doing
+[20:00] this, there's I ran into a lot of open
+[20:02] questions and this is why it's really
+[20:03] good for us to be all experimenting with
+[20:05] these new things. uh you know like
+[20:07] everything we saw tonight, skills,
+[20:09] events, tasks, we should be
+[20:10] experimenting with it, trying it for
+[20:12] different scenarios, trying it different
+[20:13] clients, different hosts, and then you
+[20:15] know sharing feedback with the MP
+[20:17] community because they really want to
+[20:18] hear you know what is working, what's
+[20:20] not working, what needs more
+[20:21] clarification, right? Like I think we
+[20:22] need way more clarity on best practices
+[20:24] for designing apps and especially how to
+[20:26] make them work like well across multiple
+[20:29] agents. So you could add, you know, this
+[20:31] this MCB server to cla to co-pilot to
+[20:34] Grock build whatever. [laughter]
+[20:36] um and you know have it work across
+[20:37] that. So you know I ran into various
+[20:39] design questions when going through this
+[20:40] that I've been asking with the community
+[20:42] um and but I think it's just great to
+[20:44] try these things out and just share your
+[20:46] feedback.
+[20:48] Uh and if you want everything is
+[20:50] available online so you can grab the
+[20:52] code that powered this. Um it's actually
+[20:55] just a generic repo for any sort of
+[20:57] images. I just used it for my closet. Uh
+[21:00] and then you can grab the slides too.
+[21:02] And that is all I have today.
+[21:06] >> [applause]
