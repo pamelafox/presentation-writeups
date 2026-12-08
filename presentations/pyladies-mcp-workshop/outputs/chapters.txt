@@ -1,0 +1,44 @@
+A three-hour hands-on PyLadiesCon 2026 workshop on building MCP servers in Python with FastMCP. It covers how agents and MCP work, connecting coding agents (GitHub Copilot in VS Code, Claude Code Desktop) to MCP servers, building a store server with tools, testing with MCP Inspector and MCPJam, adding MCP Apps and elicitation, and writing agent skills that can be served over MCP. The recording is split into two videos.
+
+Part 1 (https://www.youtube.com/watch?v=4Meenyw1rDw)
+00:00 - Welcome and introductions
+07:53 - Agenda
+09:57 - MCP 101: what is an AI agent
+15:22 - The agentic loop and LLM tool calling
+17:43 - Model Context Protocol and architecture
+21:16 - MCP request flow and tool naming questions
+28:22 - MCP clients and caniuse.dev
+29:57 - Connecting MCP servers in VS Code + GitHub Copilot
+35:23 - Connecting MCP servers in Claude Code Desktop
+38:36 - Trust and inspecting tool calls
+40:21 - Exercise 1: setting up Codespaces and connecting the Microsoft Learn MCP server
+52:52 - Bonus: authenticated Hugging Face MCP server
+57:30 - Troubleshooting mcp.json and Copilot setup
+01:09:45 - Python MCP frameworks: python-sdk vs FastMCP
+01:12:27 - FastMCP server skeleton and transports
+01:15:12 - Defining tools and JSON schemas
+01:20:28 - Running the expenses tracker server
+01:23:12 - MCP Inspector and MCPJam
+01:25:20 - Exercise 2: building the ice cream store server
+01:36:07 - Testing the store server from Copilot
+01:40:22 - Testing with MCP Inspector in Codespaces
+01:44:40 - Testing with MCPJam
+01:51:46 - Troubleshooting forwarded ports
+
+Part 2 (https://www.youtube.com/watch?v=4lYrMsqWqQk)
+00:00 - Troubleshooting forwarded ports (continued)
+03:24 - MCP Apps and elicitation
+04:03 - MCP as a collaboration protocol
+05:36 - Elicitation: form mode and URL mode
+08:56 - Elicitation demo in FastMCP
+12:43 - MCP Apps and how they render
+14:26 - Building apps with FastMCP and Prefab
+18:59 - Exercise 3: inventory chart and purchase confirmation
+30:19 - Agent skills
+31:52 - How agents load skills and where skills live
+35:27 - Pairing skills with MCP tools
+36:53 - Skills over MCP and agent plugins
+40:48 - Exercise 4: writing and serving an event shopping skill
+51:59 - Next steps: deploying MCP servers
+54:26 - Security considerations
+55:30 - Further learning
