@@ -38,7 +38,7 @@ Follow these steps in order. Cache all intermediate outputs in `<presentation_fo
   ```bash
   uv run .github/skills/fetch-slides/fetch_slides.py <url> <presentation_folder>/outputs
   ```
-  This produces `slides.pdf` (and `slides_content.md` for RevealJS URLs).
+  This produces `slides.pdf` (and `slides_content.md` plus `slide_images/` screenshots for RevealJS URLs).
 - If **slides** is a local file path (relative to the presentation folder), use it directly.
 - Skip if `<presentation_folder>/outputs/slides.pdf` already exists.
 
@@ -50,7 +50,7 @@ Split the PDF into individual PNGs:
 uv run .github/skills/convert-slides-to-images/convert_slides_to_images.py <pdf_path> <presentation_folder>/outputs/slide_images
 ```
 
-Skip if `<presentation_folder>/outputs/slide_images/` already contains `slide_*.png` files.
+Skip if `<presentation_folder>/outputs/slide_images/` already contains `slide_*.png` files. For RevealJS URLs, Step 1 already captured the slide images as screenshots, so skip this step (the print-pdf rendering can misplace theme decorations).
 
 ### Step 3: Extract transcript
 

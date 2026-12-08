@@ -1,0 +1,2661 @@
+[00:00] So this is a workshop about building MCP
+[00:03] servers in Python. Uh many people are uh
+[00:06] you know new to MCP and I like to make
+[00:08] sure everybody's had an experience
+[00:10] building at least one MCP server uh
+[00:12] because I'm a big believer in MCP. I
+[00:14] think that it's become a big building
+[00:16] block of our ecosystem now.
+[00:19] Uh oh, sorry. Um that was my Okay, so
+[00:24] Discord will pipe through the sounds
+[00:26] from my computer because I guess Discord
+[00:27] is used for gamers. Uh, so if you ever
+[00:30] hear a giggle, that's the sound of my
+[00:32] child giggling because every time one of
+[00:34] my coding agents stops, I have it play
+[00:37] her giggle. So if you hear the giggle,
+[00:40] that's uh that's my four-year-old's
+[00:42] giggle. Okay.
+[00:45] Wait, why? Oh, it's because my
+[00:46] automations are going off this morning.
+[00:48] All right, let me just quit my agent.
+[00:50] Okay. All right.
+[00:53] Can be a little distracting. All right.
+[00:56] So, my name is Pamela Fox. I'm a
+[00:58] principal cloud advocate at Microsoft
+[01:01] and I focus on showing people how to use
+[01:03] the many different developer tools that
+[01:05] come out from Microsoft and GitHub. Um
+[01:08] whether that's Azure or Foundry or
+[01:10] GitHub Copilot, VS Code. Uh you know
+[01:13] there's quite a lot of interesting
+[01:14] developer tools that Microsoft comes up
+[01:16] with and I like figuring out how to you
+[01:19] know use them as a developer especially
+[01:21] with Python because Python is what I use
+[01:23] the most professionally these days. Um
+[01:26] before Microsoft I taught Python at UC
+[01:28] Berkeley to a class of 2,000 students.
+[01:31] That was super interesting, good way of
+[01:33] learning it very deeply. Uh I was one of
+[01:35] the early or engineers at Corsera which
+[01:37] was first written in Python. Uh I also
+[01:39] worked at Khan Academy where I made the
+[01:40] programming courses and was an engineer
+[01:42] and that was also with Python back end.
+[01:45] And then my first job was at Google
+[01:47] developer relations on the maps API. Uh
+[01:50] so you know you can uh follow me online
+[01:53] and connect online if you want to you
+[01:55] know keep up the conversation after. Uh
+[01:57] now I'd like to know who is here in the
+[02:00] audience. So if you could introduce
+[02:02] yourself in the chat these are some
+[02:04] suggestions of what to say but really
+[02:06] you can write whatever you want. It's
+[02:08] just nice to um see who's out there. Uh
+[02:11] so name location. If you have a favorite
+[02:14] coding agent, that is helpful to try
+[02:15] because I tested this workshop with a
+[02:17] few different coding agents, but there
+[02:19] were only so many different ones I could
+[02:21] try. Um, so, uh, it's good to know where
+[02:24] people are coming from. Um, and it's
+[02:27] always fun to make up new meanings for
+[02:29] MCP. I've got like a lot of collages of
+[02:31] all the different meanings people come
+[02:32] up with.
+[02:35] And now I get to see lots of people are
+[02:37] typing. Thank you, Leila, for starting
+[02:39] it off. GitHub copilot, only one you're
+[02:41] allowed to use. Well, you know, we love
+[02:43] that Microsoft. Um, but that's good
+[02:45] because that's actually one I tested
+[02:47] this the most with. More crazy people.
+[02:49] Nice. Very good. I want to make like an
+[02:53] MCP Christmas sweater that has Santa
+[02:56] saying more cookies, please. And then,
+[02:59] you know, he's waiting for his cookies
+[03:00] and milk.
+[03:03] Oh, Christina, my first girl development
+[03:05] workshop in SF. Yay. I know. We haven't
+[03:08] brought back the workshops in SFA
+[03:11] because now at this point like we're not
+[03:12] teaching coding anymore although we are
+[03:15] today. This is actually for prepping for
+[03:17] this workshop was like the first time
+[03:19] I've written actual code um like to test
+[03:22] it test out each of the steps. I was
+[03:23] like oh yay I can still do it even using
+[03:25] Vim.
+[03:27] Um
+[03:29] all right we can see a few more folks
+[03:31] typing here. Yeah.
+[03:34] uh most of the times the end just ends
+[03:36] up just not being efficient enough to
+[03:38] for me to handw write the code, but it
+[03:40] is it is it's pleasing.
+[03:45] I'll wait for a few more intros. Okay,
+[03:46] we got Mike from Pennsylvania using
+[03:48] Cloud Code. Okay, I did test out Cloud
+[03:50] Code last night. Uh because I think
+[03:52] that's the, you know, the most popular
+[03:54] coding agent these days. Uh although all
+[03:57] of these are available in different
+[03:58] forms. So cloud code, you know, you
+[04:01] might be using the CLI, you might be
+[04:02] using the app, you might be using um
+[04:04] both, right? And I actually asked on
+[04:06] Twitter last night because I was trying
+[04:08] to figure out what to um what to test it
+[04:11] on. Uh so I was like, oh, when people
+[04:14] say cloud code, do they mean the CLI or
+[04:16] the app? And the responses were very
+[04:18] varied.
+[04:20] Uh we have another cloud code. Okay, I'm
+[04:23] definitely glad I tested that. All
+[04:24] right, Michael used the CLI. I did I
+[04:27] ended up ripping the CLI instructions
+[04:29] out and just doing the app instructions.
+[04:31] Um uh but uh you know we should be able
+[04:35] to do this in both. Um there's just some
+[04:39] things that uh work in one versus the
+[04:42] other and I can tell you when we get to
+[04:44] it.
+[04:47] Got a few more people typing here.
+[04:59] Yeah, you can. Wait, where? How do I
+[05:00] show the replies? Replies. Nope. I'm so
+[05:04] good at Twitter. All right.
+[05:07] No, give up.
+[05:11] Uh, Jean Yan, uh, Cloud Code, Open Code,
+[05:14] and Zed, MCP, many complex problems.
+[05:16] Yep, that it's solving, of course.
+[05:23] And we've got
+[05:26] one more person typing
+[05:29] N Argentina cloud code
+[05:33] ammo chico California cloud code mostly
+[05:36] cool principal very nice
+[05:42] and I'm in California as well that's
+[05:44] where I'm doing the stream from. I think
+[05:47] this is the very end of Pi Ladies Con.
+[05:49] We're the very last slot, right? So
+[05:52] maybe you've all been able to join some
+[05:54] of the earlier stuff for the conference.
+[06:07] All right, we'll do one more minute
+[06:09] waiting for intros.
+[06:12] Okay, so Christian says this is the last
+[06:13] workshop and there's still sprints
+[06:14] going. We got Marta from Poland. This is
+[06:17] late for you. Claude, Windserf, Notebook
+[06:19] LM, and ChatgBT.
+[06:22] Most common practice.
+[06:25] Oh, Windsorf. Yeah, I forgot about that
+[06:27] one. I used Notep LM the other day. It's
+[06:30] pretty fun.
+[06:33] We got AA Netherlands, Claude Cod, or
+[06:36] Kira
+[06:38] first MCP, more conscious people. Nice.
+[06:47] So, you use Kirao, but I assume you
+[06:49] don't use for you don't actually work
+[06:51] for Amazon. I know I've talked to people
+[06:52] about Amazon and they say it's very
+[06:53] helpful when you work on Amazon at
+[06:55] Amazon because it's really well
+[06:57] customized for it. U but I didn't know
+[06:59] how many folks were using it outside of
+[07:01] Amazon. Uh they do have some great uh MC
+[07:04] maintainers at um Kuro. So Claire Claire
+[07:08] Grundig is the MC maintainer that works
+[07:12] on
+[07:13] no not Claire Grundig sorry the other
+[07:15] one is ah I'll get it it's a different
+[07:19] Claire MCP live because we had her give
+[07:21] a talk uh so it is Claire Lori sorry so
+[07:25] Cla Lori she works on Kero and she also
+[07:28] is a maintainer on MCP and does MC the
+[07:31] MC event spec so she gave this really
+[07:33] nice talk um about MC MCP events.
+[07:38] Uh, Griselda uses Claude or notebook LM
+[07:41] MCP. More clues, please. All right.
+[07:44] Okay, cool. So, thank you for all the
+[07:46] intros. If you haven't introed yourself
+[07:48] yet, feel free to put an intro in the
+[07:50] chat and let's keep going. So, uh, our
+[07:55] agenda today, we did our welcome for 10
+[07:58] minutes. We're on we're on track. Uh,
+[08:00] we're going to do a MCP 101 and then an
+[08:04] exercise. So, I think what I'm going to
+[08:06] do for the exercises is do them like
+[08:09] with you and try to do them, you know,
+[08:11] really slowly so that um, you know,
+[08:14] hopefully we're kind of doing them along
+[08:16] because normally I would do this like I
+[08:17] did this workshop at PCON and there we
+[08:20] were actually in person and so, you
+[08:22] know, I everybody worked on exercises on
+[08:24] their own and we wandered around the
+[08:25] room checking to see who needed help.
+[08:27] Um, but given that we're virtual, uh, I
+[08:30] think we'll, you know, I'll do it in in
+[08:32] front of you and then, um, and then
+[08:34] hopefully at the pace at which people
+[08:37] can roughly follow along.
+[08:39] Um, let's see. Uh, yeah. So, we're going
+[08:43] to, you know, first we're going to use
+[08:44] MCP servers because some people haven't
+[08:46] necessarily use them yet. So, we want to
+[08:47] make sure we can do that. Then, we're
+[08:49] going to build our own MCP server in
+[08:50] Python. Um, and then we're going to take
+[08:53] a break at one point. Um, this might
+[08:56] might also just depend on when I need a
+[08:57] bio break since it's a three-hour
+[08:59] workshop. So, uh, we'll see. Uh, then
+[09:02] we're going to talk about MC apps and
+[09:04] elicitation, which makes your servers
+[09:06] more interactive, and we'll do that in
+[09:07] an exercise. Then we're going to talk
+[09:09] about agent skills and multiple ways
+[09:11] that you can use that with MCP, and
+[09:13] we'll do that in exercise. And then we
+[09:15] have some next steps. So, that is the
+[09:20] approximate plan for today. Um but this
+[09:22] is you know a small audience and um you
+[09:27] know I think if at any point when
+[09:30] there's questions you can put them in
+[09:31] the chat or you can request to speak on
+[09:34] Discord. There's a little button you
+[09:36] should see. Uh so do feel free to uh ask
+[09:40] questions. Uh, I have a it recording,
+[09:43] but that's just to share with um the Pi
+[09:46] Ladies Con attendees um just because
+[09:49] sometimes what people will ask to be
+[09:51] able to uh rewatch anything in case they
+[09:54] had to drop off.
+[09:57] All right, so let's talk about MCP101.
+[10:03] Now, the thing is in order to explain
+[10:05] MCP, I actually need to first talk about
+[10:08] how AI agents work. And I like to make
+[10:10] sure that we have a base understanding
+[10:12] of how agents work because that really
+[10:14] helps explain why MCP works the way it
+[10:17] does. Right? So an agent is um a program
+[10:22] that uses an LLM in order to call tools
+[10:26] in a loop in order to achieve a goal. So
+[10:28] it keeps calling tools, keeps calling
+[10:30] tools until it finally decides that it
+[10:32] doesn't need to call any tools and that
+[10:34] it has, you know, the the answer for the
+[10:37] original user query, right? So that is
+[10:40] basically the the standard identic loop
+[10:42] and that's what we usually mean when we
+[10:45] say agent right Simon Willis from the
+[10:47] Python community um you know basically
+[10:50] has this blog post where he realized
+[10:52] we'd finally decided on the definition
+[10:54] of agent uh this was 2025 and so that's
+[10:58] the definition I go with as well so it's
+[11:00] the basics of an agent um but we often
+[11:02] augment agents by giving it uh you know
+[11:05] access to more context maybe we give it
+[11:06] memory which is kind of remembering
+[11:08] little tidbits about, you know, best
+[11:10] practices or a user's preferences. Uh,
+[11:13] and a lot of times we have human
+[11:14] approvals, right? So, at some point the
+[11:16] LM might ask, you know, for approval to
+[11:18] run a tool, right? Or it might ask for
+[11:20] the user for a question or, um, you
+[11:22] know, ask for, you know, do you want us
+[11:24] to go ahead, right? Um, but at the heart
+[11:27] it is a tool calling loop.
+[11:33] Now at this point in 2026
+[11:37] uh you know I think most people have
+[11:38] used some sort of agent and it sounds
+[11:41] like all of you have used an agent right
+[11:43] so we've got coding agents and that's
+[11:45] what developers tend to use the most
+[11:46] right gith co-pilot claude codeex pi uh
+[11:50] we had you know also mentions of wind
+[11:52] surf notebookm
+[11:54] right and then there's the more
+[11:56] consumerf facing agents like uh these
+[11:59] chat bots and these kind of vary in
+[12:00] whether you call them an agent these
+[12:02] days most of them do have access to
+[12:03] tools. I'd say they all have access to
+[12:05] tools. So, I would call them an agent.
+[12:06] So, chat GBT, it's got tools like web
+[12:09] search uh and code interpreter. Uh M365
+[12:12] co-pilot, it's got tools where it can
+[12:14] access your M365 data and also the web.
+[12:17] Gemini, similarly, it's got tools where
+[12:19] it can access, you know, your Google
+[12:20] account, right? So, these chat bots have
+[12:23] evolved into agents because they've
+[12:25] acquired these tools that are
+[12:26] particularly helpful for it.
+[12:29] Uh and then there's assistants that kind
+[12:31] of you know go one step beyond a uh just
+[12:35] a basic kind of chat experience and they
+[12:37] often have things like a daily cron job
+[12:40] or can they you know and or really
+[12:42] really tight integration so they have
+[12:44] like way more power and autonomy right
+[12:46] so I would say these assistants what
+[12:47] separates them is like a higher level
+[12:49] autonomy which also means a higher risk
+[12:51] when you so when you found when you hear
+[12:53] about you know people's agents going
+[12:54] wild typically it's one of these
+[12:56] assistants because people have given
+[12:57] them a lot more autonomy, right? Could
+[13:00] be a good thing, could also be a bad
+[13:01] thing depending on what sort of access
+[13:03] you give them, right? Um, so these days,
+[13:06] uh, you know, it started off with Open
+[13:07] Claw and then Hermes. Those are both
+[13:09] kind of these open harnesses. And then
+[13:11] you've got the more, um, you know,
+[13:12] consumer non-open source ones like
+[13:14] Metamuse and Crockpot and, uh, I'm sure
+[13:18] there's many other open source ones now
+[13:20] as well that people may be may be using.
+[13:23] Uh so you know at this point I think
+[13:25] agents are uh becoming a somewhat of a a
+[13:28] daily driver for many people not just
+[13:31] developers.
+[13:34] Now as developers you we can also build
+[13:36] our own agents which can be helpful if
+[13:38] we're doing something you know we have
+[13:40] some sort of workflow um on a server
+[13:43] that would benefit from an agentic loop
+[13:46] or if we're building our own like
+[13:47] specialized front-end chat interface for
+[13:50] users. Um, so these are the frameworks
+[13:53] that I use the most often uh for Python
+[13:56] agents. So lang chain that was kind of
+[13:58] the original LM Python framework and
+[14:01] it's available in Python and JavaScript.
+[14:03] Uh, at Microsoft we have a framework
+[14:04] called the Microsoft agent framework as
+[14:06] you can imagine it integrates very well
+[14:08] with Microsoft technologies. That's why
+[14:10] I often end up using it and that's
+[14:11] available in a bunch of languages. And
+[14:13] then pidantic AI that comes from our
+[14:15] friends at pedantic who created that
+[14:17] library which uh we we know well in
+[14:20] Python land for base model and that one
+[14:22] is very good particularly if you like
+[14:24] type safety because obviously pedantic
+[14:26] cares a lot about type safety. So uh we
+[14:29] aren't going to be building agents an
+[14:31] agent oursel in this workshop but you
+[14:33] know I wanted to throw it out there that
+[14:35] you know as Python developers if we
+[14:37] realize we need our own agent we can do
+[14:39] that. What I am discovering is because I
+[14:41] did used to spend a lot of time showing
+[14:43] people how to make agents in these
+[14:44] frameworks and I have to say these days
+[14:46] more people are building context for
+[14:49] agents as MCP servers than are building
+[14:51] agents themselves because what we've
+[14:53] discovered is that actually what most
+[14:54] people want to do is they want to use
+[14:55] their favorite agent right you know you
+[14:57] want to use your cloud code or your
+[14:59] Gemini or whatever like that's your
+[15:00] favorite agent but you want to have it
+[15:02] given access to the tools and data it
+[15:05] needs right so I actually think
+[15:06] increasingly it's more important for us
+[15:08] to learn how to build MCP servers than
+[15:12] to build agents yourself. There's still
+[15:14] times where you may be building an agent
+[15:15] yourself. Um, but it I'm finding it's
+[15:18] more frequent that people are building
+[15:20] MCP servers.
+[15:22] So here we have an example of the
+[15:24] agentic loop just to make it really, you
+[15:27] know, clear what we mean by this agent
+[15:28] loop. So the user says um, you know,
+[15:31] this is from a bakery. Uh, so you
+[15:33] imagine that a chatbot for a bakery. So
+[15:35] can I reorder my last bakery order for
+[15:37] pickup today? So the LM will see okay
+[15:40] it's got a bunch of tools for bakery. So
+[15:42] first the LM is gonna find this you know
+[15:44] current customer like okay let's find
+[15:46] this Pamela customer okay and it finds
+[15:48] you know finds out my ID okay and then
+[15:50] the LM all now that I've got the you
+[15:52] know user's ID really this should be
+[15:54] like an off dance but you know it got
+[15:56] the user's ID and then it says all right
+[15:57] what was the last order of this customer
+[15:59] and that calls the database gets back a
+[16:01] list of orders then it checks the
+[16:03] inventory to see if it has it today. So
+[16:05] that's another tool call uh and we get
+[16:08] back the result from the database again
+[16:10] and then the LM says oh we need a
+[16:12] substitute for this one and the tool you
+[16:15] know queries its knowledge base and
+[16:16] finds the substitute right so the job of
+[16:19] the LM here is just to say what tool to
+[16:22] call and what arguments to pass the LM
+[16:24] itself is not the one calling the tool
+[16:27] it is only saying here's the tool name
+[16:29] and here are the arguments that is the
+[16:31] only job of the LM and then the LM
+[16:34] finally decides decides that it has
+[16:35] enough information and answers like oh I
+[16:39] can do it but only with sourdough do you
+[16:40] want me to place it right so the job of
+[16:42] the LLM is to look at the tool
+[16:43] definitions decide which tools it can
+[16:45] call which arguments to call it and then
+[16:48] we are going to be the ones actually
+[16:49] executing the tools on our server right
+[16:53] um so this breaks it down a little bit
+[16:54] more more right so all the modern LMS we
+[16:57] use these days have been trained to
+[16:59] understand how to do this tool calling
+[17:01] mechanism right this is part of the
+[17:03] post-training process
+[17:04] where they're trained to see when you've
+[17:07] got tool definitions and you get a query
+[17:10] then you're going to you know look at
+[17:11] those tool definitions and see what's
+[17:12] the most useful tool to call right and
+[17:15] so they suggest it and then whoever is
+[17:17] executing this agent right so whether
+[17:19] it's the if it's like GitHub copilot or
+[17:21] cloud code um they're going to be the
+[17:24] one actually executing the tool right u
+[17:26] and then on the mp server it'll be the
+[17:27] server executing the tool so I just like
+[17:29] to make that point is that LLMs
+[17:31] themselves only suggest what tool calls
+[17:33] to make uh they're not the ones that
+[17:36] actually physically calls that function.
+[17:41] All right, so with all that background
+[17:43] um I'd just like to make sure we're on a
+[17:45] level stage there. That brings us to
+[17:48] MCP, the model context protocol. So that
+[17:51] is an open standard that tells agent
+[17:54] runtimes how they can discover tools
+[17:56] from a server and then how they can call
+[17:59] each of those tools, right? Um, and this
+[18:02] MCP, it came from Enthropic originally,
+[18:04] but it just took the industry by storm.
+[18:06] It was the first open standard that
+[18:08] people finally agreed on. It's nice to
+[18:12] see people finally getting along. It
+[18:14] doesn't happen that often in the
+[18:15] industry. Um, so you know, everybody
+[18:18] just got really really into it and now
+[18:20] there's just such wide support across
+[18:23] the across all the coding agents. uh it
+[18:26] still varies but generally you know
+[18:28] coding agents have gotten very much on
+[18:30] board with MCP and not just coding
+[18:32] agents just agents in general MCP has
+[18:35] become the standard protocol for them to
+[18:38] call tools from another server so you
+[18:40] can also think of that basically you
+[18:41] know we um when we came up with APIs
+[18:44] APIs over you know XML JSON etc these
+[18:47] like RPCs remote procedure calls uh MCP
+[18:50] standardizes the way that a server can
+[18:53] expose its data and function funality to
+[18:56] agents in an agentfriendly way. Now,
+[18:59] many people will ask like, "Oh, can't
+[19:01] you just use APIs?" But the thing about
+[19:03] APIs is they're not actually
+[19:05] standardized enough, right? What we're
+[19:07] going to see about MSP is MP really,
+[19:09] really standardizes at a level above
+[19:12] APIs where AI agents can really
+[19:15] consistently figure out what are the
+[19:17] tools they can call and how to call
+[19:19] them, right? Uh so many times if you
+[19:21] have an API it's very easy to build an
+[19:22] MCP server with that API uh with fast MC
+[19:25] you can even just point on your open API
+[19:28] uh you know schema um but it you know
+[19:31] it's still you know MCB is a more
+[19:33] specific protocol than API. The other
+[19:36] thing people will talk about is CLI. Why
+[19:38] can't you just point your AI agents at a
+[19:39] CLI? CLI only work locally. So for
+[19:42] coding agents sure like if it's you're
+[19:43] running locally you can point at a CLI
+[19:46] but many of these agents are operating
+[19:47] over a network and they need to access
+[19:50] you know data on another network and
+[19:52] there it's really helpful to have a
+[19:54] protocol that works over HTTP.
+[19:58] So let's come up with you know uh
+[20:01] understand the general MCP architecture
+[20:04] and some terminology that we'll be
+[20:05] using. So we have the MCV servers,
+[20:09] right? That's what we'll be building
+[20:10] today. Um so MCV server can have tools,
+[20:14] prompts, resources. Now it can have
+[20:16] skills. Uh so uh you know it it hosts
+[20:19] all these things that are useful for the
+[20:20] agent. And then on this side we have the
+[20:22] MCP host. So an MC host, an example of
+[20:25] MCP host would be cloud code, um GitHub,
+[20:29] Copilot, Kira. That's basically the
+[20:32] application that is capable of
+[20:34] connecting to MCP. And then when it
+[20:36] actually wants to make a connection to a
+[20:38] server, it creates an MSP client, right?
+[20:40] So it makes a separate MSP client for
+[20:43] each server that it wants to connect to.
+[20:45] And that client will send its
+[20:48] operations, it's all its requests over
+[20:50] the MSP protocol, right? Um so sometimes
+[20:54] I'll use host and client kind of
+[20:55] interchangeably, but basically the host
+[20:57] is the actual, you know, program that
+[20:58] you're using the application. Um, and
+[21:02] the client, you know, is typically in
+[21:04] Python, it's actually like an MCV client
+[21:05] class that can open a connection to a
+[21:07] server and send those requests. And
+[21:09] you'll open up one client per connection
+[21:11] just to manage that.
+[21:16] So here we can look at what the request
+[21:19] flow looks like for that, you know,
+[21:21] communicating over MCP, right? So we've
+[21:23] got an MP client and so when you you
+[21:25] know first add MP server to an agent the
+[21:28] first thing it needs to know is what
+[21:30] tools are available from that server. So
+[21:33] step one is discovering tools. So to do
+[21:36] that it's going to send this HTTP
+[21:38] request and uh it's going to do this
+[21:42] over HTTP using JSON JSON RPC. So it
+[21:45] says okay I you know want to call the
+[21:48] method tools.
+[21:50] So it sends that to MCP server. The MCU
+[21:52] server returns back and a list um of all
+[21:56] of its tools. And for each of the tools,
+[21:58] it's going to give a name, a
+[21:59] description, and the input schema, which
+[22:02] is the arguments, right? Uh and so that
+[22:04] way, you know, the MCB client now knows
+[22:06] like, oh, okay, this server has these
+[22:08] three different tools that might be
+[22:10] useful for future calls. And then if the
+[22:12] LM says, "Oo, I want to call one of
+[22:14] those tools." Then the client will say,
+[22:16] "Okay, all right. I'm going to tool and
+[22:19] here's the parameters uh that I'm
+[22:21] sending. Here's the name of the tool.
+[22:23] Here's the arguments that the LM
+[22:24] suggested." It sends that to the server.
+[22:26] The server does some execution and then
+[22:29] returns back whatever results it wants
+[22:31] to from that tool call and then the
+[22:34] client will send that to the LM. So I
+[22:36] see a question from Leila. Can a client
+[22:38] request more than one MCP server? Uh, so
+[22:42] uh you know the the host can certainly
+[22:45] connect to multiple servers, but I've
+[22:46] only ever seen um MCP clients and MCP
+[22:49] servers um have onetoone connections
+[22:54] uh there just because of the the you
+[22:57] know the way that they they construct
+[22:59] the session like usually I think it's
+[23:01] usually like an h HTTBX session that's
+[23:03] associated with each of them. So um let
+[23:07] me see Python MCP SDK
+[23:10] MCP client
+[23:13] uh
+[23:14] MCP
+[23:16] right so typically you'd use something
+[23:18] like this um just to make it really
+[23:20] concrete right um we won't be writing
+[23:23] this code today because this is like
+[23:24] really like code that would be inside an
+[23:26] agent um but if you you know you say a
+[23:28] client right so t see how this client
+[23:31] has a onetoone um mapping to a server so
+[23:34] you're saying this is a client for this
+[23:36] server and then you're going to call
+[23:38] tools on this client. Um so yeah so in
+[23:41] this case it is
+[23:44] uh connecting to
+[23:46] yeah it connects to only to a single
+[23:48] server the way it's implemented.
+[23:51] Uh Maruna asks how does it know which
+[23:53] tool to pick? Yeah great question. So
+[23:56] that's where you really want to get into
+[23:58] what we what we call that like um uh it
+[24:01] has different names like agent uh agent
+[24:04] experience, agent optimization. Um so
+[24:07] you want to have descriptive tool names,
+[24:10] right? Um so you know your your you know
+[24:14] your agent is going to be looking at all
+[24:15] these tools and trying to decide. So for
+[24:16] example in
+[24:19] um
+[24:22] right so if I look here this is in VS
+[24:25] code and GitHub copilot and I can see
+[24:28] right okay so under Gmail right I've got
+[24:30] this Gmail MCB server and for each of
+[24:33] them it has you know each of these has a
+[24:35] you know name and description and also
+[24:38] arguments. So the LM is going to get
+[24:40] sent all of these all of this
+[24:42] information when it's looking at each
+[24:44] user request to decide whether to use
+[24:47] it. So you want these to be like
+[24:49] descriptive, right? Um and you know
+[24:52] people kind of use different formatting
+[24:54] when they do it, but it basically this
+[24:55] is the art of being descriptive enough
+[24:57] without being too verbose because you
+[24:59] also don't want to send down like an
+[25:00] essay in that description um because
+[25:03] this is all going into the context
+[25:04] window of the LLM. Uh but you do want to
+[25:06] be decently descriptive. I think Chat
+[25:08] GBT recommended like what 500 words
+[25:12] perhaps. Um, you know, you don't you you
+[25:15] want it to be descriptive enough that
+[25:16] it's clear to an LLM when to call that
+[25:18] tool. Um, but you also just don't want
+[25:20] to go overboard, right? Um, some of
+[25:23] these are like really really basic,
+[25:25] possibly too basic. We'll find out. So,
+[25:28] you know, you do your first best attempt
+[25:30] at a description and then you can set up
+[25:31] evaluations to see um you know, whether
+[25:35] LLMs, you know, the the your target LMS,
+[25:38] your target agents are calling the tools
+[25:40] as much as you hope so. Um oh, let me
+[25:44] not open that. Uh so I did like for PI
+[25:47] AI, I did a talk about that so you can
+[25:51] see how I set up evaluation. Um,
+[25:55] oh, there's the talk blog. Okay, where's
+[25:58] the there? This one. Yeah. So, I did I
+[26:00] set up like formal evaluations. So,
+[26:02] there's various tools you can use to
+[26:04] um, you know, evaluate and see whether
+[26:07] you're doing a good job. But, you know,
+[26:09] you're you're going to start with your
+[26:10] best attempt at doing descriptive names
+[26:12] and and uh, descriptions. And then you
+[26:16] can set up evaluations for your target
+[26:19] models or agent harnesses and see you
+[26:22] know is it picking the tools when I
+[26:24] wanted to pick it and is it sending in
+[26:26] the right arguments right and if not
+[26:29] then you can improve your schema.
+[26:32] Uh and then also your question was are
+[26:34] there guidelines on how to name the
+[26:35] tools maybe similar to rest guidelines
+[26:37] to define endpoints. Um yeah, so you
+[26:40] know similar there is you want to be
+[26:42] descriptive and you want to consider
+[26:43] what other tools other people may have
+[26:45] in the space. I mean typically the LM's
+[26:46] going to present them in kind of a
+[26:48] namespaced way. So you know you don't
+[26:50] like you can see for web IQ like the
+[26:52] tool is simply called images. Uh but I
+[26:55] think usually to the LM it's presented
+[26:56] as like web IQ server colon images. So I
+[27:00] you know I think I think it would be
+[27:01] always better to be more descriptive. I
+[27:03] think these ones are better from
+[27:04] MSLearn, Microsoft Doc search, Microsoft
+[27:06] code sample search, Microsoft docs
+[27:08] fetch. Like that is really clear like if
+[27:09] you want to search Microsoft docs,
+[27:11] you're going to use this tool, right? I
+[27:13] think that's you know really
+[27:14] straightforward. So um you know I I
+[27:17] would say more more uh you know more
+[27:21] more specific is better. Um because also
+[27:24] there's just variation in the agents in
+[27:28] to whether they're going to like send in
+[27:29] information like if they're going to
+[27:30] kind of namespace the tool names when
+[27:32] they send to the LM or not. So I think
+[27:34] these tool names are nice because
+[27:35] they're just you can just look at them
+[27:37] standalone and see exactly what they do.
+[27:40] Uh the other tricky thing is if you are
+[27:41] porting over a REST server like trying
+[27:43] to decide how that maps to MCP tools,
+[27:45] you can start off with a onetoone
+[27:47] napping but you might find that you
+[27:49] might want to change some tools,
+[27:50] condense some tools, merge some tools um
+[27:53] especially if your REST server exposes,
+[27:54] you know, quite a lot of endpoints,
+[27:56] right? So we we have different
+[27:57] approaches for that um for like our our
+[28:00] um our Microsoft
+[28:03] um MCP servers because sometimes, you
+[28:05] know, our APIs expose way too many
+[28:07] tools. So when we turn them into an MCP,
+[28:09] we end up merging some of those. Uh so
+[28:11] there's all really great design
+[28:13] questions here and I I think a lot of it
+[28:15] is that we're learning this together,
+[28:16] right? So it's these are good questions.
+[28:18] I ask these of the community all the
+[28:19] time, too.
+[28:22] All right. So um so yeah, so as I
+[28:25] mentioned, you know, we um the there is
+[28:28] a variety of MP clients. The there's a
+[28:30] lot of great support for MP there.
+[28:32] Obviously Claude supports it very well.
+[28:35] Um, VS Code generally is a great
+[28:38] supporter of MCP. Um, so it's why it's
+[28:40] good for developing MCP. Um, we've also
+[28:43] got like inspectors that work with it.
+[28:45] Now, the where the place I currently go
+[28:48] to check is canuse.dev. This comes from
+[28:51] the folks at mcpjam. They put this
+[28:53] together a few months ago. And um this
+[28:56] is this is inspired by the uh canuse.com
+[29:00] which you might know if you've done full
+[29:01] stack development which this was to
+[29:04] query features available in web browsers
+[29:06] because we have basically a similar
+[29:08] similar you know debate here right is
+[29:10] like oh there's this like fancy new
+[29:12] functionality in the latest version of
+[29:14] CSS3. Can I use it in the browsers I
+[29:17] care about? Right. So that's what
+[29:18] inspired um this one here. How do I get
+[29:21] to light mode? What? I'm gonna yell at
+[29:24] them if they don't give me light mode.
+[29:25] Okay. Where's
+[29:29] I have a hard time with dark mode. All
+[29:30] right. I'll I'll deal. Um Okay. So, uh
+[29:35] you know, so you can you can pick on,
+[29:36] you know, pick on the clients that you
+[29:39] are targeting, right? And you can see
+[29:41] how well things are supported. And um
+[29:44] and yeah, and this is also what I was
+[29:46] looking at last night when I was
+[29:47] deciding which version of Cloud Code to
+[29:49] look at.
+[29:51] So this I find super super helpful.
+[29:57] All right. So now let's talk about
+[30:01] connecting coding agents to MCP.
+[30:05] Uh so I'll show you just actually like
+[30:10] show you how I would connect some coding
+[30:11] agents um to give you some ideas. All
+[30:14] right. So let's start up with VS Code.
+[30:20] Let me do a new window here.
+[30:24] So, there's a few different ways. I
+[30:26] mean, generally in all these coding
+[30:27] agents, you're going to find there's
+[30:29] multiple ways of connecting MCP. Uh, so
+[30:31] one way you can actually um Oh, it says
+[30:36] MCP servers have moved. Okay, I guess we
+[30:38] just changed that. All right, so now,
+[30:41] okay, here's the way you do it in VS
+[30:43] Code. These things change every day. All
+[30:45] right. So, in VS Code in with GitHub
+[30:47] Copilot, there's this kind of looks like
+[30:50] a puzzle to me. It's the customizations
+[30:52] menu. So, right now it's in the chat
+[30:54] box. So, I click on that one. And then
+[30:57] here, this actually brings up a
+[30:59] customizations gallery. And this
+[31:01] includes both MCP and skills, right? So,
+[31:03] if we go to MCP servers, um, you know, I
+[31:07] could browse and find,
+[31:10] you know, more MCP servers I could
+[31:12] connect, right? be like, "Oh, I work
+[31:14] with Atlassian or ADO or Box," right?
+[31:17] So, you know, you're finding different
+[31:19] servers and there's different
+[31:20] marketplaces here. And you might also,
+[31:22] if you work for an organization, you
+[31:24] might actually have an internal MP
+[31:25] marketplace, right? That lists internal
+[31:28] MP servers because there's many
+[31:29] organizations that u build their own MP
+[31:32] servers and marketplaces, right? Um, but
+[31:34] these are, you know, here I'm just
+[31:36] pulling uh I think mostly from the
+[31:38] public ones here. So this would be one
+[31:40] way is to you know actually find it you
+[31:42] know in this UI and then connect to it
+[31:44] and then you would see it listed under
+[31:47] this MCP servers list here.
+[31:50] That is not the way I use obviously
+[31:52] since I couldn't find it. The way I do
+[31:55] it is I configure um well two different
+[31:59] ways. So one is I you know you can do
+[32:02] MCP ad server and uh no I'll just open
+[32:06] up MCP open user configuration. Okay so
+[32:09] there's two there's a couple places you
+[32:12] might have um a user configuration. So
+[32:16] this is the global one. So right now
+[32:18] it's stored like on a Mac it's stored
+[32:19] under copilot mpconfig.json.
+[32:22] So here you can see a bunch of MCP
+[32:26] servers and most of them I've actually
+[32:28] disabled because I was just testing
+[32:30] stuff but some of them are you know
+[32:32] still working here. Some of them have
+[32:34] API keys hard. Yeah, this is why it's
+[32:36] tricky. Okay, here we go. There. Um
+[32:40] uh so this is where you would do your
+[32:42] configuration for servers. And you can
+[32:44] see I say like okay here's the URL. A
+[32:46] lot of these are like internal Microsoft
+[32:48] um servers that I put up for demos. Uh
+[32:51] we've got the GitHub MCP server, right?
+[32:53] Uh Dcope, I was playing with that. So
+[32:55] this is how I tend to configure it. Now
+[32:58] your other option is that you might
+[33:01] define your MCP servers on the level of
+[33:06] the um you know of the repo itself,
+[33:11] right? So if you're working on a repo
+[33:13] and
+[33:15] you
+[33:17] um you know you want to always associate
+[33:20] a particular server with that repo what
+[33:22] you can do is make thismp.json
+[33:24] file and this mpc.json this is actually
+[33:27] a standard across multiple coding
+[33:29] agents. So this is a nice one to use. So
+[33:31] if you know that a particular repo
+[33:33] should always be used with particular
+[33:35] MCP servers then you could make this
+[33:37] mcpv.json JSON file and that way every
+[33:40] time you open that repo, you know, it
+[33:42] would be starting up those MC servers,
+[33:44] right? Um, so you don't always want
+[33:47] this, you know, if it's like a if you
+[33:49] got like a shared repo and you know,
+[33:51] your your colleagues don't necessarily
+[33:53] want those servers. Um, but it can be
+[33:55] really helpful for some cases, right? So
+[33:58] here I've got, you know, this um JSON
+[34:02] defined here. It says here's my servers.
+[34:03] You can see it automatically started
+[34:05] running this server. This is the
+[34:06] Microsoft learn server. And now that
+[34:09] that's in there, now I can ask a
+[34:12] question from it like okay um you know
+[34:16] does a support NCP check MSARD docs?
+[34:21] Okay.
+[34:25] And we can also now check the
+[34:26] customization window and be like okay
+[34:28] and you can see here in the
+[34:29] customization window it does show that
+[34:31] under this workspace we have a single MC
+[34:35] server enabled right um and this one
+[34:39] actually overlaps with one I have
+[34:40] globally configured too but that's fine
+[34:42] it'll deal uh so yeah you do and then
+[34:45] also there's built-in MP servers so here
+[34:47] you can see there's multiple ways you
+[34:49] could be connecting to MSP servers
+[34:53] uh so here you can see that um you know
+[34:56] it did call the server. Uh I think in
+[34:59] this case um it called the one that was
+[35:03] defined on the you know user level just
+[35:06] because it found two um but they're the
+[35:08] same server. So that works out.
+[35:12] Uh let's see. All right. So that is VS
+[35:15] Code um or and GitHub Copilot. Generally
+[35:18] this should work across the GitHub
+[35:20] copilot surfaces. Now let's look at
+[35:23] cloud code because a lot of people
+[35:24] mention cla.
+[35:27] So cloud code also supports msp.json.
+[35:30] Um and so uh these ones here uh these
+[35:35] three here are all in my mcp.json for
+[35:39] the current repo that I'm working in. So
+[35:41] you can see three different ones. So
+[35:43] that's one option is the mcp.json. The
+[35:46] other option with cloud code. Um, now
+[35:51] remember I've only been using Cloud Code
+[35:53] for 12 hours, so give me a second to
+[35:57] remember how to do this. Uh, I think
+[36:00] maybe settings and then
+[36:03] I'm just trying to find the connect
+[36:04] plugins. Okay, so they call them
+[36:06] connectors. I think connectors is like I
+[36:08] don't know the more user friendly term.
+[36:11] Um, so what you can do is browse. Okay,
+[36:14] explore. So there's this explore tab and
+[36:17] the explorer tab has a connectors
+[36:20] underneath it. And so these are all
+[36:24] called connectors but I connectors would
+[36:26] be wrapping MSP servers underneath it
+[36:29] most of the time. Uh and then you can
+[36:31] also do add oh here we go add custom
+[36:33] connector right so if we do add custom
+[36:35] connector you can see immediately that
+[36:37] this is an MCP URL. It says
+[36:39] mcbp.agample.com/mcp.
+[36:41] So very clearly this is an MCP URL. So
+[36:44] you could add the server URL here and
+[36:47] then it would probably give you um
+[36:49] options to specify more advanced
+[36:51] parameters of it. Right? So with all
+[36:54] these coding agents, there's usually
+[36:57] multiple ways of doing it. And of
+[36:58] course, if you're using the cloud code
+[36:59] CLI, then that has a um that has an
+[37:04] actual
+[37:06] uh like I think it's MCB add thing blah
+[37:09] blah blah, right? So claude MCB add and
+[37:13] you specify if there's an HTTP server
+[37:14] and you give the URL to it and you can
+[37:16] give additional parameters right. So if
+[37:18] you are using the CLI you'll find that
+[37:21] there is a way to add it via the CLI and
+[37:24] then a lot of times when you're inside
+[37:25] the CLI yeah you have this SLMCP.
+[37:28] Um so you know this is how it works for
+[37:30] cloud code uh we have a GitHub copilot
+[37:32] CLI where it also look works really
+[37:34] similar to this or maybe exactly the
+[37:36] same. Um, and yeah, so hopefully that
+[37:41] gives you an idea of like kind of where
+[37:42] to find your MCP connections uh inside
+[37:46] of coding agent. Uh, you know, I think
+[37:48] generally a lot of them have support for
+[37:50] both repo specific MCP servers and you
+[37:53] know user userwide MCP servers. And so
+[37:57] that's something you want to think about
+[37:58] is whether you know for me a lot of
+[38:00] times MC servers are ones that I do want
+[38:02] across all of my projects. Um but that's
+[38:05] a decision that you can make.
+[38:09] All right. And then we saw the same
+[38:10] thing for cloud code desktop
+[38:13] where we add those servers and then we
+[38:15] can use them.
+[38:18] Uh so you know here we have just a few
+[38:21] more examples. I think nobody actually
+[38:22] mentioned codecs which is good because
+[38:25] that was the one I was thinking of
+[38:26] adding as well but I didn't have time to
+[38:28] check it. Um, but you know, generally
+[38:30] we're going to find that the the way of
+[38:31] adding them is pretty similar across
+[38:34] them.
+[38:36] Now, you shouldn't just add an MC server
+[38:39] willy-nilly. Um, because an MC server
+[38:42] oftent times, you know, like one, it's
+[38:44] bringing new context into your agent and
+[38:46] so you want to trust that context
+[38:47] because even if it's, you know, public
+[38:49] context, it could have like prompt
+[38:51] injection in it, right? Um, so you don't
+[38:53] want to just add, you know, anyone's MCP
+[38:55] server. Uh and then two many MCP servers
+[38:58] are authenticated servers where you're
+[39:00] actually like you know passing in your
+[39:02] key or doing an OOTH login and in that
+[39:05] case it's got access to your actual user
+[39:07] data right um so given it has access to
+[39:11] your user data like well you want to be
+[39:12] really really careful about that
+[39:13] especially you have the ability to do
+[39:14] like you know destructive operations so
+[39:17] you don't want to just decide to give
+[39:20] access to your data um unless you like
+[39:24] really trust it right so you know You
+[39:26] want to think about what access does it
+[39:27] have? Does it have access to read tools
+[39:30] or also write tools? And what, you know,
+[39:32] what havoc could it possibly wreak?
+[39:37] Uh, now many agents will, you know, have
+[39:40] the ability for you to say like, oh, I
+[39:42] want to inspect every tool call before
+[39:44] it goes out. This does depend on the
+[39:46] agent and also kind of what mode you're
+[39:47] using with the agent. So, with my VS
+[39:49] Code, I do have it set up to basically
+[39:51] let me do allow all tool calls. Um but
+[39:56] uh there's many other permission modes
+[39:57] as well. This is the one recommended.
+[40:00] I'm basically in YOLO mode. Uh but some
+[40:02] organizations don't even allow YOLO
+[40:04] mode. So, you know, depending on what
+[40:06] mode you're in and what agent you're
+[40:07] using, you may find that it always
+[40:09] prompts you to approve it. And so, uh in
+[40:12] that case, you can look at what tool
+[40:13] it's going to call, what arguments,
+[40:15] decide whether you're comfortable with
+[40:17] that tool call, and whether you're going
+[40:18] to approve it or not.
+[40:21] All right. So that brings us to our
+[40:25] exercise one. Uh so let me give
+[40:28] everybody the link to the repo.
+[40:35] Oh, I should also ask um
+[40:39] uh if there's any questions after all
+[40:41] that, this is a good time to ask
+[40:44] questions before we get into the
+[40:45] exercise.
+[40:50] Um,
+[40:52] let me just close some stuff here. Okay,
+[40:57] so this is the repo and the first
+[41:00] exercise is exercise 1MD. So it's just
+[41:03] in the root of the repo. So you can open
+[41:04] that up and keep that open in a in a
+[41:06] browser tab. So you see I just opened
+[41:08] that in a in a new tab here. Now the
+[41:11] first step is to set up your development
+[41:13] environment. So for those of you who are
+[41:15] using GitHub Copilot then uh my
+[41:18] recommendation is to use GitHub code
+[41:19] spaces. So that's what I'll I'll walk
+[41:22] through so you can see how to do that
+[41:23] because that um that will just work and
+[41:27] you don't even necessarily need a
+[41:29] copilot account. It'll just use the free
+[41:30] plan so you don't have to pay for
+[41:32] anything. Um and that just requires a
+[41:34] GitHub account. So that's the first
+[41:37] first set of steps here is how to do it
+[41:39] in code spaces and that's what I'll walk
+[41:40] through. You could also do local VS code
+[41:43] um either with dev containers or if you
+[41:45] have Python installed you need Python
+[41:46] basically Python and UV right um so you
+[41:50] know uh if you decide not to use those
+[41:52] options basically you know you need UV
+[41:54] oh and then you also need NodeJS if
+[41:56] you're going to run the developer tools
+[41:58] because those are all um the inspectors
+[42:00] those are all written with Node and
+[42:05] yeah so these are the three sets of
+[42:07] instructions
+[42:08] um
+[42:10] And so for like if you're going to use
+[42:12] cloud code then you'd be doing like the
+[42:14] local environment and just doing these
+[42:17] steps here right clone the clone the
+[42:19] repo CD into it UV sync and I recommend
+[42:24] UV sync not not the old style we're all
+[42:28] UV all the time now right
+[42:31] and then the next step is setting up the
+[42:32] coding agent um so I have instructions
+[42:34] here for GitHub copilot and then also
+[42:36] for cloud code desktop um if you want to
+[42:40] you can try to use a different a
+[42:43] different coding agent. Um but if I
+[42:46] don't have the instructions for it, I
+[42:47] may not know how to do each step. So
+[42:50] have to kind of dig around for it. All
+[42:52] right. So I'm going to show the code
+[42:55] spaces flow um in my screen, but you are
+[43:01] welcome to follow any of the steps.
+[43:04] So, for code spaces, what I'm going to
+[43:06] do,
+[43:08] and uh let me go ahead and actually do
+[43:10] it in my
+[43:12] other account.
+[43:16] This is my fake account, Pamela Foxbot,
+[43:20] instead of Pamela Fox. All right.
+[43:23] Uh so, I'm going to delete this one.
+[43:26] Okay. All right. So what I do is I click
+[43:29] on the code button and that has two tabs
+[43:32] local and code spaces. I'm going to
+[43:35] click create codeace on main.
+[43:39] So what that does is it opens up a new
+[43:42] tab and that new tab is going to load up
+[43:46] a VS Code in the browser but it's going
+[43:50] to be running using a container on like
+[43:54] a a Docker container on a GitHub server.
+[43:56] So it's going to have a containerized
+[43:58] Python environment. So that's what's
+[43:59] nice is that all the Python will be set
+[44:02] up. It'll have UV and node and all that
+[44:04] stuff. So we can use that. Um so we
+[44:06] shouldn't have to do like a lot of
+[44:08] setup. It does take a few minutes to to
+[44:12] start up because it is actually creating
+[44:13] that uh Docker container image. Uh so
+[44:17] we'll just wait a few minutes for it to
+[44:19] set up. Um, so once again, the way I did
+[44:21] that was went to the repo, click code,
+[44:25] there's a big button that says create
+[44:26] codes on main. I click that and it makes
+[44:30] a new tab.
+[44:32] So I'll just wait few minutes for that.
+[44:35] Um, if you are doing the like local with
+[44:37] quad code, then let me find my I have
+[44:40] that open. Well, I quit it. Blah blah
+[44:44] blah. You're like you're going to get
+[44:46] clone.
+[44:48] Is this where I did it? Yeah. So there.
+[44:50] Let me make this bigger.
+[44:54] Right. Um so you'll clone clone the repo
+[44:58] CD into the folder and then UV sync and
+[45:02] that will set everything up. Uh create
+[45:06] the UV virtual environment. UV will
+[45:08] download all the packages and then um
+[45:11] and then you know and this will be step
+[45:13] one where we actually run the server.
+[45:14] But right now we're, you know, just
+[45:16] focused on getting the repo set up and
+[45:19] checking that your, you know, your
+[45:21] coding agent, your target coding agent
+[45:24] works.
+[45:38] Let me know if there's any questions
+[45:42] since right now I'm just sitting and
+[45:45] staring at the setup. Okay, you can see
+[45:47] it's starting to come in. Uh let's see.
+[45:50] It says, "Do I trust the authors?" Oh, I
+[45:51] do since it's me. Okay.
+[45:55] Uh but yeah, you can click trust. VS
+[45:58] Code works on a trust model. Um, so you
+[46:00] typically trust on a project basis. Uh,
+[46:04] so there it's loaded in. Um,
+[46:09] so if you do have a GitHub copied
+[46:11] account, you can choose to sign in. Um,
+[46:15] but I actually think this works even if
+[46:16] you don't sign in. I think last night
+[46:18] when I tested out, I never even clicked
+[46:19] sign in there. Um, and it, you know, it
+[46:22] still worked. Um, but if you have a
+[46:24] Copilot account, you can click sign in
+[46:26] down here. But we can just test out. So,
+[46:29] first I'm going to check out and make
+[46:30] sure that my agent is functioning
+[46:34] and this is using just the free tier.
+[46:36] So, it's using our cheaper models. Okay.
+[46:38] So, we've got a working agent. Good.
+[46:40] Let's go back to the exercise and
+[46:42] remember what else are we supposed to
+[46:43] do. All right. So, it's all set up. Let
+[46:48] me open this in the preview.
+[46:52] Okay. All right. So that one is
+[46:58] set up and then for
+[47:02] here. All right. So now that it's set
+[47:05] up, the first step is to use a public
+[47:09] MCP server. Uh so for that we're going
+[47:14] to use that MCP.json that I was talking
+[47:16] about. And there is already an empty
+[47:19] mcp.json
+[47:21] in here. So I'm just going to replace
+[47:24] that with the contents
+[47:26] uh that's in the in the exercise file.
+[47:29] Right? So here you can see I replaced it
+[47:32] and then you can immediately see that
+[47:34] these little buttons showed up. So this
+[47:36] is what's called a code lens in VS Code.
+[47:38] So these buttons show up and these are
+[47:40] actually things you can click. So if I
+[47:42] wanted to, I could stop it. Uh and then
+[47:44] I can also look at uh I can actually
+[47:46] debug if I needed to debug. I open this
+[47:48] like output menu. Um but we can see it's
+[47:51] running. So that's good. That's the
+[47:53] first step.
+[47:56] And then
+[47:58] so we've got that running.
+[48:00] All right. And now we're going to make
+[48:02] sure it works. So I'm just going to do a
+[48:04] new session. It's always good to do a
+[48:05] new session just to make sure that the
+[48:07] tool calls are, you know, that it's the
+[48:09] agent is seeing all the tool definitions
+[48:11] that you just enabled.
+[48:14] Uh so here I'm just asking it what tool
+[48:17] do you have? We could also look at that
+[48:19] customization menu and see that it does
+[48:22] have the MSLearn in the workspace.
+[48:27] All right. And it says the MS learnp
+[48:28] server provides these tools, right? Uh
+[48:31] so the doc search, docs fetch, and code
+[48:33] sample search.
+[48:36] And then I'm going to ask a question
+[48:40] that requires an answer from those
+[48:43] tools. And once again, I'll just do a
+[48:45] new session just to clear the context.
+[48:51] All right. So, I'm asking it a question
+[48:54] that should be answerable from the
+[48:56] tools. And so, here you can see um
+[48:59] because this is set up to manual
+[49:00] permissions.
+[49:02] It is asking me for tool approval for
+[49:04] this tool. So, this is what you can
+[49:06] expect, you know, if you're in this uh
+[49:09] stricter mode for tool approval. So we
+[49:11] can see that it decides to call this
+[49:14] tool
+[49:15] and this is the query right. So it says
+[49:19] okay it you know turned my question into
+[49:22] you know this long search query. So now
+[49:24] I can decide either to allow once which
+[49:27] means every single time it wants to call
+[49:28] that tool I'm going to have to click
+[49:30] allow once or I can just allow in this
+[49:32] session. So I'm going to go ahead and
+[49:34] say allow in this session
+[49:37] and that way you know it'll be able to
+[49:39] call it for future future parts in this
+[49:42] chat.
+[49:44] So now it is you know it actually
+[49:47] executes the tool
+[49:50] and gets back information and it's got a
+[49:55] nice link where we can click through and
+[49:57] check it. So that is now working.
+[50:01] Uh we can do the same thing in cloud
+[50:04] code right. Uh so if I go so I in cloud
+[50:08] code I added the the you know the
+[50:10] workshop repo and we can uh ask the same
+[50:15] questions in cloud code. What kind of
+[50:18] GPUs? Well, we'll start we can start
+[50:20] with the the the
+[50:23] yeah we'll do that one. All right. So
+[50:25] what kind of GPUs are available? All
+[50:27] right. So we should see and we can see
+[50:30] here on the side that it does show we
+[50:32] have the mslearn. I also have a few
+[50:34] other ones um in my.json already but in
+[50:39] this case it used it and cloud code in
+[50:42] my experience was not asking me for
+[50:43] permissions. So I think by default cloud
+[50:45] code is not as strict about asking for
+[50:49] permissions. Um it was happy to just
+[50:53] execute that tool without asking. So
+[50:55] it's it's interesting to see the
+[50:57] difference in you know the the approach
+[50:59] that different agents take to asking for
+[51:01] permissions.
+[51:05] All right. So that is connecting to a
+[51:10] public server. There is also another
+[51:13] step in this one um which is just a
+[51:15] bonus step which is connecting to
+[51:17] authenticated server which has O where
+[51:19] you're doing the OOTH dance. Um we're
+[51:21] not focusing on O in this workshop. Um,
+[51:26] so we're not going to do that step, but
+[51:28] if you are curious to experience, you
+[51:30] know, doing a login, then you can try
+[51:33] that out later. Um, I like the hugging
+[51:35] face MCP server as a nice example. Um,
+[51:39] because they also are really good
+[51:41] supporters of of MCP. Uh, but uh, it's
+[51:44] just an example of what it looks like to
+[51:46] do a user login.
+[51:49] So, do we have any questions, issues? Is
+[51:52] it like has anyone managed to get it
+[51:54] working on their setup?
+[52:07] Let's see. I'll wait. Let's see if there
+[52:09] are any questions or comments in the
+[52:11] chat. Also check to see how we're doing
+[52:14] on time here. Let's see.
+[52:19] Any
+[52:35] questions? Folks working on it. Want
+[52:38] some more time? Just or is everyone just
+[52:41] watching me?
+[52:43] Still working on it. Okay, cool. I mean,
+[52:46] I'll get I can go ahead and show um I'll
+[52:49] do the I can do the show the the um
+[52:52] hugging face while we're here.
+[52:56] Let's see. So, hugging face.
+[52:59] Um so, that one we add
+[53:05] another one. So, when we add another
+[53:06] server, we're going to go like this and
+[53:09] add a comma because this is JSON and
+[53:11] this one shows authentication required
+[53:13] and this is actually clickable, right?
+[53:15] So I'm actually going to click this and
+[53:18] you see there's this authenticate
+[53:19] option. So I'm going to click
+[53:20] authenticate and this says oh do you
+[53:23] want to open the external website? You
+[53:24] can see this is a long ooth URL. So I
+[53:28] will go ahead and say open
+[53:33] and there this is where I actually need
+[53:34] to um log in. See does it have my Oh my
+[53:38] stuff. Well, okay. I'm going to grant VS
+[53:40] Code access
+[53:42] and authorize.
+[53:44] Now, close the window. Come back. And
+[53:47] now it's it's running. And so now we've
+[53:49] got access to that. So Leila says
+[53:51] something went wrong. It cannot connect
+[53:52] to the free co-pilot from my personal
+[53:55] account.
+[53:58] Um you know what the the error is? The
+[54:02] funny thing here is that I'm not I
+[54:05] didn't even click the sign in um because
+[54:07] I don't have this account doesn't have
+[54:10] access to
+[54:12] um to Copilot and so it seems to just
+[54:15] default to it. Um one thing you can do
+[54:18] is you could just make a new GitHub
+[54:20] account. I don't we're we're like not we
+[54:24] don't really object to people doing
+[54:25] that. Um, let's see if you did like
+[54:28] here. Uh,
+[54:30] right. Cuz I basically have like my real
+[54:32] account and then I have my like, you
+[54:34] know, play account, which is the one I
+[54:36] was showing stuff in. So, you can do
+[54:38] create. There it is. github.com/signup.
+[54:43] It's a worklaptop issue. Oh, yeah.
+[54:46] Sometimes work laptops have interesting
+[54:50] um rules. Um,
+[54:54] I don't know if I've seen them also
+[54:56] blocking sign up. Um, they may block you
+[55:00] signing up for another one. Uh, I'm
+[55:04] surprised that's happening in code
+[55:05] spaces, too, but you never I mean all
+[55:06] these things. Uh, so that would be
+[55:11] that's one thing you could try. I've had
+[55:14] people do that in workshops before, but
+[55:16] I don't know if that's going to work
+[55:17] around your work laptop issues or not.
+[55:22] If you could do it on your phone. Doing
+[55:24] anything on a phone is pretty painful to
+[55:26] be honest. I don't really recommend the
+[55:29] phone.
+[55:32] I've had people do workshops on phones,
+[55:34] but it's never it never looks like a
+[55:35] good time to me.
+[55:40] Um, and then yeah, and for Cloud Code, I
+[55:43] it unfortunately they don't have a free
+[55:45] trial. I did actually have to pay for
+[55:47] Pro last night so that I could test it,
+[55:50] but it's only it's $20. And as my
+[55:52] partner points out, I you know, spend
+[55:54] more on ice cream on a maybe daily
+[55:56] basis. I shouldn't eat that much ice
+[55:58] cream, but um no, for my kids, obviously
+[56:00] not for me. Um but uh yeah,
+[56:03] unfortunately Claude Code does not have
+[56:04] a free option. Um
+[56:07] I don't know about the other ones um
+[56:10] whether they have free because what you
+[56:12] need is a free option that also
+[56:16] works with MCP.
+[56:21] Oh, I should have added Goose. One day
+[56:23] I'm going to add Goose to the
+[56:24] instructions.
+[56:25] It's cuz we went to San Francisco
+[56:26] yesterday for ice cream and everything
+[56:28] in San Francisco was like incredibly
+[56:30] expensive. I did not appreciate it until
+[56:32] I was paying for, you know, multiple
+[56:35] people's food yesterday.
+[56:37] Um,
+[56:41] let's see. Okay. So, once we All right.
+[56:43] So, let me just show the hugging face as
+[56:44] well.
+[56:49] So, with hugging face now that that's
+[56:51] logged in. Now, under tools, we should
+[56:54] see hugging face tools. So, you can see
+[56:57] hugging face. They've got, you know, I
+[56:58] can get my own user info. I can look for
+[57:02] I can do searches. They also have this
+[57:05] like image generation tool. Um, that's
+[57:08] that's fun if you want to generate an
+[57:10] image. Uh, so they kind of have a
+[57:12] variety of of tools here, right? Um, but
+[57:14] we could go ahead and I think I just
+[57:17] have a research query down here, read
+[57:20] access. All right. So, first we could go
+[57:22] ahead and ask it what tools do you have?
+[57:25] and then we'll ask it a question.
+[57:30] The start button does not appear on your
+[57:32] code space.
+[57:34] Oh, on the mcp.json. Okay. If you don't
+[57:38] see a start button, um are is it
+[57:42] definitely okay. Uh check that it's
+[57:45] definitely msp.json. Uh because it has
+[57:48] to be so it has to be exactly speed.json
+[57:51] and it has to be this exact format.
+[57:53] Right. So when I when I don't see the
+[57:54] start button appears it usually because
+[57:56] I've done I've done the wrong syntax
+[57:58] right um so it needs to be exactly this
+[58:01] format which is mp.json JSON open
+[58:04] bracket you know and then the key oh the
+[58:07] key should be MCP servers colon
+[58:11] and then curly curly right so I would
+[58:15] check all that
+[58:17] um the other thing that you can do if
+[58:20] you know if you don't see anything wrong
+[58:22] there um you know we of course we have
+[58:24] multiple ways that we can add servers so
+[58:26] you can also use the command pallet so
+[58:27] for that I do command shiftp to bring up
+[58:30] the command pallet and I do msp colon
+[58:33] add server, right? And then here you're
+[58:36] getting different types of servers.
+[58:37] We're using an HTTP server. And then I
+[58:40] enter the URL of the server. So I'll go
+[58:43] grab the URL
+[58:46] um from the configuration here.
+[58:50] Okay. So I enter the URL of the MCP
+[58:52] server and then learn
+[58:57] two.
+[58:59] Okay. And then here I decide whether
+[59:01] it's going to be the current agent
+[59:02] session, global, remote, um, workspace.
+[59:05] So I'll just do workspace. And in this
+[59:07] case, it actually automatically added it
+[59:09] to thems.json because that's where it
+[59:11] does keep the workspace, right? But that
+[59:13] is a a a way to add it in the UI and it
+[59:17] should add it in the correct way. Um,
+[59:25] and now Yeah. And then and you can see
+[59:28] all of these have their code lens menus.
+[59:30] So once again that was command shiftp
+[59:32] ncp add server.
+[59:54] See if any of that worked.
+[59:59] Let me send a query to the hugging face
+[01:00:01] server while we have that one open.
+[01:00:05] Okay,
+[01:00:08] the button appeared. Click on it and
+[01:00:11] does not show that it's running.
+[01:00:16] Okay. So, we can do
+[01:00:19] uh well, one thing you can do is click
+[01:00:20] on your to see if you're not sure if
+[01:00:22] it's running. Um you can click on so
+[01:00:25] this little
+[01:00:27] puzzle icon down here. You could click
+[01:00:29] on customizations.
+[01:00:31] And here we can I can see which of my MP
+[01:00:34] servers are enabled and what tools they
+[01:00:37] have for. So, here I'm clicking on
+[01:00:38] there's two different things that show
+[01:00:39] you MP stuff in customization. There's
+[01:00:41] MC servers and that just shows you which
+[01:00:43] of them are enabled. And then there are
+[01:00:47] um tools
+[01:00:49] and I like this one better because you
+[01:00:51] can actually expand each of them to show
+[01:00:52] the tools. So here my learning twice. Um
+[01:01:02] so that's one way you could look at it.
+[01:01:05] U
+[01:01:07] skills. Uh the other thing you can do
+[01:01:11] just to give you more options here is uh
+[01:01:14] what is it? MCP list servers from the
+[01:01:16] command pallet
+[01:01:19] and uh let's see I find like mslearn and
+[01:01:23] then under that it should give me the
+[01:01:25] option to show output
+[01:01:28] and there if there are any issues with
+[01:01:31] starting and stopping the server
+[01:01:33] typically I would see them under this
+[01:01:35] output Um
+[01:01:49] the other thing of course we could you
+[01:01:50] could um join the stage if you want to
+[01:01:53] just I think we can do I don't know what
+[01:01:55] the if the permissions are for folks to
+[01:01:56] share their own screens on stage
+[01:02:00] or or also give us put a screenshot in
+[01:02:02] the chat.
+[01:02:22] Okay, so there's the hugging face server
+[01:02:24] working. That's all authenticated. So
+[01:02:26] that's sending my OOTH token.
+[01:02:30] And you can also add it in cloud code.
+[01:02:33] Cloud codes is a little tricky to do the
+[01:02:35] OOTH dance. Um, so with Claude Code,
+[01:02:39] mine's already connected. Um, but let me
+[01:02:41] clear authentication so I can show you.
+[01:02:43] Clear authentication.
+[01:02:45] Okay, so with Claude Code, in order to
+[01:02:48] find the OOTH thing, I had to create a
+[01:02:50] new session and see and then open up.
+[01:02:53] There's this sidebar that opens up here
+[01:02:55] and this one shows hugging face and says
+[01:02:57] it needs to be connected. So I click
+[01:03:00] connect and then click connect on here
+[01:03:04] and that opens up the sign on I say yes
+[01:03:07] I'm going to grant okay and then it's
+[01:03:11] connected and it has six tools right so
+[01:03:13] now I can use the the hugging face
+[01:03:15] server um but just the way to get to
+[01:03:18] that dialogue is a little bit different
+[01:03:26] what tools you and says I can't because
+[01:03:28] no hugging face tools.
+[01:03:31] Okay. So, Griselda, so have you have you
+[01:03:34] already done part one and now you're
+[01:03:36] doing part two and it says it can't find
+[01:03:39] the hugging face tools. So, have you
+[01:03:40] done the authentication for hugging
+[01:03:42] face? Because that one's the the bonus
+[01:03:45] step. So, that one requires doing the
+[01:03:49] oath.
+[01:03:50] If we do over here,
+[01:03:54] okay, let's look at this one. and mos.
+[01:03:57] Uhhuh. So, we've got those are just
+[01:04:00] default ones. Okay. MCP.json.
+[01:04:07] Um, it says Oh, it says sorry, something
+[01:04:09] went wrong. Oh, okay. So, there's
+[01:04:11] something wrong with the copilot.
+[01:04:13] Something is wrong with this. And this
+[01:04:15] is in
+[01:04:18] this is in code spaces. Are you and
+[01:04:19] you're doing code spaces? Is this in the
+[01:04:21] browser?
+[01:04:22] Um,
+[01:04:25] the fact that it says something went
+[01:04:27] wrong
+[01:04:28] means
+[01:04:31] that's something wrong. Like there's
+[01:04:32] something's wrong with Copilot because
+[01:04:36] uh you shouldn't see the sorry something
+[01:04:38] went wrong. Um maybe you could do a
+[01:04:40] reload window.
+[01:04:43] Yeah, because something is off with your
+[01:04:44] co-pilot connection because of that.
+[01:04:46] That's sorry, something went wrong like
+[01:04:49] uh you so authorize. Uh okay. Um
+[01:04:57] so one let's see if you see sorry
+[01:05:00] something went wrong. Can we do Okay. So
+[01:05:03] in the code space you could do developer
+[01:05:06] reload
+[01:05:08] window.
+[01:05:14] Oh and yeah Griselda yours says
+[01:05:16] authentication required. So you'll need
+[01:05:18] to click authentication required in
+[01:05:20] order to do that hugging face oath
+[01:05:22] dance. So right now it's not connected
+[01:05:24] because of that authentication required.
+[01:05:33] Um, okay. So, do you see? So, one thing
+[01:05:35] I did, you might want to try, so for
+[01:05:37] AMO, you may want to try um opening the
+[01:05:39] command palette with command shiftp and
+[01:05:42] then developer reload window.
+[01:05:46] And that kind of just forces everything
+[01:05:48] to reset. Um, and reload extensions.
+[01:05:53] Um, and then I would just try saying
+[01:05:56] hello in the co-pilot chat once it loads
+[01:05:59] to see if that works
+[01:06:03] cuz I'm concerned about that. Sorry,
+[01:06:04] something went wrong. Usually when I see
+[01:06:06] that in copilot, it means like there's
+[01:06:07] something like fundamentally wrong with
+[01:06:09] like the co-pilot setup or the model
+[01:06:11] connection.
+[01:06:17] So, Griselda, if you click that
+[01:06:19] authentication required, then you should
+[01:06:21] be able to get through and do the oath
+[01:06:24] dance with hugging face and get those
+[01:06:26] tools.
+[01:06:35] And did anyone I know we had a lot of
+[01:06:36] cloud code users. Did folks get cloud
+[01:06:38] code working?
+[01:06:46] No.
+[01:07:16] Let's
+[01:07:21] see see folks are typing.
+[01:07:29] Uh oh, I was asking for the cloud code
+[01:07:32] users if folks got cloud code working
+[01:07:34] with MCP servers because I know a lot of
+[01:07:36] folks said they were cloud code users.
+[01:07:53] Okay, developer reloaded but still not
+[01:07:55] working. So you're still saying sorry
+[01:07:57] something went wrong.
+[01:08:02] Okay.
+[01:08:04] Uh are you also on a I don't know if
+[01:08:06] this is work blocking this as well. MP
+[01:08:08] setup looks good over Okay. For Mart.
+[01:08:11] Okay.
+[01:08:13] Uh, amigo I don't know this may be some
+[01:08:17] sort of I don't know why this something
+[01:08:19] went wrong is unfortunately
+[01:08:22] like not a useful we didn't VS code did
+[01:08:26] not provide a great error there um
+[01:08:30] it'd be good to know what went wrong VS
+[01:08:32] code didn't yell at the personal
+[01:08:34] computer okay um I yeah I don't I don't
+[01:08:38] know what to try next it feels like a
+[01:08:40] GitHub copilot setup so Um,
+[01:08:44] I can,
+[01:08:46] you know, nag the folks after. You could
+[01:08:48] also try, you can try making a new code
+[01:08:50] space, right? You can, you can always
+[01:08:52] make a new code space here.
+[01:08:55] Um, but I don't know if it's specific to
+[01:08:57] I'm guessing it's something about the
+[01:09:00] account versus the code space, but I'm
+[01:09:03] having a hard time figuring out based
+[01:09:04] off of that that one, the error it's
+[01:09:08] showing.
+[01:09:11] Okay. Well, I think just timeline we do
+[01:09:14] need to move on to building the MP
+[01:09:17] server. Um, so we'll move on to that.
+[01:09:21] Um, you know, maybe try making new code
+[01:09:25] space or um you could also try I didn't
+[01:09:28] try the goose um CLI, but that is an
+[01:09:32] open source AI agent, but I don't Well,
+[01:09:34] that one probably doesn't have free
+[01:09:35] models. No. So, we'll we'll need to come
+[01:09:38] up with some more options for free tier
+[01:09:41] agents um to try for next one. Okay.
+[01:09:45] All right. So, uh let's get back. We'll
+[01:09:50] go back and talk about how to build an
+[01:09:53] MP server in Python.
+[01:09:57] So, generally when you're building an
+[01:09:59] MSP server, you have two options for
+[01:10:02] what SDK to use. Uh the first is what we
+[01:10:05] call like the official Python SDK and
+[01:10:06] this is actually you know hosted under
+[01:10:08] the model context protocol org. This is
+[01:10:11] maintained by the lovely Marcelo who
+[01:10:14] also maintains a lot of the Python
+[01:10:17] ecosystem. So Uicorn starlet Pantic u
+[01:10:22] he's just
+[01:10:24] you know keeping our ecosystem alive. So
+[01:10:27] thank you Marcelo. Um, and yeah, so he's
+[01:10:30] the maintainer of the, you know, this is
+[01:10:31] what we call the tier one official
+[01:10:33] Python MCP SDK, right? Um, so you should
+[01:10:37] definitely at least be using this SDK,
+[01:10:39] right? Don't write MCP from scratch. Um,
+[01:10:42] you're, you know, an agent might think
+[01:10:44] it can do it, but actually MCP is more
+[01:10:45] complicated than it looks like, you
+[01:10:47] know, from the, you know, from the
+[01:10:49] outside. So you you want to definitely
+[01:10:51] be using an official SDK. Um, and you
+[01:10:55] know this has both basic MCP server
+[01:10:58] classes and MCP client classes.
+[01:11:02] However, what I always use is a
+[01:11:05] framework that builds on top of the
+[01:11:07] Python SDK and that is FastMPP. So fast
+[01:11:10] MCP is from this company called Prefect.
+[01:11:13] So, yes, it's by, you know, a a
+[01:11:16] for-profit company. Um, but the people
+[01:11:18] behind it are lovely and, you know,
+[01:11:20] they're they're they're, you know,
+[01:11:22] they're what is their way of making
+[01:11:24] money. They do have an MCP cloud that
+[01:11:26] you can deploy servers to, but you don't
+[01:11:28] need to. Um, and, you know, they're just
+[01:11:30] doing this fantastic um, you know,
+[01:11:33] putting putting out this fantastic
+[01:11:35] library out there. And, um, you know,
+[01:11:38] and I I think it's the best way of doing
+[01:11:40] it. So it it builds on top of the
+[01:11:42] official Python MCP SDK, but it adds all
+[01:11:46] these nice things that just make it
+[01:11:48] easier to do the things that people want
+[01:11:50] to do. Um, so great support for Oth if
+[01:11:52] you're, you know, trying to add in
+[01:11:55] authentication to different O servers.
+[01:11:57] It has great support for MP apps. We're
+[01:11:59] going to see later today. So lots of
+[01:12:02] lots of bells and whistles, right? So
+[01:12:04] kind of like, you know, kind of like the
+[01:12:06] the Django of the MP world, right? where
+[01:12:10] uh it's got the batteries included, the
+[01:12:11] bells and whistles, and you know, just
+[01:12:13] easy to to add on these additional
+[01:12:16] features to your MCV servers. So, that's
+[01:12:18] what I always use. Um, but you know, use
+[01:12:22] at least use one of them, right? Don't
+[01:12:24] don't write it from scratch.
+[01:12:27] So, we're going to be using fast MCP
+[01:12:29] today. This is the basically basic fastm
+[01:12:32] server skeleton, right? So we uh add
+[01:12:34] fastmcp to our dependencies and then we
+[01:12:38] import fastmcp.
+[01:12:40] Uh we construct our server. We give it a
+[01:12:44] name. We should give it a nice
+[01:12:45] descriptive name because it is going to
+[01:12:47] get sent to the LM. Uh then we're going
+[01:12:50] to define everything that lives on the
+[01:12:52] server. Um like the tools and skills and
+[01:12:55] whatnot. And then you know at the end of
+[01:12:57] this here we're you know telling uh
+[01:13:00] Python how to run this server and you
+[01:13:02] know what port here right so this is
+[01:13:05] this here will run it on a local port by
+[01:13:07] default uh and we're going to be testing
+[01:13:09] everything locally today.
+[01:13:15] Now something that's worth pointing out
+[01:13:17] that is there MCP does actually work
+[01:13:20] over two different transport mechanisms.
+[01:13:22] Um the first is standard input output.
+[01:13:24] When MCV first came out, actually
+[01:13:26] everything was standard input output.
+[01:13:28] And so you'd actually be giving in your
+[01:13:30] client config, you would give it a
+[01:13:32] command to run. So you might, you know,
+[01:13:34] do UV run or in this case, fast MCB run,
+[01:13:36] right? And then the client would be in
+[01:13:39] charge of actually, you know, running
+[01:13:41] that command in a process. Um, and
+[01:13:44] that's that's how MC first started out.
+[01:13:46] But the ergonomics of it are not good
+[01:13:48] because it means like that the the
+[01:13:51] user's machine has to have everything
+[01:13:53] needed to run that command, right? So if
+[01:13:55] you're doing UV, they needed to have UV.
+[01:13:57] If you were doing node, they needed to
+[01:13:58] have node installed and the node needed
+[01:14:00] to be correct. And like just it's so
+[01:14:03] hard to have a good experience with
+[01:14:05] using standard input output in just in
+[01:14:07] terms of having people's machines being
+[01:14:10] able to run those commands. So I never
+[01:14:12] use it anymore. Um you still see a few
+[01:14:16] servers that um do do run locally
+[01:14:19] especially some node servers. Um but you
+[01:14:23] know I tend to avoid it. Uh what I
+[01:14:25] recommend instead is using HTTP
+[01:14:27] streamable. So there we run over a local
+[01:14:30] host and you know all the agents know
+[01:14:32] how to connect to a local host because
+[01:14:34] it's you can just do it over HTTP.
+[01:14:36] Everybody speaks HTTP. You don't have to
+[01:14:37] have Python or UV or Node installed
+[01:14:39] locally. Um, so it's just much more
+[01:14:42] compatible and um, you know, and it a
+[01:14:46] lot of times you're going to end up
+[01:14:47] deploying these servers
+[01:14:49] and adding OOTH to them. So it just
+[01:14:51] makes sense to be using a HTTP protocol
+[01:14:55] here. Uh, so that is what we're focusing
+[01:14:58] on today is that HTTP way of running MC
+[01:15:02] servers. But I did want to point out
+[01:15:04] that you are going to see some standard
+[01:15:06] input output servers and you might
+[01:15:07] choose to do that yourself for your own
+[01:15:09] local servers if you want.
+[01:15:12] Okay. So the next thing we're going to
+[01:15:14] do is add a tool. So here my example
+[01:15:19] tool is for an expense tracker. Um so
+[01:15:23] what I do is I basically add a Python
+[01:15:24] function, right? So here's our function
+[01:15:27] signature. Uh this is an async function.
+[01:15:30] So all all of this is async. This is an
+[01:15:32] async framework. So you can see it
+[01:15:34] starts with async. Uh so similar to fast
+[01:15:36] API report. Uh then we have the name of
+[01:15:39] the function and remember the name of
+[01:15:40] the function is going to get sent to the
+[01:15:43] LLM. Um so you want to think about your
+[01:15:46] your tool name. Then we have the
+[01:15:49] parameters. Now the parameters are using
+[01:15:52] type annotations, right? So when we see
+[01:15:54] colon annotated that is a type
+[01:15:57] annotation.
+[01:15:58] And instead of just doing like date
+[01:16:00] date, we want to give additional
+[01:16:02] information about any of these
+[01:16:03] parameters. So we use this annotated
+[01:16:06] um uh this and this is a way of you
+[01:16:09] might have seen this in fast API. It's a
+[01:16:10] way of annotating your type annotations
+[01:16:13] with even more information. So we say
+[01:16:16] annotated this is an annotated date.
+[01:16:18] This is the description of the
+[01:16:20] parameter, right? So definite best
+[01:16:21] practice here is to be giving, you know,
+[01:16:24] good good parameter names, but also
+[01:16:27] giving descriptions of those parameter
+[01:16:29] names because once again, all of that is
+[01:16:32] going to get sent to the LM. And so
+[01:16:34] we're basically doing some prompt
+[01:16:35] engineering here to try to give the LM
+[01:16:37] as much information as possible. Uh, so
+[01:16:40] I do that for each of these. Let me go
+[01:16:42] ahead and actually open up the full this
+[01:16:44] full server here so we can see it. Uh,
+[01:16:49] Uh
+[01:16:51] yeah, yeah,
+[01:16:53] let me do
+[01:16:56] this one.
+[01:17:01] Open folder. Okay.
+[01:17:10] All right. So, I have another server
+[01:17:12] here as an example. This is expenses
+[01:17:14] tracker. py. Um,
+[01:17:18] so, so looking at this tool, right? So,
+[01:17:20] we have the annotation. So, you know, we
+[01:17:22] have a date, we have a float, then we
+[01:17:23] have a category. A category is a Python
+[01:17:26] enum. So, this is what you want to use
+[01:17:28] if there's just a limited like basically
+[01:17:29] like a drop down that you want to give
+[01:17:31] the LM like this is a limited set of
+[01:17:33] categories you can use and you really
+[01:17:35] want to constrain the LM. If you don't
+[01:17:37] constrain the LM, it will go wild. So,
+[01:17:39] if you want to see all the different
+[01:17:40] things it can come up with, go for it.
+[01:17:42] Um, but then, you know, you have to deal
+[01:17:44] with what it comes up with, right? So if
+[01:17:45] you know what the category should be you
+[01:17:47] know for a particular thing then you
+[01:17:49] know just use an enum. So I used used an
+[01:17:51] enum in two places here for both the
+[01:17:53] payment method and the payment category.
+[01:17:56] Um but you can have LM give free you
+[01:17:58] know free text strings. So here for the
+[01:18:00] description I did have the LM you know
+[01:18:02] just go ahead and write that. So I said
+[01:18:04] human readable description of the
+[01:18:05] expense right now with that you're get
+[01:18:08] the most amount of variation right? So,
+[01:18:10] you do want to be really cautious giving
+[01:18:13] an LLM a string parameter because, you
+[01:18:18] know, that's going to depend so much on
+[01:18:20] the particular model as to what it puts
+[01:18:22] in there, right? And some might be
+[01:18:23] really verbose, some might be really
+[01:18:25] short. Um, so that's the one where you
+[01:18:27] really really want to be specific
+[01:18:30] because you're going to get huge
+[01:18:31] variation for anything that's a string
+[01:18:34] parameter.
+[01:18:36] And then we have the return type. So,
+[01:18:38] you can have multiple return types. You
+[01:18:39] can even return binary data um images
+[01:18:42] etc. Uh you can return JSON dicks. Uh in
+[01:18:46] this case I'm just returning a string
+[01:18:47] message.
+[01:18:49] Uh then we have the actual
+[01:18:50] implementation. This is a really boring
+[01:18:51] implementation because it writes out to
+[01:18:53] a CSV. In reality I would connect this
+[01:18:55] up to a database and it would be writing
+[01:18:56] to a database. Um but you know this is a
+[01:18:59] local server so
+[01:19:01] it's just uh doing a CSV. Uh and here I
+[01:19:04] just return back a message right. So
+[01:19:06] what we return you you want to think
+[01:19:08] about what information do you want the
+[01:19:09] LM to know. So in this case I wanted the
+[01:19:11] LM to know like okay we successfully
+[01:19:13] added the expense and if there's any
+[01:19:15] sort of error then we return that back.
+[01:19:18] So that is our basic tool there.
+[01:19:26] Now just want to dial in on that tool
+[01:19:30] signature. Right. So when we write that
+[01:19:32] tool signature in Python, what happens
+[01:19:34] is that Python uh the fastmcb package
+[01:19:38] turns that tool schema into a JSON
+[01:19:41] schema. So this is JSON schema. It's a a
+[01:19:44] standard for describing schemas using
+[01:19:46] JSON. And so it will turn this into the
+[01:19:49] JSON schema. And that JSON schema, you
+[01:19:50] know, has the name, description, and
+[01:19:52] then the input schema. And that's the,
+[01:19:54] you know, parameters. And also there,
+[01:19:56] you know, we would actually see the
+[01:19:57] descriptions here, too. So I'm missing
+[01:19:58] the descriptions. Note to self. Um so we
+[01:20:01] would see everything in that signature
+[01:20:03] would get added to the JSON schema. It
+[01:20:05] also specifies you can have optional
+[01:20:06] arguments right? So it specifies to
+[01:20:08] which of these are required. All of
+[01:20:09] these were listed as required but you
+[01:20:11] know in Python you can list arguments as
+[01:20:13] optionals as well and that would be
+[01:20:14] reflected here. So it's getting turned
+[01:20:17] in that schema and that is what's going
+[01:20:18] to get sent to LM. The LM is going to
+[01:20:20] see this JSON schema and that's how it's
+[01:20:23] going to decide what tool it's going to
+[01:20:25] call.
+[01:20:28] All right. So finally once we have a
+[01:20:30] server written we can run it. So I'll go
+[01:20:32] ahead and run this example um expenses
+[01:20:35] tracker server in my terminal.
+[01:20:43] Let's see run.
+[01:20:48] Okay. So that is running and it says it
+[01:20:53] started. This one's on port 8000.
+[01:20:57] All right. So now it's running and that
+[01:21:00] means if I want my agent to look at that
+[01:21:02] then I'm going to add that one to the
+[01:21:04] URL. So let me go ahead and add that.
+[01:21:08] And um there's also mp.json should have
+[01:21:11] this little add server button. I didn't
+[01:21:12] point that out. There's so many like all
+[01:21:15] these different input uh um entry points
+[01:21:17] here. Uh so let's do this. Here's the
+[01:21:20] server and we'll call this expenses
+[01:21:22] tracker
+[01:21:24] server. Okay. All right. And that
+[01:21:27] automatically started.
+[01:21:30] Okay. And then we'll see in the terminal
+[01:21:32] we can see that different requests are
+[01:21:34] going. And you'll see all the requests
+[01:21:35] are SLMCP. So it's a little hard to look
+[01:21:38] at your like server traffic and
+[01:21:40] understand what's going on because the
+[01:21:41] MCP protocol just sends every single um
+[01:21:45] you know request to SLMCP and it uses
+[01:21:48] JSON RPC to say what the actual method
+[01:21:50] is. So the method, it is calling
+[01:21:52] different methods here, but we can't see
+[01:21:54] it in the server logs because that's
+[01:21:56] inside the body of the JSON schema
+[01:21:58] request, right? Uh but now I can be
+[01:22:01] like, okay, I bought $30 worth of
+[01:22:06] Girardelli ice cream yesterday
+[01:22:10] on my Visa. Okay, so let's see if that's
+[01:22:14] going to track um call the server. It
+[01:22:18] says I'll add that purchase the expense
+[01:22:20] tracker.
+[01:22:22] Okay, we can see that it
+[01:22:25] called it. So it says let's expand this
+[01:22:28] again. Add that per finish with two
+[01:22:30] steps. Okay. Uh so a lot of times what
+[01:22:32] you want to do when you're debugging
+[01:22:33] your XP servers is you want to expand
+[01:22:35] the tool calls, you know, expand the
+[01:22:37] coding agents tool calls to see what
+[01:22:39] really happened. Different coding agents
+[01:22:41] will, you know, kind of hide tool calls
+[01:22:43] in different ways. So here we can see
+[01:22:45] that it called add expense. So that was
+[01:22:47] our add expense tool and it passed in
+[01:22:51] these parameters so we can see what it
+[01:22:53] came up with the description. It picked
+[01:22:56] valid you know options from the enume
+[01:22:59] here's the date it came up with here's
+[01:23:01] the amount and then we can see the
+[01:23:04] response successfully added expense and
+[01:23:06] so if we look at our CSV we can see that
+[01:23:09] it got added there.
+[01:23:12] Okay, so that is our um you know basic
+[01:23:17] developer process um for building the
+[01:23:20] server. There's also tools that you can
+[01:23:23] use to to help with development, right?
+[01:23:25] So similar if you've used something like
+[01:23:26] Postman
+[01:23:28] um or maybe uh you know RESTC client and
+[01:23:31] VS code, right? You know the different
+[01:23:33] tools that you can use to poke around an
+[01:23:36] API. We've got tools like that for MCP
+[01:23:39] as well. So um there's two options. One
+[01:23:42] is the MCP inspector and the MCP
+[01:23:45] inspector is the official version that's
+[01:23:48] from the MCP or um you know the the same
+[01:23:52] or that has the official SDKs and you
+[01:23:55] know that's pretty great. It's also on
+[01:23:57] the more basic side. It it you know it
+[01:23:59] does you know it inspects the most
+[01:24:01] standard parts of a server and then kind
+[01:24:03] of ends there. Then there's MP Jam. MCJM
+[01:24:06] is really fun. It has a lot of more
+[01:24:08] advanced features and it's from a
+[01:24:10] company um you know that also has like
+[01:24:13] paid things too but it's it's you know
+[01:24:15] we can use it for free for um for
+[01:24:18] inspecting servers. So um I would
+[01:24:20] typically use MCP jam but we have both
+[01:24:22] these options. So I'll actually show how
+[01:24:24] to do this as part of the exercise
+[01:24:28] and since that's actually in the
+[01:24:29] exercise steps I will show them off.
+[01:24:33] All right. Uh, so that brings us to the
+[01:24:37] next exercise. Um, before I go into
+[01:24:40] that, does anybody have any questions
+[01:24:42] about um what I just showed with
+[01:24:45] building with fast MCP?
+[01:24:57] Okay. Um,
+[01:24:59] and so like, uh, for those of you who
+[01:25:01] didn't get, uh, your actual coding agent
+[01:25:03] working, you should actually still be
+[01:25:04] able to build MTP server and, um,
+[01:25:07] hopefully be able to, uh, at least
+[01:25:10] inspect them with the inspectors. So,
+[01:25:12] still worth trying to see what um, you
+[01:25:14] know, what you can do even if your
+[01:25:15] coding agent isn't working at the
+[01:25:18] moment.
+[01:25:20] All right, so that brings us to exercise
+[01:25:22] 2.md.
+[01:25:24] Um, let me just also share where we are
+[01:25:26] in the slides just in case folks join
+[01:25:28] late and don't have the slides. And here
+[01:25:31] is the exercise that we're going to do.
+[01:25:34] Um,
+[01:25:36] so we are going to make for this one,
+[01:25:39] we're going to make a server that's a
+[01:25:41] store which sells products.
+[01:25:44] Uh, that's my dream coding agents buy
+[01:25:46] all my Christmas presents for me.
+[01:25:50] Uh, so here's our store server skeleton.
+[01:25:54] So, I'm going to go
+[01:25:56] and go over to my code space. Let me
+[01:26:00] remove my extra MSP server there.
+[01:26:04] Okay. All right. All right. So, under
+[01:26:07] servers, I'm going to make a new file,
+[01:26:10] store server. py.
+[01:26:13] And then I'm going to put the skeleton
+[01:26:15] in here.
+[01:26:18] And then, um, and then we need to fill
+[01:26:20] in some stuff here. Okay. So, we have a
+[01:26:22] to-do to name our store. So, obviously,
+[01:26:25] it's going to be an ice cream store. I
+[01:26:28] wonder if we shouldn't really do emojis
+[01:26:30] and store names, but we could. Um, all
+[01:26:32] right. So, we'll call it ice cream
+[01:26:34] store. And then we need a product
+[01:26:36] inventory. Um,
+[01:26:39] so for this, we could say we're going to
+[01:26:43] have mint chip.
+[01:26:45] And then the price is going to be, of
+[01:26:48] course, $15.
+[01:26:50] San Francisco.
+[01:26:52] And we'll say we have lots of mintship.
+[01:26:54] Okay. All right. And oh, see, it's funny
+[01:26:59] writing Python for the first time in a
+[01:27:00] while because it's like I'm doing
+[01:27:02] leaving off basic syntax things like
+[01:27:04] colons. All right. So, let me do some
+[01:27:06] more. We got chocolate chip. We got dark
+[01:27:10] chocolate.
+[01:27:12] I think you're going to find all my ice
+[01:27:13] cream has chocolate in it. All right.
+[01:27:15] We'll be we'll we'll add one other
+[01:27:16] thing. Pistachio. So, we can have a
+[01:27:19] Dubai chocolate. All right.
+[01:27:21] And we'll do different quantities here.
+[01:27:25] 1040.
+[01:27:28] Okay. All right. So, there's our product
+[01:27:31] inventory for our expensive ice cream
+[01:27:33] store. $50. I know. Oh, we should make
+[01:27:35] that pistachio even more expensive
+[01:27:36] because we of course importing ethically
+[01:27:39] produced pistachios. That required a lot
+[01:27:41] of water. Um,
+[01:27:44] and it's single origin dark chocolate,
+[01:27:47] so it's going to be more expensive, too.
+[01:27:48] Plus tax. Yeah. Oh god. And I added a
+[01:27:52] tip because of course anytime I go to a
+[01:27:54] restaurant with my children, I assume
+[01:27:56] that some sort of chaos is going to
+[01:27:58] happen on the floor. So I just
+[01:27:59] preemptively add a tip, right? Okay. So
+[01:28:02] we've got our inventory. So that's just
+[01:28:05] it's a dictionary of dicks basically.
+[01:28:07] And then we need to add our first tool.
+[01:28:10] Uh so let me go ahead and add uh open
+[01:28:12] the exercise over here. All right. So
+[01:28:14] designer inventory. So we filled in our
+[01:28:16] inventory. Um,
+[01:28:19] and we filled in our name. And now we're
+[01:28:23] going to need a tool. So, let me get the
+[01:28:26] uh first tool is going to be listing
+[01:28:29] products. So, we'll add that.
+[01:28:32] So, we are using atmc.tool
+[01:28:36] list products. The to-do is to return to
+[01:28:39] do the return type. Well, first let's
+[01:28:40] fill in the return. So, this is actually
+[01:28:43] pretty straightforward. We're just going
+[01:28:44] to we're just going to return the
+[01:28:46] inventory. I mean, you can return things
+[01:28:48] like remember you can return things to
+[01:28:50] LMS in different ways. You can actually
+[01:28:51] return structured data. That's what
+[01:28:52] we're doing here. You could, if I wanted
+[01:28:54] to, I could write this out as a CSV.
+[01:28:56] I've actually found that CSVs are a
+[01:28:58] pretty good return type. Um, like just a
+[01:29:00] string that's been formatted as CSV
+[01:29:02] because it's very token efficient and
+[01:29:04] LMS actually understand CSVs very well.
+[01:29:06] So, I did some experiments and actually
+[01:29:07] a CSV is a pretty good return type. You
+[01:29:10] can totally return JSON. That's
+[01:29:11] basically what I'm doing here. it is
+[01:29:13] more verbose because JSON is, you know,
+[01:29:15] more verbose than other types. Um, but
+[01:29:17] I'm not going to overoptimize for token
+[01:29:19] efficiency here. But it's worth pointing
+[01:29:20] out that, you know, there's many ways
+[01:29:22] you can represent the same data and LLM
+[01:29:26] deal surprisingly well with CSV even
+[01:29:30] though I would normally think of that as
+[01:29:31] being a messier format. Uh, so here this
+[01:29:34] is no this is a dict of what I think
+[01:29:38] this is how we would do it, right?
+[01:29:40] dictive string dedict
+[01:29:42] I think so I remember my Python um then
+[01:29:47] we're going to add a tool to buy
+[01:29:49] products let me make this bigger okay
+[01:29:52] all right so for this one we've got at
+[01:29:54] mcpvto tool async defaf buy product and
+[01:29:57] now we need to add arguments for this
+[01:29:59] tool so what does the element need to
+[01:30:01] provide to buy a product so we need at
+[01:30:03] least product name and quantity all
+[01:30:07] right so we're going to add product name
+[01:30:11] and of course we're going to do
+[01:30:13] annotated
+[01:30:15] string
+[01:30:16] and uh name of the product and we'll say
+[01:30:21] based on the products list tool result
+[01:30:24] right so I'm also trying to give a hint
+[01:30:26] to the LLM here that it probably should
+[01:30:28] call list products first the other thing
+[01:30:30] of course I could do is that this could
+[01:30:32] be an enume right this could be an enume
+[01:30:34] and then that would like really make it
+[01:30:35] strict right so we could do that too But
+[01:30:38] here um I'm going to do an annotated
+[01:30:41] string uh to encourage it to use that
+[01:30:44] list tool first. So you know you can
+[01:30:47] have different things. And then we'll
+[01:30:48] say product quantity and I'll say
+[01:30:51] annotated
+[01:30:53] um int.
+[01:30:56] We'll say number of scoops to buy
+[01:31:01] um based on availability from list tool.
+[01:31:05] Okay.
+[01:31:09] All right.
+[01:31:11] And
+[01:31:13] we could say um I think that's enough.
+[01:31:16] Yes. I mean that's the bare minimum we
+[01:31:18] need, right?
+[01:31:20] All right. And then the return type um
+[01:31:22] we'll just do string again like we did
+[01:31:24] before and just indicate whether it
+[01:31:26] worked or not.
+[01:31:29] Okay. So what we're going to do is um
+[01:31:32] check if the product exists. So if
+[01:31:34] product name is not
+[01:31:39] not in inventory. Okay. So if it's not
+[01:31:41] in inventory then what we're going to
+[01:31:43] actually do so you might be inclined to
+[01:31:46] like return an error message like this.
+[01:31:48] Return uh you know uh oh we don't have
+[01:31:50] that. Uh and that would be an error
+[01:31:52] message right? Um but what you should
+[01:31:54] actually do is to raise a tool error. So
+[01:31:57] this isn't fast MCP that there's a
+[01:31:59] specific way that MCP servers are
+[01:32:01] supposed to return tools and a lot of
+[01:32:04] times um people kind of forget to do
+[01:32:06] this. So best practice is to raise a
+[01:32:09] tool error. So this tool error takes in
+[01:32:14] uh probably a string. I mean I'm trying
+[01:32:17] to remember um we can look at the fastm
+[01:32:22] docs tool error.
+[01:32:25] tool error.
+[01:32:28] Okay. Yeah. So, it just takes in a
+[01:32:30] string. So, we're going to pass in, you
+[01:32:31] know, pass in that string. So, um, you
+[01:32:34] know,
+[01:32:36] product name
+[01:32:40] not in inventory.
+[01:32:46] Okay. So, uh, now we've run the error.
+[01:32:48] All right. So, it exists. Okay. And then
+[01:32:50] if inventory
+[01:32:53] um product name
+[01:32:56] quantity oop can't type uh quantity
+[01:33:01] is less than equal to zero. Then we're
+[01:33:05] going to raise another tool error
+[01:33:08] supplies not high enough.
+[01:33:12] Okay. So now we've done our error
+[01:33:14] checking and then at this point uh it
+[01:33:17] looks like we're good. So, we're just
+[01:33:18] going to reduce the quantity
+[01:33:22] um
+[01:33:28] minus
+[01:33:30] don't we have minus equal in Python?
+[01:33:32] Yeah, we do. Okay. Minus equal
+[01:33:36] product quantity. Okay.
+[01:33:40] Oh, actually we would need enough
+[01:33:41] quantity to be
+[01:33:44] uh we need at least
+[01:33:46] Okay. So we'll do minus product
+[01:33:48] quantity. Make sure that that is
+[01:33:53] greater than zero.
+[01:33:56] Greater than equal to zero.
+[01:33:58] All right. This looks good.
+[01:34:03] You should um Okay.
+[01:34:07] All right. So minus equals product.
+[01:34:10] All right. and then we can return the
+[01:34:13] message.
+[01:34:16] Also, if you have copilot actually
+[01:34:17] enabled, Copilot will of course happily
+[01:34:19] write all this code for you. Um, because
+[01:34:21] I didn't actually click sign in here,
+[01:34:23] the sidebar works, but Copilot is not
+[01:34:26] operating here. I'm just doing that
+[01:34:28] because I think it's kind of fun to
+[01:34:29] practice my Python. Um, but of course,
+[01:34:31] you are welcome to have your coding
+[01:34:33] agent fill in these tools for you.
+[01:34:36] So, we'll just say purchased
+[01:34:40] product name
+[01:34:43] quantity scoops.
+[01:34:47] Product quantity scoops.
+[01:34:50] All right, there we go.
+[01:34:54] All right, so the important things there
+[01:34:55] is, you know, do some error handling and
+[01:34:58] properly raise tool errors. Um
+[01:35:01] and you know think about what what
+[01:35:03] strength uh if it yeah if it is less
+[01:35:08] thank you less so less than zero
+[01:35:10] actually right feel like I'm doing like
+[01:35:12] an interview question um so if we
+[01:35:16] subtract the product quantity and it's
+[01:35:17] less than zero then that means we don't
+[01:35:19] have enough supplies if it equals zero
+[01:35:20] we're fine because we can go down to
+[01:35:21] zero yes I think that's right
+[01:35:25] we of course there is also solutions by
+[01:35:27] the way so if at each point you um you
+[01:35:30] know want to just grab the solution, you
+[01:35:31] can um but uh yeah, up to you. Um so we
+[01:35:36] could also compare to the solution
+[01:35:37] afterwards.
+[01:35:40] Okay. All right. So we've done that
+[01:35:43] tool.
+[01:35:45] So now
+[01:35:48] Oh, and you can even constrain the there
+[01:35:50] there's many more things you can do in
+[01:35:53] the um parameters. So you can actually
+[01:35:56] even constrain quantity like you can
+[01:35:57] tell LLM that's supposed to be greater
+[01:35:59] than or equal to one for example. So
+[01:36:01] there's some other kind of things you
+[01:36:02] can do to get really fancy with the
+[01:36:04] schema.
+[01:36:06] Um but this looks good enough. Let's try
+[01:36:07] this out. So we're going to run it uh in
+[01:36:10] my terminal. So in VS Code I open up the
+[01:36:13] terminal
+[01:36:15] and allow it if we're in code spaces we
+[01:36:17] need to allow it access to the clipboard
+[01:36:19] if we just copied and pasted something.
+[01:36:21] So I'm going to UV run servers
+[01:36:24] server.py.
+[01:36:27] All right. So it says ice cream store is
+[01:36:30] running on port 842.
+[01:36:33] So then the next step is to add it to
+[01:36:35] our coding agent. Right. So if we got
+[01:36:38] M.MP.json working before, that would be
+[01:36:41] where to add it. So we're going to go
+[01:36:43] here.
+[01:36:47] Okay. And we're going to see whether
+[01:36:52] we get now finally. There we go. So,
+[01:36:55] sometimes it takes a few seconds for the
+[01:36:57] code lenses to show up, but here we go.
+[01:36:59] Now, we can see that they are all
+[01:37:00] running. Very good. Uh, so then now that
+[01:37:05] they're all running, we're going to
+[01:37:09] check to see what tools we have.
+[01:37:14] So, what tools do you have from the
+[01:37:16] product store m server? Now, one thing I
+[01:37:18] like to do when if I'm testing the MCP
+[01:37:20] server in the same VS code where I'm
+[01:37:23] running it, then that means my LM
+[01:37:25] actually has the context of the file
+[01:37:27] too. So, I like to actually close the
+[01:37:30] file while I'm testing it to try and
+[01:37:31] just really try and remove it from its
+[01:37:33] context and not tempt it by looking at
+[01:37:35] the actual server implementation. In
+[01:37:37] this case, it does look like it it did
+[01:37:39] actually um get it from the tool listing
+[01:37:43] itself because you can see it's doing
+[01:37:44] this kind of name spacing thing that it
+[01:37:47] does when it finds it in its tool
+[01:37:48] listing. So, it looks like it did get it
+[01:37:50] from its tool listing. All right, so we
+[01:37:53] did that and then we can um we'll
+[01:37:57] actually ask, okay, what products are
+[01:38:00] available
+[01:38:01] in the ice cream store?
+[01:38:05] And so now we should see it actually
+[01:38:07] call a tool. So here it wasn't actually
+[01:38:09] calling the tool. It was just looking at
+[01:38:10] its definitions it had from having
+[01:38:13] previously asked the server for its
+[01:38:15] tools. Now it wants to call this tool to
+[01:38:17] tools. So we're going to allow it. And
+[01:38:19] we could also allowed always in the
+[01:38:21] session.
+[01:38:23] All right. And we can see it got the
+[01:38:25] details. All right. So I'm going to buy
+[01:38:27] one mint chip and one chocolate. Oh,
+[01:38:30] okay. mine two chocolate chip.
+[01:38:35] So, we're going to tell it to buy here.
+[01:38:38] Let's see if my logic worked correctly.
+[01:38:40] All right. And here is actually buying
+[01:38:42] them um it's doing two tool calls in
+[01:38:45] parallel. So, that's interesting. A lot
+[01:38:46] of coding agents can call two um you
+[01:38:50] know two calls in parallel. And because
+[01:38:52] the way I wrote that tool, you can only
+[01:38:55] buy one one product at a time. And so
+[01:38:58] this also is like good kind of where you
+[01:38:59] might think like actually maybe I should
+[01:39:01] make a tool that's able to you know
+[01:39:03] handle multiple purchases at once. Um
+[01:39:06] just so that to reduce the amount of
+[01:39:08] calls to your server. Uh so I've allowed
+[01:39:11] both of those
+[01:39:13] and so both of those will come back and
+[01:39:15] then we can see that it purchased them
+[01:39:17] and we can look at the output from each
+[01:39:18] of them and this is the return message
+[01:39:20] from the server. And then might we say
+[01:39:22] like okay what's what's current
+[01:39:24] inventory?
+[01:39:26] We'll make sure that it's subtracted
+[01:39:28] correctly.
+[01:39:30] That my math worked.
+[01:39:33] I'm very advanced math. Okay.
+[01:39:37] All right. We see 19 in stock, 38 in
+[01:39:39] stock. All right. That looks good.
+[01:39:44] So, if your coding agent is working,
+[01:39:45] then you can do that with cloud desktop.
+[01:39:47] It's the same thing. You know, you can
+[01:39:49] modify that at mcp.json, start a new
+[01:39:52] session, and you know, start interacting
+[01:39:55] with the store. You should see in the
+[01:39:57] session um you know that your product
+[01:39:59] store is there. Right now mine says
+[01:40:01] reconnect because I um
+[01:40:04] shut down the server. Um I think I
+[01:40:07] changed that port in this one. So you
+[01:40:08] just have to make sure that your port is
+[01:40:10] matching. Uh right now on my local
+[01:40:12] machine I don't have that port running.
+[01:40:14] So that's why we see this. But if your
+[01:40:16] port is running then it should just be
+[01:40:18] able to automatically connect to it.
+[01:40:22] All right. So the next step in here is
+[01:40:25] to try out those inspectors. And so this
+[01:40:27] is something that you u may be able to
+[01:40:30] try even if your coding agent isn't
+[01:40:32] working. Um so first we're going to try
+[01:40:34] MSP inspector because that is the
+[01:40:36] official tool. Um now the thing is
+[01:40:39] locally it should be easy because you're
+[01:40:41] just running lo you know on on local
+[01:40:43] host and so that's the actual URL. But
+[01:40:45] if you are in GitHub code spaces then
+[01:40:48] GitHub code spaces makes these like
+[01:40:51] fancy URLs because it's actually running
+[01:40:53] you know it's not running locally it's
+[01:40:54] like running on a server. So I'll show
+[01:40:56] you how to get that right. So in code
+[01:40:59] spaces I can go to this ports tab and
+[01:41:02] then you can actually see that there's
+[01:41:05] this product store server on 842 and
+[01:41:09] that has what's called the forwarded
+[01:41:11] address. So what we're going to do is
+[01:41:13] two things. First, we set the visibility
+[01:41:16] of this to public. So that means
+[01:41:18] actually anyone with this URL could
+[01:41:21] access this. Like luckily, this is just
+[01:41:22] my MCP test server, so not a big deal.
+[01:41:25] Uh then we're going to copy this
+[01:41:28] address. So this is going to give us the
+[01:41:32] URL of the public forwarded local port
+[01:41:36] from this container.
+[01:41:38] So now we have it. So now we should use
+[01:41:40] that with the inspector.
+[01:41:44] Um, so we're going to first we're going
+[01:41:47] to run the inspector. So for that we
+[01:41:48] need to open a new terminal. So I'm
+[01:41:50] going to go here, terminal, new
+[01:41:52] terminal,
+[01:41:55] and run inspector
+[01:41:58] and say it's okay to install.
+[01:42:00] This is using node using the npx. So
+[01:42:04] that's running a node process and
+[01:42:07] basically kind of just running it and
+[01:42:09] just installing everything just for that
+[01:42:10] process. uh not to your global.
+[01:42:13] So it is going to install all the
+[01:42:16] packages that it needs to run the
+[01:42:18] inspector.
+[01:42:21] So it's doing a little install now.
+[01:42:22] Okay. And now this is opening the
+[01:42:24] inspector up in another forwarded URL.
+[01:42:28] Um so what we can do here there's some
+[01:42:30] examples it'll show you but we're going
+[01:42:32] to do add servers and then add manually.
+[01:42:36] Um, we'll give this, you know, uh, ice
+[01:42:39] cream shop is the server ID transport is
+[01:42:43] streamable. HTTP
+[01:42:46] and make that bigger. And then for that
+[01:42:48] URL, I'm going to go back to that ports
+[01:42:50] tab.
+[01:42:52] I'm going to copy this.
+[01:42:55] And then I'm going to say /mcp at the
+[01:42:58] end of it. Okay? because this is just
+[01:43:00] the full domain but we always serve by
+[01:43:03] default fast MCP always serves the MCP
+[01:43:06] endpoint at slashMCP.
+[01:43:10] So here we have ice cream shops from
+[01:43:12] HP/MCP.
+[01:43:14] So we're going to ahead and
+[01:43:18] add this
+[01:43:22] and we're going to tell it to connect to
+[01:43:24] that. And it is connected. It's working.
+[01:43:27] So now once we're connected, we can
+[01:43:29] click on this tools tab
+[01:43:32] and you can see it lists the tools. So
+[01:43:34] it says buy product and list products.
+[01:43:36] And what's nice about this is that
+[01:43:38] because if you're just testing tools,
+[01:43:40] testing tools, like you may get annoyed
+[01:43:42] of having to go through your coding
+[01:43:43] agent. So this is really like, you know,
+[01:43:44] I think of it as like Postman, right? So
+[01:43:46] we can, you know, um, so first let's
+[01:43:50] call loist products so we can see the
+[01:43:52] products, right? And let me get rid of
+[01:43:55] this. Let me make this a little bit
+[01:43:56] smaller. Okay, so when we call list
+[01:43:58] products, uh we can see our history of
+[01:44:00] runs. We can see the result we get back.
+[01:44:02] Um we can see it comes back as a
+[01:44:04] structured output because remember that
+[01:44:06] one returned the actual dict. All right.
+[01:44:09] So now we can see and we can see what
+[01:44:11] the possible products are. So now we can
+[01:44:12] go to buy product and we'll say choco
+[01:44:15] chip and we'll say two and we'll execute
+[01:44:18] the tool. And here we can immediately
+[01:44:21] see the result that came back
+[01:44:25] and then we can see the run. So that is
+[01:44:28] uh the MCP inspector, right? Um so good
+[01:44:32] tool to have on hand um just to be
+[01:44:35] constantly like you know testing your
+[01:44:37] your tool calls.
+[01:44:40] Now the next one to check out is MSV
+[01:44:42] Jam. So this is going to be a very
+[01:44:45] similar experience. Um, so going to MCPJ
+[01:44:48] JAM, I'm going to go ahead and I'll quit
+[01:44:52] the inspector
+[01:44:54] and I'll start up MCP Jam in the same
+[01:44:57] terminal. This is once again using Node.
+[01:45:02] And so it's going to install whatever
+[01:45:04] packages it needs for MCP Jam.
+[01:45:22] It's got a few different This one's a
+[01:45:24] little more advanced, so it's probably
+[01:45:25] installing a few more packages.
+[01:45:38] But I do like the MPJM folks. They're,
+[01:45:40] you know, the ones that do the can I
+[01:45:42] use.dev. I see them at all the MSP
+[01:45:44] events around here and they're always
+[01:45:46] sharing lots of MP learnings on social
+[01:45:49] media. So, um, and and really they they
+[01:45:52] actually helped me decide some things
+[01:45:54] about this workshop, too. So, great
+[01:45:57] folks. All right, it's doing some it's
+[01:46:01] still doing some little installation
+[01:46:03] there.
+[01:46:09] We got some We got some dependency
+[01:46:12] warnings, yada yada.
+[01:46:15] Could tell them,
+[01:46:19] but it'll still work.
+[01:46:34] And this is only happening because this
+[01:46:35] is the first time that we run this. Of
+[01:46:37] course, if we were regularly using this
+[01:46:38] within our dev environment, it would
+[01:46:40] have all this stuff already installed
+[01:46:42] and not have to do the installation each
+[01:46:44] time.
+[01:46:50] Here, I'll show you who to wait.
+[01:46:55] while that's starting up.
+[01:47:03] Here we go. So, if you want to
+[01:47:08] follow the MCPGM folks on Twitter,
+[01:47:12] there's Prime Mesh and he's always
+[01:47:14] sharing lots of great learnings,
+[01:47:15] especially about MSP server design, like
+[01:47:17] some of the questions we had today about
+[01:47:19] how to, you know, do your names and
+[01:47:21] stuff. All right. So now it is running.
+[01:47:25] So when we open this once again, it's
+[01:47:27] going to open up on one of these
+[01:47:28] forwarded URLs in code spaces. So
+[01:47:33] um we're going to we're going to do
+[01:47:34] something a a little roundabout.
+[01:47:38] All right. So we're going to go to this
+[01:47:41] paste this link instead and see this
+[01:47:44] link here. We take that URL because it's
+[01:47:48] like confused right now. It doesn't
+[01:47:49] understand where it came from. So, we're
+[01:47:50] going to It lost its token, too. So,
+[01:47:52] we're going to paste that full link
+[01:47:54] here. And you have to give it a few
+[01:47:57] seconds to do the setup here. It's going
+[01:47:59] to set some stuff up. All right. And
+[01:48:01] then it says connect your MCP server.
+[01:48:02] So, then once again, we're going to go
+[01:48:04] to that port. We're going to
+[01:48:08] copy that URL. We're going to add MCP to
+[01:48:11] the end of it. So, we've got that whole
+[01:48:13] forwarded port URL MCP. And you can see
+[01:48:16] the port URL has the port in it. So,
+[01:48:18] this is 842. That's our MCP server and
+[01:48:20] then SLMCP and we'll click connect.
+[01:48:24] And yeah, the question was how do you
+[01:48:25] change the ports? So what you do is you
+[01:48:26] see this visibility column, you right
+[01:48:28] click on it and you're going to see this
+[01:48:30] option for port visibility, right? Um so
+[01:48:33] for example, I could even make my SVJ
+[01:48:35] jam be public. Um so you just right
+[01:48:39] right click on the visibility port
+[01:48:40] visibility public.
+[01:48:48] Keep that open.
+[01:48:50] Okay. So now if we go back to the SVJ
+[01:48:54] jam inspector, we can see connected tool
+[01:48:57] tools ready to use. Open the playground.
+[01:48:59] Uh you see this prompt to let agents use
+[01:49:01] your browser. That is not needed for
+[01:49:02] what we're doing. So we'll just say not
+[01:49:04] now because that's sketchy. Uh, and then
+[01:49:06] and then here's what's cool is that MSP
+[01:49:08] Jam they actually have like emulations
+[01:49:11] or or the actual agents running of each
+[01:49:14] of these like clients. So by default
+[01:49:16] it's showing claw, chatb, and cursor,
+[01:49:18] but you could add on different clients.
+[01:49:20] So this is really helpful to actually
+[01:49:22] see if there's specific differences
+[01:49:24] across the coding agents with your MCB
+[01:49:26] server because they're really trying to
+[01:49:27] help people make servers that work well
+[01:49:29] across multiple agents. Um, so here we
+[01:49:32] can see list products by products. So we
+[01:49:35] can go ahead and run list products first
+[01:49:37] and um we can see
+[01:49:41] we can see the the results here that we
+[01:49:43] saw before and you could compare it
+[01:49:46] across coding agents. This one you know
+[01:49:49] it's a pretty basic tool so it's similar
+[01:49:52] but really the same across them. And
+[01:49:53] then we're going to do byproduct. So
+[01:49:55] byproduct
+[01:49:56] um we can enter our
+[01:49:59] our things here and click run.
+[01:50:03] And uh let's see did we run it? Run.
+[01:50:06] Here we go. Run. Uh so invoked by
+[01:50:09] product. Okay. So it basically makes
+[01:50:11] like a history here where we can see
+[01:50:13] what it what it did. And then here we're
+[01:50:16] actually seeing back the full result. So
+[01:50:17] if you're wondering what the full JSON
+[01:50:20] RPC result looks like. There is a bit
+[01:50:22] more that goes into it. There's like um
+[01:50:24] this meta field that has uh some meta
+[01:50:27] information from the server. Uh and then
+[01:50:30] the content. This is where the actual
+[01:50:32] result gets put and that's where you
+[01:50:34] could have like different kinds of
+[01:50:35] content like images and whatnot. Um
+[01:50:38] whether it's an error. If we had raised
+[01:50:40] it as an error, this would be is error
+[01:50:42] true. So saying like this is a top level
+[01:50:45] thing in MCP to indicate whether a
+[01:50:47] result is an error and and there we go.
+[01:50:51] So um and we could see that across each
+[01:50:54] of them and see if there are any
+[01:50:56] variations.
+[01:50:57] So that is MSP jam. So for this basic
+[01:50:59] server, you know, there's not a big
+[01:51:01] advantage to using MCV jam, but as you
+[01:51:03] get to other things like OOTH, like it's
+[01:51:06] that's really nice. Like so, you know,
+[01:51:08] oh, and they've got support for events
+[01:51:09] now, task, some of the newer MC
+[01:51:11] features, web MCP. So there's just, you
+[01:51:14] know, a lot of bells and whistles to
+[01:51:17] this inspector as well, right? Um, I
+[01:51:19] mean, so, you know, they're able to put
+[01:51:22] more time into it since they do have a
+[01:51:24] whole product team behind it.
+[01:51:29] All right, I see typing. See if we have
+[01:51:32] a question about these steps. I think
+[01:51:34] that's the steps for this one. Yeah,
+[01:51:37] those are the steps for this exercise.
+[01:51:39] So, we see how folks did with that.
+[01:51:46] Uh oh, Lynn asked, "Will recording of
+[01:51:48] this workshop be available later?" Let's
+[01:51:49] check. I think I'm still recording. Yep.
+[01:51:52] Yeah. So, what I'll do is um I'll just
+[01:51:55] make it unlisted on my YouTube and
+[01:51:59] provide the link um
+[01:52:02] so that uh I guess we can post it in
+[01:52:04] like the Pi Ladies Con channel
+[01:52:07] and
+[01:52:09] I'll ask if there's like another way of
+[01:52:10] sharing stuff but or or you can also
+[01:52:12] just message me on LinkedIn.
+[01:52:14] Okay, so Leila is getting forbidden in
+[01:52:17] the SPS inspector.
+[01:52:28] But if you're running this, are you
+[01:52:30] running the NP SP inspector from your
+[01:52:32] local machine or from code spaces?
+[01:52:37] Because if you're running it from code
+[01:52:38] spaces, I wouldn't think that your work
+[01:52:41] laptop would be able to intercept that
+[01:52:43] request because that would be from the
+[01:52:45] code space browser like the code space
+[01:52:48] to code space. Um, but if you're running
+[01:52:51] this from a local machine, it could be
+[01:52:53] um that A42O, but also you're sure that
+[01:52:57] your port is definitely public for 842.
+[01:53:00] So, you should see when you look at your
+[01:53:03] listing here,
+[01:53:05] um, you should see public, right? And
+[01:53:08] you I do see it shows 842. So, it does
+[01:53:11] look like you've got the right server
+[01:53:12] there. So, I think the things code So,
+[01:53:15] it's all in code spaces. You change
+[01:53:20] Okay. Wait, you change the board number.
+[01:53:23] So, is yours fluffy robot?
+[01:53:26] Okay. So,
+[01:53:29] also wait, let me see what happens if
+[01:53:31] you go here. You about to access
+[01:53:32] development port. Um, you can also test
+[01:53:35] what happens. So, you do continue here.
+[01:53:37] Not found, which is correct, actually.
+[01:53:39] So, you can also test what happens if
+[01:53:40] you just go to the port in the browser.
+[01:53:43] You should actually see not found. that
+[01:53:45] is the default for um a fastm server
+[01:53:48] when you visit it at the root is not
+[01:53:50] found. Um and then if you go to slashmcp
+[01:53:55] you'll see this this thing right. So, if
+[01:53:56] you want to just test to see like you
+[01:53:58] can you can try out that fluffy robot
+[01:54:01] URL
+[01:54:02] uh actually in in the browser directly
+[01:54:04] and there's an easy way of doing that.
+[01:54:06] You just click this globe icon, right?
+[01:54:08] So, you open that in the browser. You'll
+[01:54:09] see a little that that warning thing I
+[01:54:11] had originally. You say, you know, yes,
+[01:54:13] and then you should see not found. And
+[01:54:15] then if you do slashmcp
+[01:54:17] then um you know then you should see
+[01:54:19] should see this JSON RPC error because
+[01:54:21] you can't do um you can't do a get to a
+[01:54:25] slashm endpoint like this. You'll you
+[01:54:27] should get this error. So I would check
+[01:54:30] that to see if the port visibility is
+[01:54:33] actually working
+[01:54:36] and you should see public here.
+[01:54:41] Did any of that help?

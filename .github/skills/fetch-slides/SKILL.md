@@ -29,6 +29,7 @@ uv run .github/skills/fetch-slides/fetch_slides.py <url> <output_dir>
 
 - **slides.pdf** — Always produced. The presentation as a PDF file.
 - **slides_content.md** — Only for RevealJS presentations. Contains extracted text content and links from each slide, with section headings marked.
+- **slide_images/slide_N.png** — Only for RevealJS presentations. Screenshots of each slide taken in normal presentation mode (1280x720 at 2x, controls hidden, all fragments shown). Use these instead of converting the PDF, because `?print-pdf` rendering can misplace theme decorations.
 
 ## Prerequisites
 
@@ -45,4 +46,4 @@ uv run .github/skills/fetch-slides/fetch_slides.py <url> <output_dir>
    - **PDF**: Downloads directly
    - **PPTX**: Downloads the file, then converts to PDF using LibreOffice (headless mode)
    - **OneDrive**: Converts the sharing URL to a direct download URL (appends `?download=1`), then handles as PDF or PPTX
-   - **RevealJS HTML**: Uses Playwright to open the presentation with `?print-pdf` appended, renders to PDF. Also parses the HTML to extract slide text content and links.
+   - **RevealJS HTML**: Uses Playwright to open the presentation with `?print-pdf` appended, renders to PDF. Also parses the HTML to extract slide text content and links, and screenshots each slide in normal mode into `slide_images/`.

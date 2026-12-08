@@ -100,7 +100,8 @@ The `/fetch-slides` skill will automatically:
 1. Append `?print-pdf` to the URL
 2. Use Playwright to render the presentation
 3. Save it as a PDF in the outputs folder
-4. Continue with the normal processing pipeline
+4. Screenshot each slide in normal presentation mode into `slide_images/`, since print-pdf mode can misplace theme decorations
+5. Continue with the normal processing pipeline
 
 ## PPTX / OneDrive support
 

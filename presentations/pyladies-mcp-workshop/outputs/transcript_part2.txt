@@ -1,0 +1,1347 @@
+[00:06] Just want to wait a second. See if
+[00:08] there's any followup on that.
+[00:12] All right. And let me see how much time
+[00:14] we have left. We have one more hour
+[00:16] left.
+[00:18] Okay.
+[00:20] Maybe do a little bit of a speedun
+[00:23] because we have two more parts I want to
+[00:25] cover.
+[00:31] Okay. All right. Well, I am going to
+[00:35] keep going. Oh, still not found. Wait,
+[00:39] no. Not found is correct. Forbidden is
+[00:41] not not found is good. We like not
+[00:43] found. If you're saying not found, this
+[00:46] uh who So, what we want is for the main
+[00:49] the root URL when we put it in the
+[00:51] browser for our GitHub cospaces URL
+[00:53] should say not found and then slashmcp
+[00:56] should give this error. Um if you're
+[00:59] seeing that in the browser for the code
+[01:01] spaces forwarded URLs that means your
+[01:03] port visibility is
+[01:06] um public. If you're but if you're I
+[01:08] guess it depends what kind of not found
+[01:10] you're seeing. Um this is the not found
+[01:12] that we want. Um,
+[01:16] and this is the JSON RPC error that we
+[01:18] want. And that indicates a public one,
+[01:21] but there could be some other
+[01:22] configuration going going off with the
+[01:25] with the forwarding
+[01:39] still forbidden to. Okay.
+[01:51] and cannot open
+[01:55] local host. Yeah. So in code spaces if
+[01:58] you're when running in code spaces um
+[02:01] these would not be able to open local
+[02:03] host because um because local host
+[02:06] because the ports are actually being
+[02:08] exposed on like different machines. So,
+[02:09] they have to be working with the
+[02:11] forwarded URL. Um, and originally when I
+[02:14] did this workshop before, I actually
+[02:15] straight up just said like, oh, you
+[02:17] can't use these at all from code spaces.
+[02:19] But then I found um that I was able to
+[02:23] expose my ports and do it, but it is a
+[02:25] bit tricky. Um, so probably running into
+[02:29] some configuration issues with the port
+[02:31] visibility.
+[02:35] All
+[02:48] right. Okay. Well,
+[02:52] I don't think we've been able to resolve
+[02:54] all the issues. It's it's a it's hard
+[02:56] when we're doing the these virtually
+[02:57] because I can't just like just easily go
+[03:00] in front of everyone's machine and have
+[03:01] all these TAs running around. Um but um
+[03:06] uh hopefully we can take some learnings
+[03:09] away. Uh
+[03:11] and uh of course this will all be
+[03:13] available later as well the repo the
+[03:15] slides uh and also the recording um so
+[03:18] you can try it again too on in with
+[03:20] different setups and different coding
+[03:22] agents.
+[03:24] Okay. So the next thing I want to talk
+[03:26] about from the slides is how to make our
+[03:28] MSP servers more interactive using MC
+[03:32] apps and elicitations. So these are two
+[03:35] different features that make apps more
+[03:37] inter uh servers more interactive and
+[03:39] really start to show you the difference
+[03:41] between just APIs and MCP servers,
+[03:44] right? I think at first when people only
+[03:45] see MCP server tools, they don't, you
+[03:48] know, they really think like, oh, this
+[03:49] is just like an API. There's nothing on
+[03:51] top of it. But there's so many more
+[03:53] things that MCV adds on top that really
+[03:56] makes it work so much better for coding
+[03:59] for for agents, right? Okay. So, you
+[04:03] know, I like to say that MCP is a
+[04:05] collaboration protocol, right? It's not
+[04:08] just about calling, you know, calling
+[04:10] APIs and tools. We're trying to make our
+[04:13] agents be collaborative with us, right?
+[04:16] because you know sometimes our set we
+[04:17] set our agents off to go do their own
+[04:19] stuff and work on their own you know
+[04:21] overnight while we're sleeping or
+[04:22] whatever but many times we also do want
+[04:24] to collaborate back and forth with
+[04:26] agents and you know be active partitions
+[04:28] in the conversation. So there's three
+[04:32] features here that I think of really um
+[04:34] making MCP servers more collaborative.
+[04:36] Uh so the first one is elicitations
+[04:38] where an agent can actually ask a user
+[04:41] for more information in the middle of a
+[04:43] tool call when it feels like it doesn't
+[04:45] have enough information it needs to
+[04:47] finish that tool call. The second is MCV
+[04:50] apps where the server can actually
+[04:52] render a little web page in the middle
+[04:55] of a conversation when it thinks that
+[04:57] like actually a you know a gallery or
+[05:00] like a you know a website would be a
+[05:03] better way of presenting some bit of
+[05:05] information. Right? So basically not
+[05:06] everything is text. Sometimes you do
+[05:09] want to have a bit of interactivity,
+[05:11] right? Uh and then there's tasks. So
+[05:14] tasks ability tasks let agents work on
+[05:17] longunning tasks while still giving
+[05:19] progress updates so that the user can
+[05:21] see like oh okay you're working on long
+[05:22] tasks. How are you doing with that?
+[05:24] What's the current um progress? And you
+[05:26] can they can kind of you can keep
+[05:27] working while the agent is working on
+[05:30] that task behind. So today we're going
+[05:33] to look at a list and apps.
+[05:36] So with a list it is a way of getting
+[05:39] user input and there's two different
+[05:41] kinds of listations. So the first is
+[05:43] form mode and that's what we're going to
+[05:44] focus on today and that we call it form
+[05:46] mode because it is literally going to
+[05:48] result in a form on the agent. So you
+[05:50] just think about um you know all the
+[05:52] different kinds of um you know times you
+[05:55] might think that you need to ask the
+[05:56] user for more information during a tool
+[05:58] call and how that would be look like as
+[06:00] a form that is a form elicitation right
+[06:03] so a lot of times we use that to clarify
+[06:05] parameters if we're if there's like if
+[06:07] there was some ambiguity and um you know
+[06:10] we thought we had some idea like maybe
+[06:12] it's like oh I don't know if you wanted
+[06:14] metric or imperial you want centimeters
+[06:16] or inches which one right so we can use
+[06:18] them to clarify the parameters
+[06:20] Uh and then a big common use is for
+[06:22] confirmation before doing write
+[06:24] operations. Right? So if this user says,
+[06:25] "Oh, I want to delete 20 million rows
+[06:27] from the database." The, you know, the
+[06:30] server might be like, "Hey, are you sure
+[06:34] you want to delete 20 million rows from
+[06:36] the database, right?" Um, and so it' be
+[06:38] up to the server to decide when it's
+[06:40] going to do that confirmation, but
+[06:41] there's quite a few servers that will
+[06:43] always do a confirmation for write
+[06:46] operations or at least always do a
+[06:48] confirmation for destructive operations,
+[06:50] right? Um,
+[06:52] uh, just to really feel confident. The
+[06:55] other kind of elicitation is uh called
+[06:58] URL modalistations and this is used when
+[07:02] the client when the agent needs sense
+[07:06] information and doesn't want to pass it
+[07:07] through the client. So the most common
+[07:10] way I see this used is for um doing
+[07:13] payment doing API keys. Um and yeah,
+[07:18] it'll like pop up this this page and you
+[07:21] can you know do a little um you know
+[07:24] transfer of information there and not
+[07:27] have to give that the thing because what
+[07:28] the thing you don't want is to you know
+[07:30] have the LLM be like hey user like you
+[07:32] know what is your you know visa
+[07:36] information right you don't want to be
+[07:37] sending visa information uh you know
+[07:40] actually through the LLM right so you'd
+[07:41] be able to use URL elicitation instead
+[07:44] for
+[07:47] So we're going to focus on the form mode
+[07:49] elicitation flow. So how it works is
+[07:52] that um you know the user does some has
+[07:56] some query that causes the MCP client to
+[07:58] call call the tool and you know call
+[08:02] tool on the server. The server realizes
+[08:04] it needs more information. So it sends
+[08:06] back this particular kind of result
+[08:08] called the input required result which
+[08:10] has uh this information about what sort
+[08:14] of form to present and the MCP client
+[08:16] sees that it our form got returned and
+[08:19] actually renders it as a form in the
+[08:21] agent uh and you know presents that UI
+[08:25] to the user. the user, you know, fills
+[08:27] out the form and submits it and then the
+[08:31] client is going to basically retry that
+[08:33] same tool call, but it's going to pass
+[08:35] in the extra information that it got
+[08:38] from that form response, right? So, it's
+[08:40] like, okay, here's the original tool
+[08:42] call parameters, but also here's that
+[08:44] additional information that the user
+[08:46] gave us. And then the server can check
+[08:48] to see like, oh, okay, all right, well,
+[08:50] with that additional information, now we
+[08:52] have enough information to finish the
+[08:54] tool call.
+[08:56] Uh so we can look at that in uh fastmcp.
+[09:02] So opening up that expenses tracker
+[09:04] before um I have a
+[09:08] remove expenses function, right? Um and
+[09:12] so this one, you know, for deleting
+[09:14] expenses, that's something where I do
+[09:16] want to have an elicitation. You can see
+[09:17] that this one returns either string or
+[09:20] input required result. So we've changed
+[09:22] that so that we've indicated that this
+[09:25] could return an elicitation.
+[09:28] And then um now I have some support here
+[09:31] for older protocol versions. We can
+[09:34] ignore that because we're focusing on
+[09:36] the new protocol. So there's a new
+[09:37] protocol version of MCP released July
+[09:39] 28th. Most agents are supporting that
+[09:41] now. Um but you know um if you did have
+[09:44] support older agents, they you can you
+[09:46] can do that in your server. Um and
+[09:48] that's a little check we have here. But
+[09:50] we're going to ignore that. We're going
+[09:51] to focus on the, you know, the modern uh
+[09:54] modern agents. So for them, we check to
+[09:57] see like um if if the user has not
+[10:02] already done a confirmation. So if
+[10:03] they've already done a confirmation,
+[10:05] then fast is going to fill out this
+[10:06] input responses field here. But if they
+[10:10] haven't, that means we need to throw up
+[10:11] our confirmation form. So, we're going
+[10:13] to say, okay, here's our form
+[10:14] parameters, and this is going to be a um
+[10:18] boolean that says, do you want to delete
+[10:20] expenses? You know, like true, false.
+[10:22] Um, and if so, then, you know, then
+[10:27] we're going to go forward with it. So,
+[10:28] this just describes how to present the
+[10:30] form. And then we return back that input
+[10:33] required results and give it the form
+[10:37] schema.
+[10:39] Now, if they've already filled it out,
+[10:41] then we're going to find the answer in
+[10:43] the input responses. We're going to pull
+[10:44] it out based off the key here so it
+[10:47] matches and we're going to confirm that
+[10:49] they did say, you know, accept.
+[10:53] Um, and then if you know, if they
+[10:54] didn't, we're going to cancel it. But if
+[10:56] they did, then we're going to delete the
+[10:57] expenses. So, let's just try that out.
+[10:59] Um, I'm going to say delete avocado
+[11:01] toast expense. Let's see if that'll
+[11:03] work.
+[11:11] Oh, spoiler. You can see um you just saw
+[11:14] my MCP app, too. All right. So, it says
+[11:16] delete one expense. So, this this
+[11:19] form here is because of this here. See
+[11:22] how this says delete expenses. So, this
+[11:25] matches here, delete expenses. Um, and
+[11:28] then it says,
+[11:31] do you want to delete
+[11:33] delete one expense
+[11:36] and yes, no. Okay. So, I'm going to say
+[11:39] yes and submit it.
+[11:43] And then it went and sent it again and
+[11:46] said that yes, it did successfully
+[11:48] delete it.
+[11:50] So um the code is I would say like a
+[11:54] little wieldy for elicitations but uh it
+[11:57] is definitely really important if you're
+[11:58] doing MCP servers that have write
+[12:01] operations and especially destructive
+[12:03] operations
+[12:08] and oh and the other thing I want to
+[12:10] point about elicitations is the nice
+[12:11] thing about them is that they can also
+[12:13] work in CLIs right because a CLI can
+[12:17] also present a form it's not going to
+[12:19] look like a web form, but you know, CLIs
+[12:22] can present form-like experiences. So,
+[12:24] that's what's nice about elicitations is
+[12:26] that um they will work in CLIs. The next
+[12:29] thing we're going to look at does not
+[12:31] work in CLIs because CLIs cannot render
+[12:33] web pages. Um so, when you can, you
+[12:36] know, use elicitations um because you're
+[12:39] going to see the the most cross agent
+[12:41] support for that.
+[12:43] All right. So, now let's talk about MC
+[12:45] apps. MP apps um return these rich UIs
+[12:48] inside chat. So it's just useful when
+[12:51] you want to return something that isn't
+[12:52] just text, right? Uh so there's some
+[12:55] great visual MCP servers that are
+[12:56] already using MP apps. So Figma, you
+[12:59] know, that's a design MC server. They're
+[13:00] a great fit for Excaladraw, this
+[13:02] diagram, Storybook is also for design.
+[13:05] So obviously if you're doing something
+[13:06] very visual, then it makes sense to be
+[13:08] returning MCV apps. But we also see
+[13:10] other servers that are returning MCB
+[13:12] apps like the GitHub MCB server will
+[13:14] return an app to let you like edit a PR
+[13:16] description for example. Um so many
+[13:19] servers are experimenting with where it
+[13:21] makes sense to return an app and um you
+[13:25] know where it's the most useful.
+[13:27] Uh I have an MC server for my closet of
+[13:30] clothing and it does return an app to
+[13:32] show like all the you know clothing in
+[13:34] my closet right because that's a very
+[13:36] visual thing. Obviously I want to see
+[13:38] pictures of my clothing. and I don't
+[13:39] want to see text for it.
+[13:42] So how it works with MC apps is that the
+[13:45] user says oh okay you know show me the
+[13:47] analytics for for this example here and
+[13:50] then that is going to actually call a
+[13:53] tool on the MP server. So a the way we
+[13:56] make apps is we have a server that
+[13:58] returns an app. So it is actually a tool
+[14:00] call but the result is an app right? So
+[14:03] that tool call is going to return the
+[14:05] app and the agent will start rendering
+[14:07] that application and then uh filling in
+[14:10] the tool call results in that
+[14:12] application right so it's like a tool
+[14:14] call that returns an app and the results
+[14:17] of that tool call gets rendered in the
+[14:19] app and then also returned back to the
+[14:22] original LLM.
+[14:26] Uh now with fast MCP they have gone all
+[14:29] in on apps. So there's actually four
+[14:31] different ways that we can build MCP
+[14:33] apps with fastmcp depending on what is
+[14:35] you know works best for you. Uh today
+[14:38] we're going to use prefab because this
+[14:40] is the quickest path and where you
+[14:42] basically can write your app using
+[14:43] Python and there's just a bunch of
+[14:46] prefab components existing built-in
+[14:48] components you know because a lot of
+[14:49] times what do you need? You need a
+[14:50] chart, you need a table, you need a
+[14:51] filter, a filterable table, right? So
+[14:54] basically all the most common components
+[14:56] that you know people might want to
+[14:58] render. That's all in prefab. Uh so
+[15:01] that's the quickest way to get started.
+[15:03] And the nice thing there, it does keep
+[15:04] all of your logic in Python um because
+[15:07] um you know they're they're writing
+[15:09] these components uh with these Python
+[15:11] wrappers. And so that way you don't have
+[15:13] to worry about having web pages as part
+[15:16] of your server as well.
+[15:18] However, if you want to, you can also
+[15:21] just return back your own HTML,
+[15:23] JavaScript, CSS. Uh, I often do that
+[15:26] because as a, you know, a front-end, I'm
+[15:28] also a front-end developer, so I like to
+[15:30] have that control over the full stack
+[15:32] experience and be able to have more um,
+[15:35] you know, ability to customize what it
+[15:36] is I'm turning turning into my app. Uh,
+[15:38] so that is of course an option. Uh, then
+[15:42] they also have a few other options. I
+[15:45] haven't really used the fast app. The
+[15:47] other interesting one is generative AI.
+[15:49] That's one where you might want to give
+[15:51] the LM the ability to write its own UI.
+[15:55] Um, and that sounds kind of like crazy
+[15:58] and risky, but in this case, they've
+[15:59] integrated with prefab, so it at least
+[16:01] should be limited to the prefab UI
+[16:02] components. So, if somebody like wanted
+[16:04] like a custom visualization, then you
+[16:07] know, you could just say, "All right,
+[16:08] well, it's fine." like you have access
+[16:10] to all the different prefab UI
+[16:12] components and you can you know you can
+[16:15] draw any of those things right so that
+[16:17] gives like way more flexibility um which
+[16:20] you may want you may not want but it is
+[16:22] an option right because if LLM's you
+[16:24] know LMS can write code and so you can
+[16:26] actually have your MCP server allow the
+[16:29] LM to write out you know and say I want
+[16:31] these components and then actually
+[16:33] render them. Uh so super interesting to
+[16:35] think about the different ways we can
+[16:36] write these MCP apps.
+[16:38] So here we have an example of a prefab
+[16:40] app. So prefab is a separate Python
+[16:43] package currently. Um I can't remember
+[16:46] if they bundle it or if we installed it
+[16:48] separately but you know we import from
+[16:50] the prefab package here and then you can
+[16:54] see here what we do is we decorate it
+[16:56] with mp.tool tool app equals true.
+[16:58] Right? So it's saying this is a tool
+[17:00] call but it is a tool call that returns
+[17:03] an app. And so we just you know indicate
+[17:05] that in the decorator here and then
+[17:09] we're saying this is the render
+[17:10] expenses. We give it a description
+[17:11] right? It needs a good description so it
+[17:13] knows when to call it. Um and this one
+[17:17] returns back a prefab app. And here you
+[17:20] can see that we've written out this
+[17:22] component using Python width statements
+[17:25] which is a really interesting way of
+[17:26] basically writing HTML.
+[17:28] So we made a table and we've added all
+[17:31] these expenses to the table and then we
+[17:34] return it. Uh so let me show that
+[17:38] here. And you can see yeah this is the
+[17:40] full code. Um you know I have it a
+[17:42] little bit longer in the actual code. Uh
+[17:45] but now I can say okay render my
+[17:48] expenses.
+[17:52] So hopefully the agent will decide yep
+[17:54] that it's going to call that server
+[17:58] and you can see the output that comes
+[18:01] back is the actual prefab and here is
+[18:04] the expenses. So, this is really basic.
+[18:06] Um, you know, it's more fun to just add
+[18:08] some charts and and stuff like that, but
+[18:11] this is just to show you that we've got
+[18:12] a web page that is embedded inside the
+[18:15] agent. So, this is a sort of thing that
+[18:17] only works with, you know, desktop or
+[18:20] web agents. It's not going to work with
+[18:22] a CLI because CLIs can't render web
+[18:25] pages. Uh, so you want to think about
+[18:27] like fallback experiences, which you can
+[18:29] do. you can check to actually see
+[18:31] because you'll get this metadata that
+[18:33] says whether the client can support apps
+[18:36] and so you can actually decide either to
+[18:38] hide tools that don't support apps like
+[18:41] hide them entirely so you know wouldn't
+[18:43] even try to call it because it doesn't
+[18:45] know it exists or you can have that tool
+[18:48] return back something else in the case
+[18:51] that the you know current agent does not
+[18:54] support apps. So that's just a design
+[18:56] decision.
+[18:59] All right. So that brings us to MCP
+[19:02] exercise three.
+[19:05] So opening this up here.
+[19:08] All right. So we are on exercise 3.m
+[19:15] let me open it up over here too. So I
+[19:17] have it open.
+[19:20] Okay. And um Oh, and this has catchup
+[19:23] instructions too. So if you um if you
+[19:26] want to catch up from exercise 2, you
+[19:29] can grab the solutions. So there's a
+[19:32] solutions folder for exercise 2 store
+[19:34] server. py, right? So you can copy and
+[19:39] paste that and use that as your current
+[19:41] server.
+[19:43] All right, let me quit MCP Jam.
+[19:47] All right, so first we're going to add
+[19:50] an MP app.
+[19:52] So, we'll start off with the imports
+[19:57] and let me go ahead and organize those.
+[20:02] Okay. All right. So, we've got our
+[20:04] prefab imports.
+[20:07] Then, we're going to add the actual
+[20:10] tool. So, let me go down here.
+[20:13] And this tool is all written here. So,
+[20:15] this tool once again it says app equals
+[20:18] true. And then it returns a prefab app.
+[20:22] um you know, we get the data from the
+[20:24] inventory and then we're just passing it
+[20:26] into this bar chart that's already built
+[20:28] into prefab.
+[20:32] All right, so we've got that app
+[20:34] and then we can go and restart our
+[20:36] server. All right, so I'm going to go to
+[20:41] my terminal that's running the server
+[20:43] and I'm going to restart the server so
+[20:46] that we get the new tools.
+[20:49] All right, starting the server.
+[20:52] Okay, so now we need to make sure that
+[20:57] um you know we our agent has access to
+[21:01] the new tools. I'll go ahead and make a
+[21:03] new session
+[21:05] and then say okay, what ice cream store
+[21:08] tools do you have?
+[21:22] All right, let's allow that.
+[21:27] Okay. Um, it doesn't see it's not seeing
+[21:30] the So, what we may need to do actually,
+[21:33] sorry, in VS Code, um, what we should do
+[21:35] is actually stop the server and then
+[21:39] start it.
+[21:41] Okay.
+[21:45] Yeah. So we we're so first we're first
+[21:47] we're going to restart the actual Python
+[21:50] process and then in our mcp.json we want
+[21:53] to stop and restart the server.
+[21:56] So let me uh ask again what ice cream
+[21:59] store tools do you have?
+[22:03] And we can also look at the customize
+[22:05] menu right. So I go here tools product
+[22:08] store. I still don't see it. Let's see.
+[22:13] We may want to
+[22:16] allow tool. No, no, no. All right. So,
+[22:19] let's see. Start. Stop.
+[22:24] I'm going to stop the server.
+[22:27] Let's also make sure. Did we do this
+[22:29] correctly? MCP.tool. MCP.tool.
+[22:33] That looks good.
+[22:35] Okay. Start it.
+[22:39] And I just saw it sent an entry request.
+[22:42] I'm going to also toggle it off and on
+[22:44] here.
+[22:46] Start.
+[22:49] Start.
+[22:56] Come on.
+[23:00] Feel like it's being a little difficult
+[23:01] here. Start.
+[23:10] Let me ask again. What ice cream store
+[23:14] tools do you have? All right. Now it
+[23:16] says it's running. Okay.
+[23:19] Yeah, I gave some feedback to the VSGO
+[23:21] team because it used to be a lot easier
+[23:23] to manage the start and restarts of
+[23:25] servers and I feel like it's got a
+[23:27] little bit harder. No, I just want to
+[23:30] know what tools we have. product store
+[23:33] list products.
+[23:35] Maybe it's not showing the app tool.
+[23:36] Maybe actually doesn't show app tools.
+[23:38] All right, let's just say um show my ice
+[23:41] cream store. Uh what do we call this
+[23:44] tool here? Inventory.
+[23:56] It's list products.
+[23:59] Oh, you know what happened? Okay. I
+[24:02] think I'm in the wrong Yeah, I'm in the
+[24:05] wrong All right. I made I made the
+[24:07] changes because I've shown you the
+[24:09] solution. That's what happened. All
+[24:11] right. I shouldn't blame VS Code for my
+[24:13] issues. I made the changes to the
+[24:15] solution instead of to the actual file.
+[24:18] Okay. So, I just got confused by showing
+[24:21] off the solutions. All right. So,
+[24:23] starting it again. Make it to the actual
+[24:26] server that you're running.
+[24:29] So now I've done that. I'm going to go
+[24:32] here. I'm going to start.
+[24:36] Okay. Now, now when I look at it, we
+[24:39] should see three products. All right.
+[24:42] There we go. Yeah. So, it shouldn't it
+[24:44] shouldn't uh it should actually work
+[24:45] pretty well. So, you make the changes
+[24:47] here. You add the new tool. Restart your
+[24:50] server with UV run. Go to mmc.json.
+[24:53] Stop. Start. And then then we're going
+[24:56] to say render my ice cream store
+[24:59] inventory chart. If you got an error
+[25:01] with port address, that means you have a
+[25:04] terminal open that's probably already
+[25:05] running the server, right? So here I I
+[25:07] had to first stop my existing server
+[25:10] running. So control C typically on a
+[25:13] Mac. Um
+[25:16] so I'm using I I'm using a single
+[25:18] terminal always to run my server so that
+[25:20] I make sure I'm only running one one at
+[25:22] a time. So just check to see um so you
+[25:25] can either go to the existing terminal
+[25:26] that's running the server and you can
+[25:29] you know control C it there or kill that
+[25:31] terminal um but basically yeah you can
+[25:33] only be running the server on one um you
+[25:37] know at one time since they are using
+[25:39] the same port. You can of course run it
+[25:41] on multiple ports at the same time but
+[25:43] usually that's not what you want.
+[25:44] Normally you want to stop the current
+[25:47] process. So find the current process,
+[25:49] stop the current process, and then rerun
+[25:52] the server.
+[25:54] All right, we're going to allow this
+[25:55] chart. All right, so here we can see
+[26:00] uh that our inventory levels, right? So
+[26:02] this is this nice prefab chart that
+[26:05] just, you know, just like five lines of
+[26:07] code gets us this nice nice chart here.
+[26:20] All right. So, that gets us an
+[26:22] elicitation or sorry, that gets us an
+[26:25] app. The next thing is
+[26:27] to add a confirmation of purchase using
+[26:31] elicitations.
+[26:32] So, there we're going to add in
+[26:37] some more imports. So, we'll bring in
+[26:39] this all this elicitation import. Let me
+[26:41] organize my imports with Oh, no. I
+[26:45] didn't want to do that. Let me
+[26:48] Okay. Go and tell it
+[26:52] to organize imports.
+[26:55] Okay. All right. So, we're bringing in
+[26:57] some new imports for elicitation.
+[27:00] And then we're going to find
+[27:03] our buy product function. And I'll just
+[27:05] go ahead and copy all of this here.
+[27:07] Basically, it's adding in this
+[27:09] confirmation. This is really similar to
+[27:11] what I showed on the expenses tracker.
+[27:13] So, I'll just delete all of this and add
+[27:16] it there.
+[27:19] And there we go. Everything looks good.
+[27:23] No squigglies. All right.
+[27:28] So, now once again, we're going to stop
+[27:31] this server,
+[27:35] run the server,
+[27:39] and then go to mcp.json. JSON.
+[27:44] Stop it.
+[27:47] Start it. And Claude, you should be able
+[27:49] to do something kind of similar with the
+[27:50] I I found Claude was, I think, auto
+[27:54] detecting pretty well. But with Cloud, I
+[27:56] would always just do a new session. Um,
+[27:58] and if you need to, you can also mess
+[28:00] with the connectors in the sidebar.
+[28:03] All right. So, we have it rerunning. And
+[28:05] then I'll just say, um, you know, okay,
+[28:08] list the ice cream available. All right,
+[28:10] let this show the ice cream inventory.
+[28:20] Allow the tool. See what do we have. All
+[28:22] right. Oh, it's here. Now we're back to
+[28:24] No more ice cream cuz I I used the uh I
+[28:27] copied and pasted blindly and now it's
+[28:31] Oh, because I took the solution. That's
+[28:32] what happened. All right. Well, we're
+[28:34] back to a bakery. So, I'm going to buy a
+[28:36] croissant.
+[28:41] All right, we're going to say by
+[28:43] croissant. So this is just the tool
+[28:45] approval. So tool approval. Now this is
+[28:47] the elicitation. So tool approval looks
+[28:49] different from elicitation. Elicitation
+[28:51] is going to depend on what you passed
+[28:53] into your elicitation thing. So we're
+[28:55] saying, oh, we're going to buy one
+[28:56] croissant. Yes, no. If we say yes,
+[28:58] submit, then it's going to call the tool
+[29:02] again
+[29:03] with that additional information and
+[29:05] then continue the tool call, right?
+[29:09] So you can see here this this what this
+[29:12] is what we just saw right it said
+[29:14] confirm purchase it was the title this
+[29:16] was the message you want to buy this for
+[29:18] this amount right and so this is a best
+[29:20] practice is to like really you know
+[29:23] repeat to the user what it is the you
+[29:25] know agent thinks that you wanted to do
+[29:28] um so that the user has to confirm that
+[29:41] Okay. And that is
+[29:45] um that is for exercise three.
+[29:48] All right. We have 30 minutes left for
+[29:53] age and skills. Didn't manage to add in
+[29:56] a break to this workshop. That's it's
+[29:58] okay. Lots to cover. Um you're always
+[30:01] welcome to take a break.
+[30:03] Um
+[30:08] so
+[30:10] I think we should keep going to the
+[30:12] final section uh so that we can try and
+[30:15] get through everything in our three
+[30:17] hours here.
+[30:19] So the final section is on agent skills.
+[30:28] So um at this point I think many people
+[30:30] are using agent skills uh as part of
+[30:32] your coding agents. Uh this is something
+[30:34] that became very popular over the last
+[30:36] year. Um so basically like then you know
+[30:38] the next the next standard that took the
+[30:40] world by storm and basically an agent
+[30:43] skill is a um it's just a it's actually
+[30:47] starts off really simple. So it's just a
+[30:49] folder that has a skill.md markdown file
+[30:52] in it which has instructions for an
+[30:54] agent. And that folder can also have
+[30:56] some optional like scripts, usually
+[30:58] Python scripts, uh also could be bash
+[31:01] scripts, stuff like that, but Python is
+[31:03] very popular. And then maybe some
+[31:04] reference files, assets, images, right?
+[31:07] So everything that the skill needs in
+[31:09] order to be successful. And the general
+[31:12] goal of skills is to make agents better
+[31:15] at, you know, workflows that you're
+[31:16] doing a lot. Uh that you want to just,
+[31:19] you know, make sure they have enough
+[31:21] information to do that workflow well,
+[31:23] right? the frontier models, you know,
+[31:25] the the you the big SLMs, like they
+[31:27] generally do pretty well with a small
+[31:30] amount of instruction, but when you want
+[31:32] to like really do a workflow over and
+[31:34] over the same process, it helps to have
+[31:37] a skill to be very specific about how to
+[31:39] do that process. And skills also are
+[31:41] something you can really easily share
+[31:43] with friends, colleagues, whatever, so
+[31:45] that you can have more consistency in
+[31:47] the way you're working with agents for,
+[31:49] you know, for similar processes.
+[31:52] So with coding agents to load skills um
+[31:56] it's a little bit different from MCP
+[31:58] servers. So the coding agents will look
+[32:01] to see what skills they have installed
+[32:03] and they will put the name and
+[32:05] description of each skill into the LM's
+[32:09] context. Right? So that is all the LM
+[32:11] will see is like okay you've got this
+[32:12] skill name and description. That's it.
+[32:15] Right? So when you when you're writing a
+[32:17] skill, you really want to think
+[32:18] carefully about what you put into the
+[32:20] skill name and description because that
+[32:22] is what the LM's going to see. So that's
+[32:23] really your prompt optimization surface.
+[32:27] Uh so then if the LM sees that there's a
+[32:30] skill that seems really relevant, it's
+[32:31] going to tell the agent like, hey, I
+[32:33] want to like activate this skill. And so
+[32:35] then the agent's going to go and fetch
+[32:36] the entire markdown file and then read
+[32:39] everything in that markdown file. And
+[32:41] that's when it's going to put the whole
+[32:42] markdown file in the context. Right? So
+[32:44] the the thing here is that then that way
+[32:46] like basically these these um you know
+[32:49] skills the metadata helps the agent know
+[32:53] when it's worth it to load in the full
+[32:55] file. So that means your full file can
+[32:57] actually be quite long and detailed uh
+[32:59] while your name description stays quite
+[33:01] small and then you know and then the
+[33:04] agent will actually you know read the
+[33:05] skill execute any scripts that are
+[33:07] associated with it you know whatever it
+[33:09] needs to do um based on that markdown
+[33:11] file.
+[33:13] So the goal of a skill is that you want
+[33:15] the LM to pick that skill when it needs
+[33:18] it. Um, but you also don't want it to
+[33:20] overpick that skill, right? So that's
+[33:22] kind of the thing about skills is that
+[33:24] you want the the description to be
+[33:26] descriptive enough that it gets picked
+[33:27] in all the right situations, but you
+[33:29] don't want it to get picked every single
+[33:30] time, every single session. Um, because
+[33:33] that's, you know, adding to your context
+[33:34] window unnecessarily and also it might
+[33:38] end up harming the success, right? You
+[33:41] generally don't want to give an agent
+[33:42] more information than what it needs to
+[33:45] be successful. Right? So that's the
+[33:48] balance. Now skills has become a
+[33:51] standard. So it did get officially
+[33:53] adopted I think by the agentic AI
+[33:55] foundation. So now that it's scan
+[33:57] standard there is a standard place to
+[33:59] put it which is inside a project it'd be
+[34:01] agent/skills and then there's also
+[34:03] standard places like on a Mac um you
+[34:06] know where where cross cross project
+[34:09] skills are stored um so that you know
+[34:12] the standard is agents right um however
+[34:16] there were many coding agents that
+[34:17] supported skills before it became a
+[34:20] standard and they have their own place
+[34:21] of putting stuff so for example claude
+[34:23] code for some reason does not support
+[34:26] the standard yet. So for cloud code,
+[34:28] your skills need to be undercloudskills.
+[34:32] And then for the global ones, it's, you
+[34:34] know, globally installed in docloud. Uh
+[34:37] so hopefully cloud will get on board
+[34:39] with the agents soon. I'm kind of
+[34:41] surprised they haven't already, but they
+[34:43] didn't last I checked. So that is
+[34:44] something you have to keep in mind is
+[34:46] that when you install skills, you want
+[34:47] to think about um you know what coding
+[34:50] agent you're using and make sure those
+[34:51] skills are viewable by any coding agent
+[34:54] that you want to have access to them.
+[34:57] And now it is and it's very common too
+[34:58] to associate skills with the repo. A lot
+[35:01] of my skills are just for a particular
+[35:03] repo and I just check them into that
+[35:05] repo. But as soon as I start using
+[35:06] skills across multiple repos, then I'll
+[35:09] usually make a separate GitHub repo for
+[35:11] them and then you know and then I can
+[35:13] install those globally, right? Um so a
+[35:15] lot of times they start off in a repo
+[35:17] and then as they become more generally
+[35:18] useful then you know they they get their
+[35:21] own repo so that I can install them and
+[35:23] share them.
+[35:27] So there's mult there's different ways
+[35:29] that we can pair skills with MCP tools
+[35:32] and they really you know sometimes
+[35:35] people will like think it's a
+[35:36] competition about what's better skills
+[35:38] versus MCP tools but really they're like
+[35:39] better things right you know an MCP
+[35:42] server gives you access to tools and
+[35:44] those tools are often about data right
+[35:46] getting access to data uh taking actions
+[35:49] on data right like many times it is a
+[35:52] datacentric thing that the server does a
+[35:54] skill is about process, right? And a lot
+[35:56] of times that's like, okay, this is best
+[35:59] practices for calling tools. Uh for this
+[36:01] particular process, we recommend calling
+[36:03] this this or this tools, right? Um so
+[36:06] they're really really complimentary MP
+[36:08] servers and skills. So you know, we
+[36:10] don't like to think of it as a eitheror.
+[36:12] A lot of times a skill is complimentary
+[36:14] to an MSP server and can help agents be
+[36:17] more successful using MSP servers.
+[36:21] Now the thing to keep in mind with a
+[36:23] skill is that it is just guidance. So,
+[36:26] you know, you shouldn't expect to put
+[36:28] like a guard rail in your skill. Like
+[36:30] you can put it in, right? Like ask
+[36:32] before buying, but if you really really
+[36:35] want to enforce a guardrail, then that
+[36:38] should be actually part of your
+[36:39] deterministic server card code, right?
+[36:41] So, if you want to confirm before doing
+[36:44] a purchase, like you should use
+[36:45] elicitation, right? So, you know, the
+[36:48] skills are just guidance. They're not
+[36:50] guarantees.
+[36:53] Now what's really exciting is is that as
+[36:56] of like a month ago um we now are
+[37:00] starting to have broad support for the
+[37:01] ability of MCP servers themselves to
+[37:04] provide their own skills right so for
+[37:06] the last year people have been kind of
+[37:08] like making skills in MCP servers
+[37:09] separately and just you know kind of
+[37:12] loosely associating them with each other
+[37:14] um but now MC servers can serve their
+[37:18] own skills so that means every time you
+[37:19] get that MCP server you also get those
+[37:22] skills Um like early today when I
+[37:23] installed hugging face I saw that now
+[37:25] the hugging face server has its own
+[37:27] skills right so they've already added to
+[37:28] that um I know the GitHub MC server is
+[37:31] going to add skills so we now have
+[37:33] support in both GitHub copilot and cloud
+[37:35] code uh which is super exciting and so I
+[37:37] think that we're going to increasingly
+[37:39] see MCP server developers adding skills
+[37:42] in fast MCP they've made it very easy
+[37:44] because they've been very excited about
+[37:45] this for a while so uh they've got
+[37:47] multiple ways that you can you know hook
+[37:49] your MC server up to skill in this case
+[37:51] I just pointed at a skill that's inside
+[37:53] the project repo and say, "Hey, you
+[37:56] know, here's the skill. Please serve
+[37:58] that over this server, right?" Um, so
+[38:01] you could you could point it at just one
+[38:03] skill. You could point it at how a whole
+[38:04] directory of skills. Um, you know, just
+[38:07] depends how much you have.
+[38:12] Now, there's another way of bundling
+[38:14] skills in MCU servers, and that's called
+[38:15] an agent plugin. agent plugin is yet
+[38:18] another standard. Uh and it also has
+[38:21] pretty broad support. So um
+[38:24] unfortunately this support does not
+[38:26] include claude last I checked. Uh
+[38:29] compatible clients right anti-gravity
+[38:31] cursor gone devon chatbt open cloud open
+[38:34] hands kuro crockpot vs code. Yeah so
+[38:38] agent plugins does have very broad
+[38:40] support but not yet with claude. Um, so
+[38:43] this is a standard for packaging skills
+[38:45] and MC servers and it's going to add
+[38:48] more stuff too. So, um, you know,
+[38:50] because a lot of clients have other
+[38:52] things as well. They have like hooks.
+[38:53] So, they're going to be adding stuff
+[38:54] like hooks to the standard. Um, so, you
+[38:58] know, there's because there's some
+[38:59] situations where you you want to bundle
+[39:02] stuff together into a plug-in that you
+[39:04] don't always want to have together,
+[39:06] right? So for bigler scenario, it might
+[39:08] make sense to that you're going to
+[39:09] bundle together some MC server and
+[39:11] skills, but maybe not always, right? And
+[39:13] then there's other stuff you can add
+[39:14] into a plug-in too.
+[39:17] So that is another way of bundling,
+[39:19] right? So basically, you know, there's
+[39:20] three ways that you could ship a skill,
+[39:22] right? It could just be entirely
+[39:23] standalone and you maybe just have a
+[39:24] repo you point people at and you're
+[39:26] like, "Hey, check out this skill, right?
+[39:27] It's in a repo and it works well." Um,
+[39:30] especially with MCB server, right? And I
+[39:33] totally do that. I have lots of skills
+[39:34] that are standalone like that in a repo
+[39:36] and that works. The other way is the
+[39:38] agent plug-in and you know that can
+[39:41] become something that's people discover
+[39:43] via the agent marketplace. Disadvantage
+[39:46] there is that it's not supported by
+[39:47] cloud code and you know that it means if
+[39:50] somebody only installs your MCP server
+[39:52] they're not going to get the skills and
+[39:54] then there's served over MCP. So if you
+[39:56] know that you always want people who get
+[39:57] that MCP server to also get the skills
+[40:00] then you might as well go for this.
+[40:01] we're seeing increased support for it. I
+[40:04] expect like within three months we're
+[40:05] going to see like a lot of support for
+[40:07] it. Um, so I'm pretty excited about
+[40:09] that. And then also the other advantage
+[40:11] with this, if you serve over MCP, if you
+[40:13] have an authenticated MC server, you
+[40:14] could actually personalize the skills to
+[40:17] the logged in user, right? So if the
+[40:18] logged in user like you know they belong
+[40:20] to a particular group, maybe you serve
+[40:22] them down a different skill than the
+[40:23] other person or you could tempt with the
+[40:25] skill and like put different bits of
+[40:26] data in the skills. So there's like a
+[40:28] lot of things you can do once your
+[40:31] skills are being served over the MCP
+[40:33] server.
+[40:35] Uh here's like a little you know diagram
+[40:38] to decide you know when you're going to
+[40:40] use skill MP server or plugin. Um but um
+[40:45] this is similar to what I just
+[40:46] described.
+[40:48] All right. So that brings us to exercise
+[40:52] four.
+[40:58] Let me go ahead and open that up.
+[41:04] All right.
+[41:06] So, first we're going to work on our
+[41:08] basic skill. And here, um, you know, the
+[41:12] tricky thing is that where we make the
+[41:14] skill does depend on the client, right?
+[41:17] So, if we're in GitHub copilot, we can
+[41:19] going to go ahead and put it in the
+[41:20] standard spot, which is aent.skills. If
+[41:23] you're in cloud code, you're going to
+[41:24] put it in.cloudskills.
+[41:26] Okay. So, the first step is to make this
+[41:28] file. So, what I'm going to do for
+[41:30] GitHub copilot, um, the easiest way to
+[41:32] make a file like a brand new file is you
+[41:35] do this plus new file and then you can
+[41:38] actually paste the entire file name with
+[41:41] the path and then VS code will make that
+[41:44] entire like folder path and then open up
+[41:47] the empty file. Right? So I did new file
+[41:50] and I did pasted that entire path from
+[41:53] here.
+[41:55] So then I'm going to copy that skill.
+[42:00] Okay. So we have the skill.md. You can
+[42:02] see here this is the name description.
+[42:03] This is what's going to be put into the
+[42:05] LM's context window at the beginning so
+[42:07] the LM can decide whether a skill is
+[42:10] relevant. And then this is what'll get
+[42:12] loaded in if the um you know LM decides
+[42:16] it's a relevant skill.
+[42:18] So, we have that.
+[42:24] Uh, okay. And then, um, okay. So, then
+[42:28] we're going to try out the skill. So, we
+[42:30] need to make sure that our agent has
+[42:31] access skills. So, this we're just using
+[42:33] the skill independent of the MCP server.
+[42:36] You know, this is just the way we would
+[42:37] install any any old skill. So, we're
+[42:40] going to say um event shopping planner.
+[42:45] Uh, D. Okay. So what we don't see is
+[42:48] when we did the slash command
+[42:51] slash and we this has autocomplete and
+[42:53] this autocomplete shows you all these
+[42:55] like built-in skills and tools and all
+[42:57] sorts of things and one of them is now
+[42:58] our skill. So that means that it worked
+[43:01] that our agent can um you know see that
+[43:05] skill and that now we could use it. So
+[43:07] this this confirms that our skill is
+[43:09] properly installed.
+[43:14] And now we're going to see if it can
+[43:15] invoke it based off a prompt. Right? So
+[43:17] I'm doing this prompt here. So I'm
+[43:19] hosting 12 people for brunch on
+[43:21] Saturday. I can spend $60. What should I
+[43:23] get from the store? All right. So I'm
+[43:25] going to send this prompt over. And I'm
+[43:27] going to see whether it manages to
+[43:29] invoke this skill, right? And you can
+[43:32] see it read skill. So that's that's the
+[43:34] key to seeing that yes, it did manage to
+[43:37] um invoke this skill.
+[43:40] So, we're going to go ahead um you know,
+[43:43] it read the skill. It's going to list
+[43:45] the products
+[43:48] and because that's what the skill says
+[43:50] to do. But the key here is that it read
+[43:51] the skill and that's what we wanted. All
+[43:54] right. And it's got a purchase plan. I'm
+[43:55] going to decline it actually because
+[43:58] that's going to kill my inventory. Um
+[44:00] but I can see that it went through the
+[44:02] skill and that's what I wanted to see.
+[44:04] Right. So, that's what we're looking for
+[44:05] is red skill.
+[44:12] All right. And you could test it out
+[44:13] different ways. The next thing we want
+[44:14] to do is add a um a reference just to
+[44:18] see how how you can refer to references
+[44:21] from your skill.md. So once again, I'm
+[44:23] going to go and make a new file. And
+[44:25] I'll put the full file name in here.
+[44:29] And then I'm going to paste this here
+[44:32] and here. So this is just this markdown
+[44:33] file. Your references could be anything,
+[44:35] any file. Um because then what we're
+[44:38] going to do is go back to skill.md
+[44:42] and we're going to modify this here.
+[44:48] And now you can see that this skill.mmd
+[44:51] links to the the quantity guide, right?
+[44:55] So it uses a relative relative URL here.
+[44:58] So you know references
+[44:59] quantityguide.mmd.
+[45:01] So now the skill knows how to find it.
+[45:06] All right. So, now we've got that set
+[45:08] up.
+[45:09] So, we're going to check to see
+[45:12] when we do that prompt again,
+[45:15] is it going to um is it going to read
+[45:19] that quantity guide? So, we want to make
+[45:21] sure. So, we can see red skill and we
+[45:24] can see red quantity guide. So, this
+[45:26] here is an indication that it has
+[45:29] successfully worked because it first
+[45:31] read the skill. It saw that the skill
+[45:33] linked to a reference and then it
+[45:35] brought it in. So what you can see is
+[45:36] that you know this is like progressive
+[45:38] discovery right like the first thing is
+[45:39] that the agents realizes wants to read
+[45:41] the skill the next thing it realizes is
+[45:43] that that skill links off to some
+[45:45] additional reference it wants to read so
+[45:46] it goes off and read it. So you can like
+[45:48] gradually so a lot of people will use
+[45:49] this for kind of like progressive
+[45:50] documentation you can be gradually
+[45:52] bringing more and more references um you
+[45:56] know into the context window. So this
+[45:58] can work, you know, really well as long
+[45:59] as the descriptions are written in such
+[46:01] a way that it it's calling things at the
+[46:03] right points.
+[46:06] Okay, so that worked. Um, then this step
+[46:09] is customizing the store. I'm going to
+[46:11] skip that. Um, that's just doing some
+[46:14] text editing. Now I want to see that we
+[46:17] can serve the skill from our MCP server,
+[46:19] right? Because this is all just how you
+[46:21] would make a skill, you know,
+[46:23] independent of MCP. Um, but now we have
+[46:26] the ability of making sure that every
+[46:28] time our MC server is installed that it
+[46:30] serves that skill. Um, so what I'm going
+[46:34] to do is
+[46:36] make a skills folder under servers
+[46:39] because that's where I'm going to store
+[46:40] my skills. So now we have skills under
+[46:42] servers.
+[46:44] And then I'm just going to move
+[46:47] my whole skill into there. So I'll just
+[46:50] run this in in the shell. So this moves
+[46:53] that whole folder over from agent skills
+[46:56] into server skills. So now if we look at
+[46:58] server skills, we should see it has that
+[47:01] one skill. It has a skill.md and
+[47:03] references. So now we have it in the
+[47:05] service folder.
+[47:09] Um and so now we're going to you know
+[47:12] improve our server so that it brings us
+[47:14] all in. So we'll add in the imports.
+[47:17] Let me organize my imports.
+[47:21] Okay. Okay, so we brought in the skill
+[47:23] class, the skill catalog provider, and
+[47:26] path to help find it.
+[47:29] And then we need to connect our MP
+[47:32] server to the skills. So we're going to
+[47:35] give it a path to that skill folder. And
+[47:38] then we're going to tell it to make a
+[47:42] catalog provider from that directory. So
+[47:44] once again, if we had more skills in
+[47:46] this, we could easily point at a whole
+[47:47] directory of skills, but in this case,
+[47:48] we just have a single skill.
+[47:52] And that's it. Actually, that's all we
+[47:54] have to do to add skills to our server.
+[47:56] So, that will start it'll serve the
+[47:59] skills at the skill slash resource on
+[48:02] the server. Um, so now that we made that
+[48:06] change, we're going to stop our server.
+[48:10] We're going to restart our server with
+[48:12] UV run.
+[48:15] So, now it's running. Now, we're going
+[48:17] to go to MCP.json.
+[48:20] We're gonna start.
+[48:22] Okay, now that's running. We can see it
+[48:24] did a little MC handshake there. Now
+[48:27] we'll go over to our coding agent and
+[48:31] we're just going to try that same prompt
+[48:33] from before,
+[48:36] but this time the skill only exists on
+[48:39] the MCP server. Um, and now what's
+[48:43] interesting is you get this prompt that
+[48:44] says allow skills from product store. So
+[48:47] VS code has decided to you know be um
+[48:51] conservative and ask and make sure that
+[48:55] there is that the you know developer is
+[48:57] comfortable with loading skills in from
+[48:59] an MP server. Um so we can you know say
+[49:02] to allow it and now we can see it read
+[49:04] the skill and this time when it reads
+[49:05] the skill it uses this you know crazy ID
+[49:09] for it. Um so again it read the skill
+[49:13] read the skill. Okay. And you can see it
+[49:16] said red MVP resource. So this is what's
+[49:18] called an MSP resource. So it fetches
+[49:21] that resource from the server
+[49:24] and then it gets back the contents of
+[49:26] that markdown file.
+[49:29] And then we're going to say allow allow
+[49:31] products.
+[49:37] And I can see it got the quantity guide
+[49:39] because it's talking about the quantity
+[49:41] guide. Here we've got this whole order
+[49:43] approval and we could approve it. All
+[49:46] right, I guess we'll approve it this
+[49:47] time since this is our final time
+[49:49] running this prompt.
+[49:51] And so now it's going to give me a lot
+[49:53] of I'm going to allow I need to allow I
+[49:55] should have always allowed. Look at all
+[49:56] this. Confirm. This is going to send a
+[49:59] lot of approvals. Okay. Yes. Yes. Okay.
+[50:03] All right. So you can see so much allow.
+[50:07] All right. All right. Look at this.
+[50:09] Okay. purchase nine blueberry muffins
+[50:11] and nine croissants at least 150 of your
+[50:13] budget. Um, and this is the current
+[50:17] inventory.
+[50:19] So, that did quite a lot in that whole
+[50:21] process. We basically saw everything
+[50:23] right. We saw that it loaded the skill,
+[50:25] it loaded a quantity guide from the
+[50:26] skill. Um, it, you know, it asked for
+[50:30] approval because that's what the skill
+[50:32] said to do. If we look at the skill.md,
+[50:35] um, you know, we'll see that it presents
+[50:37] a plan for approval. Uh then it called
+[50:40] by product with byproduct we had to
+[50:42] confirm using elicitations. We confirmed
+[50:45] and then it showed us the inventory at
+[50:46] the end. So it actually used every
+[50:49] single um MCP feature that we've used
+[50:52] throughout this workshop.
+[51:00] Okay. And then yeah and cloud code can
+[51:03] also do this. Cloud Code announced just
+[51:04] two weeks ago adding support for skills
+[51:07] uh which is really exciting and uh I was
+[51:09] able to have a very similar experience
+[51:11] in cloud code.
+[51:19] All right, any questions on that? I see
+[51:21] typing. Yeah,
+[51:27] how did folks do with that? Let me see
+[51:29] if I have it open in cloud code. I need
+[51:31] to run my server in cloud code again. is
+[51:33] this thing. That's why it's freaking
+[51:36] out.
+[51:38] Thank you. Um I do have some final
+[51:41] slides, too. We have 10 minutes left. Um
+[51:48] okay. Well, I can talk about next steps
+[51:50] and then any questions you have just
+[51:53] stick them in the chat. Any anything
+[51:55] about MCP I'm happy to talk about.
+[51:59] Uh so let's see. So next steps, right?
+[52:01] So here we were running everything
+[52:03] locally. Um you know in if you're doing
+[52:06] this in production you would typically
+[52:08] want to deploy the MCP server unless it
+[52:10] was just for your own personal there's
+[52:11] certainly some MCP servers that I run
+[52:13] just for myself just locally. Um but if
+[52:15] you're doing this for your organization
+[52:16] for your company you are going to want
+[52:18] to deploy the servers. So you know
+[52:20] typically I run them on like a container
+[52:22] platform when I'm doing them on Azure.
+[52:24] Um FastmcB has a cloud like you know it
+[52:26] it is just an HTTP service. So you can
+[52:30] run them um you know uh wherever you
+[52:32] tend to run HTB services especially with
+[52:34] the new protocol which is stateless. So
+[52:36] that makes it much easier to scale
+[52:38] across multiple servers. And then a lot
+[52:41] of times you are going to want to add
+[52:42] authentication. Uh we didn't have time
+[52:44] to cover authentication today. Um but MC
+[52:46] O is based off of OOTH and um you know
+[52:50] it can work with many different OOTH
+[52:52] providers. Uh Octa has the best support,
+[52:54] but uh we're working on our support at
+[52:56] Entra. Um because it needs full OOTH
+[52:59] plus some additional OOTH uh things to
+[53:01] work well. Um but you know, adding OOTH
+[53:04] to your server, you definitely want to
+[53:06] do that if you're accessing user data
+[53:07] because that is the best way to have
+[53:09] users identify themselves in a
+[53:11] consistent way across agents.
+[53:14] Uh you're typically going to want to
+[53:15] connect your MC server to a database,
+[53:16] right? All of our examples use like a
+[53:18] local file or Python dig. That's
+[53:20] obviously won't work in production. So,
+[53:21] I've done this with uh like Postgress,
+[53:24] with Cosmos DB, you know, some sort of
+[53:26] server database. Uh you're going to want
+[53:29] to add on telemetry so you can see what
+[53:31] calls people are making and which of
+[53:32] them are successful, if there's any
+[53:34] errors, right? So, you can use telemetry
+[53:36] like open telemetry to log that because
+[53:38] you want to, you know, you want to
+[53:40] assume that uh your MCP server is being
+[53:42] called in ways you didn't expect when
+[53:43] you're developing it. So, it is really
+[53:45] helpful to see what tool calls are
+[53:47] coming through. you do need to think
+[53:48] about PII there and mask any PII that
+[53:51] might come through if people are giving
+[53:53] you know private data. Um, but it is
+[53:55] super helpful to see how agents will use
+[53:57] MCP servers in reality. And then as we
+[54:00] talked about at the beginning, you can
+[54:01] actually set up evaluations, right? So
+[54:03] you can write your own evals framework
+[54:05] or there's existing frameworks out
+[54:06] there. I think FBJ Jam also has
+[54:08] evaluations built in because they really
+[54:09] encourage that. But definitely, you
+[54:12] know, I encourage you to set up
+[54:13] evaluations of your server to see how
+[54:16] different agents are calling it,
+[54:18] different models, and um, you know, to
+[54:20] see how it's responding in in these
+[54:22] different scenarios.
+[54:26] You want to think a lot about security
+[54:28] both when you're using servers and when
+[54:30] you're building servers, right? So, um
+[54:33] you know, thinking about authentication,
+[54:35] whether you need to restrict tools to
+[54:37] certain users over other users like
+[54:40] based off their access levels, think
+[54:42] about how much data each tool can read.
+[54:44] You know, if you give if you give a a
+[54:47] server access to delete rows in the
+[54:49] database, like well, it can delete rows
+[54:51] in a database, right? So you want to be
+[54:53] really careful um because you might like
+[54:55] maybe the frontier models won't do bad
+[54:57] things but if somebody is using an agent
+[54:59] with you know maybe some smaller model
+[55:02] it can do all kinds of things right so
+[55:05] your the model will not protect you the
+[55:07] only thing will protect you is what your
+[55:09] MSP server actually you know has access
+[55:11] to um you can do all sorts of validation
+[55:13] on parameters make sure that everything
+[55:15] is truly truly you know what you're
+[55:17] comfortable with use elicitations a lot
+[55:20] um to to confirm from with users and um
+[55:24] and yeah and also think about your
+[55:25] output. So lots to think about from the
+[55:27] security perspective. Um for further
+[55:30] learning I have various links here.
+[55:32] There's of course the official website
+[55:33] the MCP docs. I read that all the time.
+[55:35] There's the fast MC docs. Um I used to
+[55:39] read them but now I point my agent at
+[55:41] them. It does quite well with that. Um
+[55:43] there's some additional specifications
+[55:45] for MC apps and agent skills.
+[55:48] I have some other MC repos. If you look
+[55:50] at my GitHub, this is one of them. Um,
+[55:52] but I've got some a bunch of MCP repos.
+[55:54] Uh, I did a three-part series as well
+[55:57] about making MCP servers. And then we
+[56:00] recently did um this MCP live where we
+[56:03] brought in a lot of maintainers and had
+[56:05] them uh talk about the latest things in
+[56:07] MCP because there's some more stuff like
+[56:09] events um and tasks that are fun. So,
+[56:13] some links there that might be helpful.
+[56:16] Uh you can keep exploring this repo.
+[56:19] I'll keep this repo up so you can use it
+[56:21] for whatever. Uh, these slides are also
+[56:24] going to stay up. They're just inside
+[56:26] the repo at this URL. And I have some
+[56:29] other MCP talks that you could check
+[56:31] out, too.

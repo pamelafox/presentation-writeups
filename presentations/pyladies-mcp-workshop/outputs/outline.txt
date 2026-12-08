@@ -1,0 +1,56 @@
+1. Title slide for the hands-on workshop "Build MCP servers in Python" by Pamela Fox.
+2. Section heading: Introductions.
+3. About Pamela: Python Cloud Advocate at Microsoft, formerly UC Berkeley, Coursera, Khan Academy, and Google, with social links.
+4. Prompt for attendees to introduce themselves, their coding agents, and a new meaning for "MCP".
+5. Agenda table with timings for MCP 101, four exercises, MCP Apps and elicitation, agent skills, and next steps.
+6. Section heading: MCP 101.
+7. Definition of an AI agent as an LLM running tools in a loop to achieve a goal, augmented by context, memory, and human approvals.
+8. Examples of everyday agents: coding agents, chatbots, and assistants, with a screenshot of a chat assistant running web search tools.
+9. Frameworks for building your own agents: LangChain, Microsoft Agent Framework, and Pydantic AI.
+10. Bakery reorder example walking through a sequence of dependent tool calls in the agent loop.
+11. How LLM tool calling works: the LLM suggests a tool call and the agent runtime executes it.
+12. MCP defined as the open standard for agents to discover and connect to tools, linking to modelcontextprotocol.io.
+13. MCP architecture diagram: hosts contain clients, each connecting to a server exposing tools, prompts, and resources.
+14. JSON-RPC request flow for tools/list and tools/call between client and server.
+15. MCP clients with strong support and a table of feature support across 100+ clients.
+16. Section heading: Coding agents + MCP.
+17. Adding MCP servers in VS Code + GitHub Copilot via Extensions or .mcp.json, and using them in Copilot chat.
+18. Adding MCP servers in Claude Code Desktop via .mcp.json and the Connectors sidebar for OAuth.
+19. Table of how VS Code, Claude Code, Codex, and other agents add remote HTTP MCP servers.
+20. Adding an MCP server is a trust decision: who runs it, what it can do, and what comes back.
+21. Annotated VS Code tool approval dialog explaining which tool, what arguments, what changes, and approval duration.
+22. Exercise 1: connect your coding agent to an MCP server (exercise1.md).
+23. Section heading: Building an MCP server.
+24. Comparison of the official Python MCP SDK and FastMCP.
+25. Minimal FastMCP server skeleton running over HTTP.
+26. Comparison table of STDIO vs. Streamable HTTP transports.
+27. Defining an add_expense tool with FastMCP using Annotated type hints.
+28. How a FastMCP tool signature becomes a JSON schema.
+29. Running the expenses tracker server and pointing the agent at the local URL.
+30. Testing servers with MCP Inspector or MCPJam.
+31. Exercise 2: build your own MCP server with list_products and buy_product tools (exercise2.md).
+32. Section heading: MCP Apps and elicitation.
+33. MCP as a collaboration protocol: elicitations, MCP Apps, and tasks.
+34. Elicitation form mode and URL mode with example UIs.
+35. Sequence diagram of the form mode elicitation flow with InputRequiredResult and a retried request.
+36. FastMCP code for a two-round elicitation in remove_expenses_for_date.
+37. MCP Apps overview with example uses and servers such as Storybook, Excalidraw, and Figma.
+38. Sequence diagram of the MCP Apps flow between user, agent, app iframe, and server.
+39. Four ways to build MCP Apps with FastMCP: Prefab Apps, FastMCPApp, custom HTML, and generative UI.
+40. Prefab app code that renders expenses as a table.
+41. Exercise 3: add an MCP App UI and elicitation (exercise3.md).
+42. Section heading: Agent skills.
+43. Anatomy of an agent skill folder and its SKILL.md frontmatter and instructions.
+44. How agents discover, activate, and execute skills through progressive disclosure.
+45. Table of project and personal skill locations for GitHub Copilot, Codex, and Claude Code.
+46. Pairing skills with MCP tools: servers provide capabilities, skills provide know-how.
+47. Serving skills over MCP with the skills extension and FastMCP's SkillCatalogProvider.
+48. Agent plugins as an open standard for packaging skills and MCP servers.
+49. Comparison table of three ways to ship a skill: standalone folder, agent plugin, or served over MCP.
+50. Decision guide for choosing a skill, MCP server, skill served over MCP, or agent plugin.
+51. Exercise 4: write an agent skill for your server (exercise4.md).
+52. Section heading: Next steps.
+53. Deploying MCP servers: hosting, auth, external state, observability, and evaluation.
+54. Security considerations when building and when using servers and skills.
+55. Further learning links for MCP, FastMCP, specs, demos, and video series.
+56. Thank you slide with the repository link and other MCP talks.
