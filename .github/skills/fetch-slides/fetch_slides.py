@@ -205,6 +205,42 @@ def fetch_revealjs_pdf(url: str, output_path: str) -> str:
     return output_path
 
 
+def capture_revealjs_screenshots(url: str, output_dir: str) -> list[str]:
+    """Screenshot each RevealJS slide in normal (non-print) mode.
+
+    Print-pdf mode can misplace theme decorations, so slide images are taken
+    from the live presentation instead, with all fragments visible.
+    """
+    output_path = Path(output_dir)
+    output_path.mkdir(parents=True, exist_ok=True)
+    image_files = []
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(
+            viewport={"width": 1280, "height": 720}, device_scale_factor=2
+        )
+        page.goto(url, wait_until="networkidle")
+        page.wait_for_function("window.Reveal && Reveal.isReady()")
+        page.evaluate(
+            "Reveal.configure({controls: false, progress: false, fragments: false,"
+            " transition: 'none', backgroundTransition: 'none'})"
+        )
+        indices = page.evaluate(
+            "Reveal.getSlides().map(s => Reveal.getIndices(s))"
+        )
+        for num, idx in enumerate(indices, start=1):
+            page.evaluate(f"Reveal.slide({idx['h']}, {idx.get('v') or 0})")
+            page.wait_for_timeout(1000)
+            image_path = output_path / f"slide_{num}.png"
+            page.screenshot(path=str(image_path))
+            image_files.append(str(image_path))
+        browser.close()
+
+    logger.info(f"Saved {len(image_files)} slide screenshots to: {output_dir}")
+    return image_files
+
+
 def fetch_slides_from_url(url: str, output_dir: str) -> tuple[str, str | None]:
     """Fetch slides from a URL, detecting whether it's a PDF, PPTX, or HTML (RevealJS)."""
     output_path = Path(output_dir)
@@ -252,6 +288,7 @@ def fetch_slides_from_url(url: str, output_dir: str) -> tuple[str, str | None]:
         logger.info("Detected HTML, treating as RevealJS presentation...")
         fetch_revealjs_pdf(url, str(pdf_path))
         extract_revealjs_content(url, str(html_content_path))
+        capture_revealjs_screenshots(url, str(output_path / "slide_images"))
         return str(pdf_path), str(html_content_path)
     else:
         logger.warning(
