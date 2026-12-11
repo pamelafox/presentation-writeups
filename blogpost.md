@@ -14,15 +14,15 @@ In this post, we'll start off with examples of MCP apps that you can use today i
 
 ## Explore MCP servers that use MCP Apps
 
-Many popular MCP servers already include tools that return MCP apps, and are easily installable from the [GitHub MCP registry]() - like [Sentry](), [DataDog](), [Figma](), [Storybook](), [Excalidraw](), and the [GitHub MCP server]() itself.
+Many popular MCP servers already include tools that return MCP apps, and are easily installable from the [GitHub MCP registry]() - like [Sentry](), [DataDog](), [Figma](), [Storybook](), [Excalidraw](), [X](), and the [GitHub MCP server]() itself.
 
-For example, when the agent asks the [GitHub MCP server]() to create a pool request, the PR tool returns an app with an editable Pull Request interface. That UI allows the developer to tweak the agent's PR description, making it more readable for their human collaborators.
+For example, when the agent asks the [GitHub MCP server]() to create a pull request, the PR tool returns an app with an editable Pull Request interface. That UI allows the developer to tweak the agent's PR description, making it more readable for their human collaborators.
 
-[ screenshot ]
+![GitHub Copilot app chat showing the GitHub MCP server's Open new pull request app, with editable base and compare branches, title, Markdown description, reviewers, and a Create pull request button](blogpost_images/github_mcp_create_pr.png)
 
-As another example, the [Excalidraw MCP]() server can render an agent's first attempt at a diagram, but then allow the human to interactively improve the diagram by dragging and clicking. 
+As another example, the [X MCP server]() returns search results as an app. When I asked for popular posts about MCP Apps, the agent's search tool rendered each post as a card with the author, text, and engagement counts, which is much easier to skim than a JSON dump of post data.
 
-[ screenshot ] 
+![GitHub Copilot app chat showing the X MCP server's Search Posts All app, rendering a scrollable list of posts about MCP Apps with author names, post text, and reply, repost, and like counts](blogpost_images/x_mcp_tweet_gallery.png) 
 
 
 ## Build your own MCP Apps
