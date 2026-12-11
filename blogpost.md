@@ -1,26 +1,31 @@
 
 # GitHub Copilot App now supports MCP apps
 
-Developers love connecting the [GitHub Copilot app](https://github.com/github/app) to [MCP]() servers, whether to search docs, query databases, file issues, or reach into the rest of their workflow, and the app keeps adding support for new MCP features. The latest: [MCP Apps]()!
+Developers love connecting the [GitHub Copilot app](https://github.com/github/app) to [MCP](https://modelcontextprotocol.io/) servers, whether to search docs, query databases, file issues, or reach into the rest of their workflow, and the app keeps adding support for new MCP features. The latest: [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview)!
 
 An MCP server can now return an interactive UI that renders right inside the chat, for the moments when text is the wrong interface: a chart you want to explore, a gallery of images to pick from, a form to fill in, or a diagram to edit. You can click, select, and change things in the app, and it can call the server for fresh data, all without leaving the conversation.
 
-There is growing support amongst MCP hosts for MCP apps, as you can see from MCPJam's [caniuse.dev]():
+<!-- TODO: Uncomment once caniuse.dev lists GitHub Copilot (in touch with MCPJam), and add a screenshot of the hosts that support MCP Apps.
+There is growing support amongst MCP hosts for MCP apps, as you can see from MCPJam's [caniuse.dev](https://caniuse.dev/):
 [ hosts that support ]
-The GitHub Copilot App team has worked hard to fully support the range of MCP app features, and now ranks highly in Alpic's [MCP apps conformance leaderboard]():
-[screenshot]
+-->
 
-In this post, we'll start off with examples of MCP apps that you can use today in GitHub Copilot App,  then walk through options for building MCP apps yourself using FastMCP, and wrap up with tips for MCP app development.
+<!-- TODO: Uncomment once Alpic's conformance dashboard includes GitHub Copilot (in touch with Alpic), and add a screenshot of its ranking.
+The GitHub Copilot App team has worked hard to fully support the range of MCP app features, and now ranks highly in Alpic's [MCP apps conformance dashboard](https://alpic-ai.github.io/mcp-app-conformance/):
+[screenshot]
+-->
+
+In this post, we'll start off with examples of MCP apps that you can use today in GitHub Copilot App, then walk through options for building MCP apps yourself using FastMCP, and wrap up with tips for MCP app development.
 
 ## Explore MCP servers that use MCP Apps
 
-Many popular MCP servers already include tools that return MCP apps, and are easily installable from the [GitHub MCP registry]() - like [Sentry](), [DataDog](), [Figma](), [Storybook](), [Excalidraw](), [X](), and the [GitHub MCP server]() itself.
+Many popular MCP servers already include tools that return MCP apps, like [Sentry](https://github.com/mcp/getsentry/sentry-mcp), [DataDog](https://docs.datadoghq.com/mcp_server/), [Figma](https://github.com/mcp/com.figma.mcp/mcp), [Logfire](https://pydantic.dev/docs/logfire/guides/mcp-server/), [Excalidraw](https://github.com/excalidraw/excalidraw-mcp), [X](https://docs.x.com/tools/mcp), and the [GitHub MCP server](https://github.com/mcp/github/github-mcp-server) itself.
 
-For example, when the agent asks the [GitHub MCP server]() to create a pull request, the PR tool returns an app with an editable Pull Request interface. That UI allows the developer to tweak the agent's PR description, making it more readable for their human collaborators.
+For example, when the agent asks the [GitHub MCP server](https://github.com/mcp/github/github-mcp-server) to create a pull request, the PR tool returns an app with an editable Pull Request interface. That UI allows the developer to tweak the agent's PR description, making it more readable for their human collaborators.
 
 ![GitHub Copilot app chat showing the GitHub MCP server's Open new pull request app, with editable base and compare branches, title, Markdown description, reviewers, and a Create pull request button](blogpost_images/github_mcp_create_pr.png)
 
-As another example, the [X MCP server]() returns search results as an app. When I asked for popular posts about MCP Apps, the agent's search tool rendered each post as a card with the author, text, and engagement counts, which is much easier to skim than a JSON dump of post data.
+As another example, the [X MCP server](https://docs.x.com/tools/mcp) returns search results as an app. When I asked for popular posts about MCP Apps, the agent's search tool rendered each post as a card with the author, text, and engagement counts, which is much easier to skim than a JSON dump of post data.
 
 ![GitHub Copilot app chat showing the X MCP server's Search Posts All app, rendering a scrollable list of posts about MCP Apps with author names, post text, and reply, repost, and like counts](blogpost_images/x_mcp_tweet_gallery.png) 
 
@@ -75,6 +80,8 @@ Here's how the app looks in the GitHub Copilot app, rendered right below the too
 
 ![GitHub Copilot app chat showing the Display Image Files MCP App with a gallery of outfit options: a black MCP dress, a fuchsia cardigan, black Chelsea boots, and a plum cardigan](blogpost_images/closet_gallery_inline.png)
 
+If you're writing custom HTML apps, your coding agent can help. The ext-apps repository includes [agent skills](https://github.com/modelcontextprotocol/ext-apps/blob/main/docs/agent-skills.md) for creating a new MCP App, adding app UI to an existing MCP server, and converting an existing web app into an MCP App. Install them by following the instructions in their docs, then ask your agent to "Add UI to my MCP server".
+
 ### Prefab components
 
 If your server is already pure Python and you want to avoid adding HTML/CSS/JS to your codebase, check out the [Prefab](https://prefab.prefect.io) package from the creators of FastMCP. Prefab offers 100+ ready-made UI components, like tables, charts, forms, and cards, that FastMCP renders as an MCP App. Add `app=True` to the tool decorator and return a `PrefabApp`. Components nest inside `with` blocks, so the indentation is the layout:
@@ -123,14 +130,86 @@ When I asked the GitHub Copilot app to "Build a dashboard with a bar chart of we
 
 ![GitHub Copilot app chat showing the Generate Prefab UI MCP App: a Bakery Sales Dashboard with a stacked bar chart of weekly revenue for bread, muffins, and pastries, and a table of top sellers](blogpost_images/generative_ui_dashboard.png)
 
-## Best practices for building MCP apps
+## Audit your MCP apps
 
-As you can see, FastMCP makes it easy to build an MCP app. In fact, you can just point GitHub Copilot at the FastMCP documentation, and you can have an MCP app in a few minutes time! But how do you make sure that MCP app is providing a good experience for both the user and the agent? Here are some tips based on our experience:
+As you can see, FastMCP makes it easy to build an MCP app. In fact, you can just point GitHub Copilot at the FastMCP documentation, and you can have an MCP app in a few minutes time! But how do you make sure that MCP app is providing a good experience for both the user and the agent?
 
-* Audit the app for conformance with the MCP spec, using the official conformance SDK, the MCPJam conformance checker, or the Alpic Beacon website.
-* Check the app's rendering across multiple MCP hosts, like GitHub Copilot, Claude Code, and ChatGPT. Does it look good at multiple sizes? Does it look good both inline in the chat, and in the full panel? Does the interactivity work as expected?
-* If your app doesn't need to follow your own branding, then apply the root styles of the MCP host to the UI using the ext-apps SDK, so that it blends well with the rest of the chat UI.
-* Give each app webpage a <title> and <link rel>, since many hosts will use that when displaying the app in a stnadalone view.
-* Make sure you check for MCP app capabilities inside your server - don't assume that an MCP hosts has support for everything, like message sending - and only render UI for supported actions.
+Start by auditing it. There's no official conformance test for individual MCP apps yet, but several tools from the MCP community will audit your server and tell you what to fix. They don't all check the same things, so it's worth trying more than one.
 
+### Alpic Beacon
 
+[Alpic Beacon](https://beacon.alpic.ai) audits an MCP server against the requirements of MCP hosts, checking the protocol, tool quality, app rendering, and CSP. It's like the W3C validator, but for MCP apps! For example, Beacon found 1 error, 4 warnings, and 1 suggestion for my closet image search server, like missing tool hint annotations and output schemas:
+
+![Alpic Beacon audit results for the closet image search MCP server, showing an error for missing tool hint annotations and warnings for missing output schemas, tool invocation metadata, and view domains](blogpost_images/beacon_audit.png)
+
+### Manufact
+
+[Manufact](https://manufact.com/leaderboard) gives your MCP server a free quality score, with a section for MCP Apps, and can run in CI/CD on every update. For example, here's part of the MCP Apps section of [my closet server's report](https://manufact.com/leaderboard/imagesearchserver?v=2-66-mxjkcnuz):
+
+![Manufact report for the closet image search MCP server, showing the MCP Apps section scored 83/100 with a warning that 2 tools are missing openai/toolInvocation metadata](blogpost_images/manufact_mcp_apps.png)
+
+### Ora
+
+[Ora](https://ora.ai) scores how ready a website or MCP server is for agents, including a few MCP Apps checks. Run it on your server's full `/mcp` URL with the `ax` CLI:
+
+```shell
+npx ax audit https://your-server.example.com/mcp
+```
+
+Here's an excerpt of the results for my closet server, which passed all the MCP Apps checks:
+
+```text
+ImageSearchServer  65/100 C
+
+✓ Passed (15)
+┌───────────────────────────────┬──────────────────────────────────────────────────────────────┐
+│ Check                         │ Details                                                      │
+├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ MCP Apps support              │ MCP Apps: 2 ui:// resources, 2 UI-enabled tools              │
+│                               │ (generate_image, display_image_files), correct MIME type     │
+├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ MCP Apps UI quality           │ MCP Apps resource quality: correct MIME type, valid HTML5,   │
+│                               │ dark mode support                                            │
+├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ MCP App view reachable        │ Inline ui:// view delivered with valid HTML and no auth wall │
+├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ MCP App view CSP              │ ui://image-search/image-viewer.html declares _meta.ui.csp    │
+│                               │ on its resources/read content: resourceDomains               │
+│                               │ [https://unpkg.com]                                          │
+└───────────────────────────────┴──────────────────────────────────────────────────────────────┘
+```
+
+### MCPJam
+
+[MCPJam](https://www.mcpjam.com/) checks the MCP Apps surface of a server: that tools point at valid `ui://` resources, and that those resources are readable, use the MCP Apps MIME type, and have valid CSP and other metadata. Run the checks with the [MCPJam CLI](https://docs.mcpjam.com/cli/apps-conformance), or use the [conformance SDK](https://docs.mcpjam.com/sdk/reference/apps-conformance) to run them in your own tests and CI:
+
+```shell
+npx @mcpjam/cli apps conformance --url https://your-server.example.com/mcp
+```
+
+My closet server passed all 7 checks. Here's an excerpt of the JSON output:
+
+```text
+{
+  "passed": true,
+  "outcome": "passed",
+  "summary": "7/7 checks passed, 0 failed, 0 could not run, 0 not applicable",
+  "discovery": {
+    "toolCount": 3,
+    "uiToolCount": 2,
+    "listedResourceCount": 2,
+    "listedUiResourceCount": 2,
+    "checkedUiResourceCount": 2
+  }
+}
+Score: 100/100 — 7/7 applicable checks passed [2026-07-28]
+```
+
+## More tips for building MCP apps
+
+Audits catch many issues, but not all of them. Here are more tips based on our experience:
+
+* **Check rendering across hosts.** Try your app in multiple MCP hosts, like GitHub Copilot, Claude Code, and ChatGPT. Does it look good at multiple sizes? Does it look good both inline in the chat, and in the full panel? Does the interactivity work as expected?
+* **Test every user flow.** Pay special attention to flows that communicate back to the server or the MCP host. An app can talk back in three ways: calling a server tool with `tools/call`, adding information to the model's context for the next turn with `ui/update-model-context`, or posting a new user message in the chat with `ui/message`. Make sure each flow works, and that the server, model, and host respond the way you expect.
+* **Check host capabilities.** Don't assume that an MCP host supports everything, like sending messages. When your app starts up, the host tells it which [capabilities](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/draft/apps.mdx#host-capabilities) are available, so only render UI for those actions.
+* **Blend in with the host.** If your app doesn't need to follow your own branding, apply the MCP host's root styles to the UI using the ext-apps SDK, so that it matches the rest of the chat. The ext-apps docs show how to [adapt to the host's theme, styles, and fonts](https://github.com/modelcontextprotocol/ext-apps/blob/main/docs/patterns.md#adapting-to-host-context-theme-styling-fonts-and-safe-areas). Also give each app page a `<title>` and `<link rel="icon">`, since hosts may show them when displaying the app in a standalone view.
