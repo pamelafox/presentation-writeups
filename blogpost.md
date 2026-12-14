@@ -1,25 +1,25 @@
 
-# GitHub Copilot App now supports MCP apps
+# GitHub Copilot App now supports MCP Apps
 
 Developers love connecting the [GitHub Copilot app](https://github.com/github/app) to [MCP](https://modelcontextprotocol.io/) servers, whether to search docs, query databases, file issues, or reach into the rest of their workflow, and the app keeps adding support for new MCP features. The latest: [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview)!
 
 An MCP server can now return an interactive UI that renders right inside the chat, for the moments when text is the wrong interface: a chart you want to explore, a gallery of images to pick from, a form to fill in, or a diagram to edit. You can click, select, and change things in the app, and it can call the server for fresh data, all without leaving the conversation.
 
 <!-- TODO: Uncomment once caniuse.dev lists GitHub Copilot (in touch with MCPJam), and add a screenshot of the hosts that support MCP Apps.
-There is growing support amongst MCP hosts for MCP apps, as you can see from MCPJam's [caniuse.dev](https://caniuse.dev/):
+There is growing support amongst MCP hosts for MCP Apps, as you can see from MCPJam's [caniuse.dev](https://caniuse.dev/):
 [ hosts that support ]
 -->
 
 <!-- TODO: Uncomment once Alpic's conformance dashboard includes GitHub Copilot (in touch with Alpic), and add a screenshot of its ranking.
-The GitHub Copilot App team has worked hard to fully support the range of MCP app features, and now ranks highly in Alpic's [MCP apps conformance dashboard](https://alpic-ai.github.io/mcp-app-conformance/):
+The GitHub Copilot App team has worked hard to fully support the range of MCP Apps features, and now ranks highly in Alpic's [MCP Apps conformance dashboard](https://alpic-ai.github.io/mcp-app-conformance/):
 [screenshot]
 -->
 
-In this post, we'll start off with examples of MCP apps that you can use today in GitHub Copilot App, then walk through options for building MCP apps yourself using FastMCP, and wrap up with tips for MCP app development.
+In this post, we'll start off with examples of MCP Apps that you can use today in GitHub Copilot App, then walk through options for building MCP Apps yourself using FastMCP, and wrap up with tips for MCP App development.
 
 ## Explore MCP servers that use MCP Apps
 
-Many popular MCP servers already include tools that return MCP apps, like [Sentry](https://github.com/mcp/getsentry/sentry-mcp), [DataDog](https://docs.datadoghq.com/mcp_server/), [Figma](https://github.com/mcp/com.figma.mcp/mcp), [Logfire](https://pydantic.dev/docs/logfire/guides/mcp-server/), [Excalidraw](https://github.com/excalidraw/excalidraw-mcp), [X](https://docs.x.com/tools/mcp), and the [GitHub MCP server](https://github.com/mcp/github/github-mcp-server) itself.
+Many popular MCP servers already include tools that return MCP Apps, like [Sentry](https://github.com/mcp/getsentry/sentry-mcp), [DataDog](https://docs.datadoghq.com/mcp_server/), [Figma](https://github.com/mcp/com.figma.mcp/mcp), [Logfire](https://pydantic.dev/docs/logfire/guides/mcp-server/), [Excalidraw](https://github.com/excalidraw/excalidraw-mcp), [X](https://docs.x.com/tools/mcp), and the [GitHub MCP server](https://github.com/mcp/github/github-mcp-server) itself.
 
 For example, when the agent asks the [GitHub MCP server](https://github.com/mcp/github/github-mcp-server) to create a pull request, the PR tool returns an app with an editable Pull Request interface. That UI allows the developer to tweak the agent's PR description, making it more readable for their human collaborators.
 
@@ -28,6 +28,14 @@ For example, when the agent asks the [GitHub MCP server](https://github.com/mcp/
 As another example, the [X MCP server](https://docs.x.com/tools/mcp) returns search results as an app. When I asked for popular posts about MCP Apps, the agent's search tool rendered each post as a card with the author, text, and engagement counts, which is much easier to skim than a JSON dump of post data.
 
 ![GitHub Copilot app chat showing the X MCP server's Search Posts All app, rendering a scrollable list of posts about MCP Apps with author names, post text, and reply, repost, and like counts](blogpost_images/x_mcp_tweet_gallery.png) 
+
+To try out a wide variety of MCP Apps, connect to the [hosted example servers](https://example-server.modelcontextprotocol.io/) from the MCP Apps team. Each one shows off different features, from interactive 3D scenes and shaders to maps, charts, sheet music, and PDFs:
+
+![Montage of nine example MCP Apps rendered in the GitHub Copilot app: a Three.js solar system, a Shadertoy shader, a map of the San Francisco Bay Area, a customer segmentation scatter plot, a budget allocator, a system monitor, sheet music, a PDF viewer, and a Wikipedia link network](blogpost_images/example_apps_montage.png)
+
+Many apps can also expand from inline in the chat to fullscreen. Here's the Three.js example open in the Copilot app's side panel, where you can rotate and zoom around the solar system:
+
+![GitHub Copilot app with a prompt to create an interactive 3D solar system, and the Three.js MCP App open fullscreen in the side panel, showing planets orbiting a glowing sun](blogpost_images/example_threejs_fullscreen.png)
 
 
 ## Build your own MCP Apps
@@ -49,7 +57,7 @@ async def display_image_files(
     """Fetch images by filename and render in gallery with filenames, descriptions, and file details."""
 ```
 
-The resource serves the HTML page, and its Content Security Policy (CSP) declares which external domains the page may load scripts from:
+The resource serves the HTML page, and its Content Security Policy (CSP) declares which external domains the page may load resources like scripts, styles, images, and fonts from. Apps can't make network requests by default, so if your page fetches data from another domain, declare that domain in `connect_domains` too:
 
 ```python
 @mcp.resource(IMAGE_VIEW_URI,
@@ -59,17 +67,18 @@ def image_view() -> str:
     return load_image_viewer_html()
 ```
 
-Inside the page, the [ext-apps](https://github.com/modelcontextprotocol/ext-apps) JavaScript package handles communication with the host. The page connects an `App` and renders the images whenever a tool result arrives:
+Inside the page, the [ext-apps](https://github.com/modelcontextprotocol/ext-apps) JavaScript package handles communication with the host. The page constructs an `App` and renders the gallery whenever a tool result arrives, combining the image file details from `structuredContent` with the full-size image data from `_meta`:
 
 ```html
 <script type="module">
-  import { App } from "https://unpkg.com/@modelcontextprotocol/ext-apps@0.4.0/app-with-deps";
+  import { App } from "https://unpkg.com/@modelcontextprotocol/ext-apps@2.0.4/app-with-deps";
 
-  const app = new App({ name: "Image Viewer", version: "1.0.0" });
-  app.ontoolresult = ({ content }) => {
-    images = (content || []).filter((block) => block.type === "image");
-    if (images.length > 0) show(0);
-  };
+  const app = new App({ name: "Image Gallery", version: "1.0.0" });
+  app.addEventListener("toolresult", ({ structuredContent, _meta }) => {
+    const imageData = _meta?.imageData || [];
+    images = (structuredContent?.images || []).map((image, i) => ({ ...image, data: imageData[i] }));
+    renderImages();
+  });
   await app.connect();
 </script>
 ```
@@ -114,7 +123,7 @@ Prefab generates the app resource HTML and JS for you, and sends it down from th
 
 ### Generative UI
 
-What if you want your server users to have more flexibility with visualizing data from your server? Using FastMCP's [generative UI](https://gofastmcp.com/docs/apps/generative) option, the model can write the UI components itself. That requires just one line of code in FastMCP:
+What if you want your server users to have more flexibility with visualizing data from your server? Using FastMCP's [generative UI](https://gofastmcp.com/docs/apps/generative) option with the `prefab-ui` package, the model can write the UI components itself. It only takes one line of code:
 
 ```python
 from fastmcp import FastMCP
@@ -124,21 +133,21 @@ mcp = FastMCP("Bakery Server")
 mcp.add_provider(GenerativeUI())
 ```
 
-That `GenerativeUI` provider registers a `search_prefab_components` tool, so the model can discover available components, and a `generate_prefab_ui` tool, which takes Prefab Python code written by the model and renders it. The UI streams into the chat as the model writes the code, then the server validates the final code in a Pyodide sandbox. Since the model can only compose Prefab components, you get flexible, made-to-order visualizations without letting it write arbitrary HTML.
+That `GenerativeUI` provider registers a `search_prefab_components` tool, so the model can discover available components, and a `generate_prefab_ui` tool, which takes Prefab Python code written by the model and renders it. The UI streams into the chat as the model writes the code, then the server validates the final code in a Pyodide sandbox, which requires [Deno](https://deno.land) in your server's environment. Since the model can only compose Prefab components, you get flexible, made-to-order visualizations without letting it write arbitrary HTML.
 
 When I asked the GitHub Copilot app to "Build a dashboard with a bar chart of weekly bakery sales and a table of top sellers", the agent fetched the sales data, searched for the right Prefab components, and then wrote a dashboard with a stacked bar chart and a sortable table:
 
 ![GitHub Copilot app chat showing the Generate Prefab UI MCP App: a Bakery Sales Dashboard with a stacked bar chart of weekly revenue for bread, muffins, and pastries, and a table of top sellers](blogpost_images/generative_ui_dashboard.png)
 
-## Audit your MCP apps
+## Audit your MCP Apps
 
-As you can see, FastMCP makes it easy to build an MCP app. In fact, you can just point GitHub Copilot at the FastMCP documentation, and you can have an MCP app in a few minutes time! But how do you make sure that MCP app is providing a good experience for both the user and the agent?
+As you can see, FastMCP makes it easy to build an MCP App. In fact, you can just point GitHub Copilot at the FastMCP documentation, and you can have an MCP App in a few minutes time! But how do you make sure that MCP App is providing a good experience for both the user and the agent?
 
-Start by auditing it. There's no official conformance test for individual MCP apps yet, but several tools from the MCP community will audit your server and tell you what to fix. They don't all check the same things, so it's worth trying more than one.
+Start by auditing it. There's no official conformance test for individual MCP Apps yet, but several tools from the MCP community will audit your server and tell you what to fix. They don't all check the same things, so it's worth trying more than one.
 
 ### Alpic Beacon
 
-[Alpic Beacon](https://beacon.alpic.ai) audits an MCP server against the requirements of MCP hosts, checking the protocol, tool quality, app rendering, and CSP. It's like the W3C validator, but for MCP apps! For example, Beacon found 1 error, 4 warnings, and 1 suggestion for my closet image search server, like missing tool hint annotations and output schemas:
+[Alpic Beacon](https://beacon.alpic.ai) audits an MCP server against the requirements of MCP hosts, checking the protocol, tool quality, app rendering, and CSP. It's like the W3C validator, but for MCP Apps! For example, Beacon found 1 error, 4 warnings, and 1 suggestion for my closet image search server, like missing tool hint annotations and output schemas:
 
 ![Alpic Beacon audit results for the closet image search MCP server, showing an error for missing tool hint annotations and warnings for missing output schemas, tool invocation metadata, and view domains](blogpost_images/beacon_audit.png)
 
@@ -205,11 +214,12 @@ My closet server passed all 7 checks. Here's an excerpt of the JSON output:
 Score: 100/100 — 7/7 applicable checks passed [2026-07-28]
 ```
 
-## More tips for building MCP apps
+## More tips for building MCP Apps
 
 Audits catch many issues, but not all of them. Here are more tips based on our experience:
 
-* **Check rendering across hosts.** Try your app in multiple MCP hosts, like GitHub Copilot, Claude Code, and ChatGPT. Does it look good at multiple sizes? Does it look good both inline in the chat, and in the full panel? Does the interactivity work as expected?
-* **Test every user flow.** Pay special attention to flows that communicate back to the server or the MCP host. An app can talk back in three ways: calling a server tool with `tools/call`, adding information to the model's context for the next turn with `ui/update-model-context`, or posting a new user message in the chat with `ui/message`. Make sure each flow works, and that the server, model, and host respond the way you expect.
+* **Check rendering across hosts.** Try your app in multiple MCP hosts, like GitHub Copilot, Claude Code, and ChatGPT. Does it look good at multiple sizes? Does it look good in each display mode the host supports, whether that's inline, fullscreen, or pip (picture-in-picture)? Does the interactivity work as expected?
+* **Plan for hosts without MCP Apps.** Not every host can render apps, and those hosts only pass the tool's text `content` to the model and user. Either make sure that text works on its own, like a short summary of what the app would have shown, or [check whether the host supports MCP Apps](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx#clientserver-capability-negotiation) and leave out the app tools when it doesn't.
+* **Test every user flow.** Pay special attention to flows that communicate back to the server or the MCP host. An app can talk back in three main ways: calling a server tool with `tools/call`, adding information to the model's context for future turns with `ui/update-model-context`, or posting a new user message in the chat with `ui/message`. Make sure each flow works, and that the server, model, and host respond the way you expect.
 * **Check host capabilities.** Don't assume that an MCP host supports everything, like sending messages. When your app starts up, the host tells it which [capabilities](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/draft/apps.mdx#host-capabilities) are available, so only render UI for those actions.
-* **Blend in with the host.** If your app doesn't need to follow your own branding, apply the MCP host's root styles to the UI using the ext-apps SDK, so that it matches the rest of the chat. The ext-apps docs show how to [adapt to the host's theme, styles, and fonts](https://github.com/modelcontextprotocol/ext-apps/blob/main/docs/patterns.md#adapting-to-host-context-theme-styling-fonts-and-safe-areas). Also give each app page a `<title>` and `<link rel="icon">`, since hosts may show them when displaying the app in a standalone view.
+* **Blend in with the host.** If your app doesn't need to follow your own branding, apply the MCP host's root styles to the UI using the ext-apps SDK, so that it matches the rest of the chat. The ext-apps docs show how to [adapt to the host's theme, styles, and fonts](https://github.com/modelcontextprotocol/ext-apps/blob/main/docs/patterns.md#adapting-to-host-context-theme-styling-fonts-and-safe-areas).
