@@ -153,9 +153,11 @@ Start by auditing it. There's no official conformance test for individual MCP Ap
 
 ### Manufact
 
-[Manufact](https://manufact.com/leaderboard) gives your MCP server a free quality score, with a section for MCP Apps, and can run in CI/CD on every update. For example, here's part of the MCP Apps section of [my closet server's report](https://manufact.com/leaderboard/imagesearchserver?v=2-66-mxjkcnuz):
+[Manufact](https://manufact.com/leaderboard) gives your MCP server a free quality score and shows you what to fix. On [my closet server](https://manufact.com/leaderboard/imagesearchserver?v=2-66-mxjkcnuz), the MCP Apps report flagged two tools that were missing the status text ChatGPT shows while they run:
 
 ![Manufact report for the closet image search MCP server, showing the MCP Apps section scored 83/100 with a warning that 2 tools are missing openai/toolInvocation metadata](blogpost_images/manufact_mcp_apps.png)
+
+You can also run [publishing checks in CI/CD](https://docs.manufact.com/dashboard/publish-checks-ci) and set up [custom evals](https://docs.manufact.com/dashboard/evals-ci) to catch regressions in your own workflows after a release.
 
 ### Ora
 
