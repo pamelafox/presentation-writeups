@@ -15,7 +15,12 @@ The GitHub Copilot App team has worked hard to fully support the range of MCP Ap
 [screenshot]
 -->
 
-In this post, we'll start off with examples of MCP Apps that you can use today in GitHub Copilot App, then walk through options for building MCP Apps yourself using FastMCP, and wrap up with tips for MCP App development.
+In this post, we'll start off with examples of MCP Apps that you can use today in GitHub Copilot App, then walk through options for building MCP Apps yourself using FastMCP, show you how to audit your apps, and wrap up with more tips for MCP App development:
+
+* [Explore MCP servers that use MCP Apps](#explore-mcp-servers-that-use-mcp-apps)
+* [Build your own MCP Apps](#build-your-own-mcp-apps)
+* [Audit your MCP Apps](#audit-your-mcp-apps)
+* [More tips for building MCP Apps](#more-tips-for-building-mcp-apps)
 
 ## Explore MCP servers that use MCP Apps
 
